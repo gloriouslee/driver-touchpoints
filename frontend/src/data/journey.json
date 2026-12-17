@@ -1,0 +1,1016 @@
+{
+ "stages": [
+  {
+   "id": "discovery",
+   "name": "Discovery",
+   "short": "Create demand",
+   "tag": "ON.Optima / ON.Browser",
+   "title": "Make the brand discoverable at the moment of intent",
+   "sub": "From awareness to a consented, qualified prospect.",
+   "kpi": "AI answer visibility • qualified lead rate • cost per qualified lead",
+   "handoff": "Anonymous session → consented profile / vehicle interests",
+   "data": "Campaign + content + web events; consent; model data",
+   "guard": "AI-generated content must be brand-approved; no consent assumption.",
+   "steps": [
+    {
+     "id": "s1t1",
+     "name": "AI answers & search",
+     "driver": "Ask an answer engine for family EVs; visit an OEM result.",
+     "accelerator": "ON.Optima + ON.Browser",
+     "action": "Optimize content; expose agent-readable facts.",
+     "scene": {
+      "channel": "AI search",
+      "prompt": "Which EV fits a family of four and weekend trips?",
+      "cta": "Explore answer",
+      "response": "Two fictional family EVs match your needs. Compare cabin space, estimated range and charging support.",
+      "source": "Approved demo catalog · Model guide",
+      "event": "Search result viewed"
+     },
+     "friction": "Generic search results leave Oliver unsure which EV meets his needs.",
+     "driverImpact": "Find credible, relevant models sooner; compare facts without opening dozens of pages.",
+     "businessImpact": "Increase AI-channel visibility and qualified organic demand; reduce dependence on paid acquisition.",
+     "kpi": "AI answer citation share; qualified organic visit rate; cost per qualified lead",
+     "visual": "Family EV shortlist • cabin space • home charging"
+    },
+    {
+     "id": "s1t2",
+     "name": "Paid / social / video",
+     "driver": "See a relevant EV story; click into model content.",
+     "accelerator": "Marketing AI Agents",
+     "action": "Draft variants; test campaign content and audiences.",
+     "scene": {
+      "channel": "Social feed",
+      "prompt": "A weekend away, without compromising on family space.",
+      "cta": "Open campaign",
+      "response": "Family EV campaign opened. Landing page reflects the selected travel use case.",
+      "source": "Approved campaign variant · Demo",
+      "event": "Campaign referral recorded"
+     },
+     "friction": "Irrelevant creative sends prospects to generic pages.",
+     "driverImpact": "See a useful family-travel story and continue into a matching model page.",
+     "businessImpact": "Improve media efficiency and creative relevance; reduce wasted clicks and increase qualified visits.",
+     "kpi": "Qualified visits / campaign clicks; cost per qualified visit",
+     "visual": "Weekend-ready EV • explore family travel"
+    },
+    {
+     "id": "s1t3",
+     "name": "OEM landing / SEO",
+     "driver": "Explore localized model benefits and ownership education.",
+     "accelerator": "ON.X + personalization",
+     "action": "Guide navigation; adapt content to session context.",
+     "scene": {
+      "channel": "OEM website",
+      "prompt": "Find an EV for your everyday routine.",
+      "cta": "Personalize page",
+      "response": "Model education now highlights cabin space and home charging, based on this session.",
+      "source": "Session events · No identity required",
+      "event": "Relevant content displayed"
+     },
+     "friction": "Product pages ignore local market and browsing context.",
+     "driverImpact": "Discover models and local ownership guidance without repeating searches.",
+     "businessImpact": "Increase engagement with model content and progression to high-value actions.",
+     "kpi": "Model-page engagement; landing-to-model click rate",
+     "visual": "Explore your local EV range • ownership guide"
+    },
+    {
+     "id": "s1t4",
+     "name": "Conversational discovery",
+     "driver": "Ask about budget, range, charging or family needs.",
+     "accelerator": "ON.X",
+     "action": "Ground answers in approved model content; suggest next step.",
+     "scene": {
+      "channel": "Vehicle advisor",
+      "prompt": "I need space for two children and a reasonable budget.",
+      "cta": "Ask ON.X",
+      "response": "Start with the Family EV. The Touring EV adds extended range; compare the trade-offs before selecting.",
+      "source": "Fictional model catalog",
+      "event": "Advisor response displayed"
+     },
+     "friction": "Complex specifications and inconsistent answers create uncertainty.",
+     "driverImpact": "Ask in natural language and receive sourced, understandable options aligned to stated needs.",
+     "businessImpact": "Convert anonymous interest into high-intent exploration; reduce routine presales inquiries.",
+     "kpi": "Advisor-to-model click rate; assisted lead rate; answer accuracy",
+     "visual": "Ask your vehicle advisor • compare models"
+    },
+    {
+     "id": "s1t5",
+     "name": "Identify & permission",
+     "driver": "Save shortlist or opt in to receive model updates.",
+     "accelerator": "Ready-to-Use Journeys",
+     "action": "Capture consent, intent and source; trigger nurture.",
+     "scene": {
+      "channel": "Preference center",
+      "prompt": "Save your interests and decide whether we may contact you.",
+      "cta": "Save preferences",
+      "response": "Shortlist saved. Communication status follows the choice below.",
+      "source": "Consent record · Demo identity",
+      "event": "Preference recorded"
+     },
+     "friction": "Repeated forms and opaque permissions undermine trust.",
+     "driverImpact": "Save preferences and control how the brand contacts or shares information.",
+     "businessImpact": "Build permissioned first-party data and reduce irrelevant outreach; improve lead quality.",
+     "kpi": "Opt-in rate; saved shortlist rate; consent compliance",
+     "visual": "Your preferences • email permission • save shortlist"
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "name": "Research",
+   "short": "Build confidence",
+   "tag": "ON.X / ON.Match",
+   "title": "Turn interest into purchase confidence",
+   "sub": "From vehicle exploration to a saved, actionable configuration.",
+   "kpi": "Configurator completion • quote request • test-drive booking",
+   "handoff": "Saved build + permissions + lead intent → dealer",
+   "data": "PIM/DAM, price, inventory, configurator, identity and CRM",
+   "guard": "Estimates are labeled; inventory and eligibility confirmed by authoritative APIs.",
+   "steps": [
+    {
+     "id": "s2t1",
+     "name": "Guided model comparison",
+     "driver": "Compare models, trims, features and suitability.",
+     "accelerator": "ON.X + ON.Match",
+     "action": "Explain trade-offs; rank eligible options.",
+     "scene": {
+      "channel": "Vehicle advisor",
+      "prompt": "Compare Family EV and Touring EV.",
+      "cta": "Compare models",
+      "response": "Family EV emphasizes affordability; Touring EV emphasizes range and comfort. Both are fictional demo models.",
+      "source": "Demo product catalog",
+      "event": "Comparison viewed"
+     },
+     "friction": "Trim and feature differences are difficult to interpret.",
+     "driverImpact": "Compare two relevant options with explanations of space, comfort and range trade-offs.",
+     "businessImpact": "Improve progression from research to configuration and reduce unqualified dealer visits.",
+     "kpi": "Comparison-to-build rate; advisor-assisted quote rate",
+     "visual": "Family EV vs Touring EV • compare features"
+    },
+    {
+     "id": "s2t2",
+     "name": "Visual showroom",
+     "driver": "Explore 360° views, interior, colors and virtual drive.",
+     "accelerator": "Experience Design + ON.X",
+     "action": "Guide immersive exploration (custom integration).",
+     "scene": {
+      "channel": "Virtual showroom",
+      "prompt": "Explore a cabin designed for everyday family travel.",
+      "cta": "Explore showroom",
+      "response": "Interior preview selected. In production, an approved 360° asset would open here.",
+      "source": "Demo imagery · DAM integration",
+      "event": "Showroom explored"
+     },
+     "friction": "Static photographs cannot convey the cabin or practical details.",
+     "driverImpact": "Explore the interior and design remotely before committing to a showroom visit.",
+     "businessImpact": "Increase digital engagement and test-drive intent; reduce repetitive product demonstrations.",
+     "kpi": "Showroom-to-test-drive click rate; feature exploration rate",
+     "visual": "Interior • exterior • 360° asset preview"
+    },
+    {
+     "id": "s2t3",
+     "name": "EV fit & ownership cost",
+     "driver": "Review range, charging, incentives and estimated costs.",
+     "accelerator": "ON.X",
+     "action": "Explain approved assumptions; use verified calculators.",
+     "scene": {
+      "channel": "EV suitability",
+      "prompt": "Estimate daily energy needs using a sample commute.",
+      "cta": "Calculate estimate",
+      "response": "Illustrative estimate calculated from your commute and sample efficiency. Actual consumption varies.",
+      "source": "Demo efficiency: 0.30 kWh/mile",
+      "event": "EV fit reviewed"
+     },
+     "friction": "Unclear charging costs and range create EV purchase anxiety.",
+     "driverImpact": "Estimate everyday energy needs and understand assumptions before deciding.",
+     "businessImpact": "Reduce EV objections and abandonment; increase confidence in qualified EV leads.",
+     "kpi": "EV calculator-to-build rate; EV lead conversion",
+     "visual": "Daily commute • electricity rate • estimated energy"
+    },
+    {
+     "id": "s2t4",
+     "name": "Build & price",
+     "driver": "Configure trim, color, accessories; see compatible choices.",
+     "accelerator": "ON.Match + ON.E",
+     "action": "Recommend options; connect configurator / pricing.",
+     "scene": {
+      "channel": "Build & price",
+      "prompt": "Choose a model, color and save a configuration.",
+      "cta": "Save build",
+      "response": "Configuration saved with your selected model and color. No real quote or reservation created.",
+      "source": "Demo configurator",
+      "event": "Build saved"
+     },
+     "friction": "Incompatible options and lost configurations force rework.",
+     "driverImpact": "Create a compatible build and resume it on another channel.",
+     "businessImpact": "Increase configurator completion and accessory attachment; preserve high-value buyer intent.",
+     "kpi": "Build completion; save rate; accessory attach",
+     "visual": "Select model • paint • save build"
+    },
+    {
+     "id": "s2t5",
+     "name": "Inventory & next action",
+     "driver": "Save build; check stock; request quote or test drive.",
+     "accelerator": "Ready-to-Use Journeys + Sales Agent",
+     "action": "Preserve build and route lead.",
+     "scene": {
+      "channel": "Dealer inventory",
+      "prompt": "Check mock availability before requesting a visit.",
+      "cta": "Check inventory",
+      "response": "A mock stock check was completed. Availability is simulated and not a live dealer promise.",
+      "source": "Demo dealer stock",
+      "event": "Inventory checked"
+     },
+     "friction": "Online configuration does not reflect dealer stock or availability.",
+     "driverImpact": "Find an exact or acceptable alternative and choose the next action.",
+     "businessImpact": "Turn saved builds into dealer-ready opportunities; reduce lost leads from unavailable vehicles.",
+     "kpi": "Stock match rate; quote/test-drive conversion; dealer response SLA",
+     "visual": "Mock inventory • exact match / alternative"
+    }
+   ]
+  },
+  {
+   "id": "test-drive",
+   "name": "Test Drive",
+   "short": "Connect to dealer",
+   "tag": "Sales & Service Agent",
+   "title": "Make digital intent available at the dealership",
+   "sub": "From booked appointment to an informed purchase conversation.",
+   "kpi": "Appointment show rate • test-drive-to-sale • follow-up SLA",
+   "handoff": "Appointment + feedback + quote request → purchase",
+   "data": "Dealer CRM/DMS, stock, scheduler, consent and profile",
+   "guard": "Dealer confirmation; explicit sharing permission; no automatic commitments.",
+   "steps": [
+    {
+     "id": "s3t1",
+     "name": "Dealer locator",
+     "driver": "Choose dealer, vehicle and time.",
+     "accelerator": "ON.X + Sales Agent",
+     "action": "Recommend eligible dealer and slot.",
+     "scene": {
+      "channel": "Dealer locator",
+      "prompt": "Find a participating dealer and choose a visit slot.",
+      "cta": "Find appointment",
+      "response": "Demo dealer: Horizon Motors. Available mock slot: Saturday, 10:00 AM.",
+      "source": "Fictional dealer scheduler",
+      "event": "Slot located"
+     },
+     "friction": "Customers must call multiple dealerships to locate a vehicle and appointment.",
+     "driverImpact": "Find a participating dealer and a suitable time without repeated calls.",
+     "businessImpact": "Capture higher-intent appointments and route demand to dealers with eligible stock.",
+     "kpi": "Dealer-locator-to-book rate; lead response time",
+     "visual": "Horizon Motors • Saturday 10:00 AM"
+    },
+    {
+     "id": "s3t2",
+     "name": "Appointment confirmation",
+     "driver": "Receive calendar invite, reminders and reschedule link.",
+     "accelerator": "Ready-to-Use Journeys",
+     "action": "Trigger reminder and manage opt-outs.",
+     "scene": {
+      "channel": "Appointment confirmation",
+      "prompt": "Confirm your selected test-drive appointment.",
+      "cta": "Confirm demo booking",
+      "response": "Test-drive request recorded in the demo only. No actual booking has been made.",
+      "source": "Demo scheduler · customer confirmation",
+      "event": "Test drive recorded"
+     },
+     "friction": "Forgotten appointments and difficult rescheduling cause no-shows.",
+     "driverImpact": "Get clear confirmation, preparation instructions and an easy reschedule path.",
+     "businessImpact": "Increase appointment show rate and optimize salesperson capacity.",
+     "kpi": "Show rate; reschedule completion; no-show rate",
+     "visual": "Your visit • confirmation • calendar"
+    },
+    {
+     "id": "s3t3",
+     "name": "Showroom check-in",
+     "driver": "Scan QR or identify securely; retrieve saved build.",
+     "accelerator": "Sales & Service Consultant Support Portal",
+     "action": "Present approved context.",
+     "scene": {
+      "channel": "Showroom check-in",
+      "prompt": "Share your saved preferences with the sales consultant.",
+      "cta": "Open dealer view",
+      "response": "Dealer view shows the saved build and permitted context only.",
+      "source": "Demo CRM · sharing permission",
+      "event": "Dealer handoff reviewed"
+     },
+     "friction": "Sales staff ask customers to repeat online research.",
+     "driverImpact": "Share an approved saved build with the consultant and start a relevant conversation.",
+     "businessImpact": "Reduce check-in time and improve the quality of showroom interactions.",
+     "kpi": "Check-in time; context-transfer success; visit-to-sale rate",
+     "visual": "Showroom check-in • saved configuration"
+    },
+    {
+     "id": "s3t4",
+     "name": "Physical test drive",
+     "driver": "Sales advisor reviews preferences and captures feedback.",
+     "accelerator": "Sales Agent",
+     "action": "Summarize feedback; recommend grounded talking points.",
+     "scene": {
+      "channel": "Test drive",
+      "prompt": "Capture feedback after the vehicle experience.",
+      "cta": "Summarize feedback",
+      "response": "Oliver likes cabin space and wants more clarity on charging. Suggested follow-up: charging guide.",
+      "source": "Fictional test-drive notes",
+      "event": "Feedback captured"
+     },
+     "friction": "The salesperson has limited knowledge of what mattered during research.",
+     "driverImpact": "Experience the relevant features and record feedback about remaining concerns.",
+     "businessImpact": "Improve sales follow-up quality and uncover actionable product objections.",
+     "kpi": "Feedback capture rate; test-drive-to-quote rate",
+     "visual": "Test-drive feedback • comfort • charging"
+    },
+    {
+     "id": "s3t5",
+     "name": "Tailored follow-up",
+     "driver": "Receive requested quote or alternative after the drive.",
+     "accelerator": "Ready-to-Use Journeys + ON.Match",
+     "action": "Route next best action.",
+     "scene": {
+      "channel": "Follow-up",
+      "prompt": "Continue with a relevant quote or model alternative.",
+      "cta": "Prepare follow-up",
+      "response": "Draft quote follow-up prepared. Marketing delivery is subject to consent.",
+      "source": "Mock CRM · approved product data",
+      "event": "Follow-up prepared"
+     },
+     "friction": "Generic follow-up loses the momentum of a successful visit.",
+     "driverImpact": "Receive requested information or a relevant quote rather than another broad promotion.",
+     "businessImpact": "Increase quote acceptance and reduce lead leakage across online and dealer teams.",
+     "kpi": "Follow-up SLA; quote-to-sale rate; opt-out rate",
+     "visual": "Charging guide • tailored next step"
+    }
+   ]
+  },
+  {
+   "id": "purchase",
+   "name": "Purchase",
+   "short": "Complete the sale",
+   "tag": "ON.E / ON.Match",
+   "title": "Close the deal without starting over",
+   "sub": "From saved offer to signed order and delivery confirmation.",
+   "kpi": "Quote-to-sale • purchase cycle time • F&I / accessory attach",
+   "handoff": "Order + contract + authorized customer/VIN link → onboarding",
+   "data": "Commerce, inventory, pricing, captive finance, payment and DMS",
+   "guard": "Final pricing, finance decisions and signature remain authoritative and customer-approved.",
+   "steps": [
+    {
+     "id": "s4t1",
+     "name": "Offer / trade-in",
+     "driver": "Confirm model, price, trade-in estimate and incentives.",
+     "accelerator": "ON.X + ON.Match",
+     "action": "Explain eligible options; retrieve current offer.",
+     "scene": {
+      "channel": "Offer center",
+      "prompt": "Review your saved vehicle and indicative trade-in choices.",
+      "cta": "Review offer",
+      "response": "Illustrative vehicle offer displayed; current pricing and eligibility require dealer validation.",
+      "source": "Mock pricing and valuation",
+      "event": "Offer reviewed"
+     },
+     "friction": "Pricing, trade-in and incentives vary across channels.",
+     "driverImpact": "Review the offer and understand what still needs dealer validation.",
+     "businessImpact": "Improve close rate and reduce quote rework or margin leakage from inconsistent offers.",
+     "kpi": "Quote acceptance; price discrepancy rate; gross contribution per sale",
+     "visual": "Offer summary • trade-in • eligibility"
+    },
+    {
+     "id": "s4t2",
+     "name": "Finance & insurance",
+     "driver": "Compare finance/lease and protection options.",
+     "accelerator": "Sales Agent",
+     "action": "Guide application; lender controls decision and disclosures.",
+     "scene": {
+      "channel": "Finance journey",
+      "prompt": "Review financing or leasing options without making a credit decision.",
+      "cta": "Explore options",
+      "response": "Sample financing paths shown. No approval, credit check or financial commitment.",
+      "source": "Demo lender interface",
+      "event": "Finance options viewed"
+     },
+     "friction": "Fragmented lender applications and unclear terms slow purchase.",
+     "driverImpact": "Compare disclosed paths and proceed to authorized financing or leasing workflows.",
+     "businessImpact": "Reduce financing abandonment and increase completed eligible finance applications.",
+     "kpi": "Application completion; finance attach; time to decision",
+     "visual": "Finance options • lease / purchase"
+    },
+    {
+     "id": "s4t3",
+     "name": "Accessories & packages",
+     "driver": "Select compatible add-ons and service plans.",
+     "accelerator": "ON.Match + ON.E",
+     "action": "Suggest bundles; validate catalog and compatibility.",
+     "scene": {
+      "channel": "Accessories",
+      "prompt": "Select compatible family travel accessories.",
+      "cta": "Recommend add-ons",
+      "response": "Suggested: cargo organizer and all-weather mats. Compatibility requires authoritative catalog verification.",
+      "source": "Demo catalog",
+      "event": "Accessory recommendation shown"
+     },
+     "friction": "Generic add-ons may not fit the chosen vehicle or lifestyle.",
+     "driverImpact": "See compatible packages relevant to travel, protection and ownership.",
+     "businessImpact": "Generate incremental accessory and protection-plan gross contribution without irrelevant upsell.",
+     "kpi": "Accessory attach; contribution per order; return rate",
+     "visual": "Cargo organizer • all-weather mats"
+    },
+    {
+     "id": "s4t4",
+     "name": "Contract & payment",
+     "driver": "Review final terms, e-sign and authorize deposit/payment.",
+     "accelerator": "ON.E",
+     "action": "Compose checkout; integrate identity, e-sign and payment.",
+     "scene": {
+      "channel": "Checkout",
+      "prompt": "Review a mock order and confirm the simulated transaction.",
+      "cta": "Confirm demo order",
+      "response": "Demo order created. No payment, signature or legal obligation occurred.",
+      "source": "Mock commerce order",
+      "event": "Order created"
+     },
+     "friction": "Customers re-enter information and lack clarity about final commitments.",
+     "driverImpact": "Review authoritative terms and approve each transaction step securely.",
+     "businessImpact": "Shorten purchase cycle, reduce manual rekeying and prevent transaction errors.",
+     "kpi": "Checkout completion; cycle time; order exception rate",
+     "visual": "Review order • terms • confirm"
+    },
+    {
+     "id": "s4t5",
+     "name": "Order confirmation",
+     "driver": "Receive order, delivery expectations and next actions.",
+     "accelerator": "Ready-to-Use Journeys",
+     "action": "Trigger confirmed order and onboarding journey.",
+     "scene": {
+      "channel": "Order tracker",
+      "prompt": "See your next steps and estimated delivery milestones.",
+      "cta": "View order status",
+      "response": "Demo order is ready for handover scheduling.",
+      "source": "Mock order events",
+      "event": "Onboarding handoff viewed"
+     },
+     "friction": "After the sale, buyers do not know what happens next.",
+     "driverImpact": "Receive a confirmed order and clear handover milestones.",
+     "businessImpact": "Reduce order-status contacts and create a reliable onboarding trigger.",
+     "kpi": "Confirmation delivery rate; order-status contacts per order",
+     "visual": "Demo order • preparation • delivery"
+    }
+   ]
+  },
+  {
+   "id": "onboard",
+   "name": "Onboard",
+   "short": "Activate value",
+   "tag": "Ready-to-Use Journeys",
+   "title": "Activate the relationship before the first mile",
+   "sub": "From order confirmation to useful connected features.",
+   "kpi": "App activation • vehicle pairing • feature adoption • attach",
+   "handoff": "Authenticated owner + vehicle entitlements → Drive",
+   "data": "Order, VIN, identity, mobile app, entitlements and OEM APIs",
+   "guard": "Ownership verification; activation consent; secure credentials.",
+   "steps": [
+    {
+     "id": "s5t1",
+     "name": "Order tracker",
+     "driver": "Check production and delivery milestones.",
+     "accelerator": "Ready-to-Use Journeys",
+     "action": "Trigger status updates from order events.",
+     "scene": {
+      "channel": "Order tracker",
+      "prompt": "Your vehicle is progressing toward handover.",
+      "cta": "View delivery status",
+      "response": "Mock status: preparation complete; dealer confirmation required.",
+      "source": "Demo order service",
+      "event": "Delivery reviewed"
+     },
+     "friction": "Sparse delivery communication creates uncertainty.",
+     "driverImpact": "Track milestone changes and receive useful readiness updates.",
+     "businessImpact": "Reduce avoidable inbound status inquiries and cancellations.",
+     "kpi": "Status inquiries/order; delivery cancellation; update delivery rate",
+     "visual": "Production • preparation • handover"
+    },
+    {
+     "id": "s5t2",
+     "name": "Delivery booking",
+     "driver": "Select handover time and review checklist.",
+     "accelerator": "Sales & Service Agent",
+     "action": "Guide preparation; confirm dealer slot.",
+     "scene": {
+      "channel": "Delivery booking",
+      "prompt": "Select a convenient handover window.",
+      "cta": "Confirm demo handover",
+      "response": "Sample handover recorded for Friday, 2:00 PM.",
+      "source": "Mock dealer schedule",
+      "event": "Handover selected"
+     },
+     "friction": "Handover coordination relies on phone and manual calendars.",
+     "driverImpact": "Choose an appropriate handover slot and know what to bring.",
+     "businessImpact": "Improve dealer scheduling efficiency and reduce failed handovers.",
+     "kpi": "Handover show rate; time to schedule",
+     "visual": "Delivery appointment • checklist"
+    },
+    {
+     "id": "s5t3",
+     "name": "Companion app & account",
+     "driver": "Install app, authenticate and pair eligible vehicle.",
+     "accelerator": "Ready-to-Use Journeys + ON.X",
+     "action": "Guide activation and setup.",
+     "scene": {
+      "channel": "Companion app",
+      "prompt": "Pair your fictional vehicle to your demo profile.",
+      "cta": "Activate demo vehicle",
+      "response": "Vehicle DEMO-VIN-0081 paired in simulation. No actual vehicle accessed.",
+      "source": "Mock identity & vehicle API",
+      "event": "Vehicle activation recorded"
+     },
+     "friction": "Account activation and VIN pairing are confusing.",
+     "driverImpact": "Authenticate once, connect the eligible vehicle and access owner features.",
+     "businessImpact": "Increase digital activation and future connected-service adoption.",
+     "kpi": "App activation within 7 days; pairing completion",
+     "visual": "Pair DEMO-VIN • owner account"
+    },
+    {
+     "id": "s5t4",
+     "name": "First-use education",
+     "driver": "Learn digital key, charging, controls and safety features.",
+     "accelerator": "ON.X + Service Agent",
+     "action": "Ground guidance in approved manuals.",
+     "scene": {
+      "channel": "Owner education",
+      "prompt": "Learn how charging and digital keys work.",
+      "cta": "Open guidance",
+      "response": "Demo charging checklist: consult your approved manual and verify charger compatibility.",
+      "source": "Approved-content concept",
+      "event": "Feature guide viewed"
+     },
+     "friction": "Customers leave the dealer without understanding key features.",
+     "driverImpact": "Learn charging, digital keys and relevant functions at their own pace.",
+     "businessImpact": "Reduce routine support contacts and improve feature adoption.",
+     "kpi": "Tutorial completion; support contacts per new owner",
+     "visual": "First-use guide • charging • digital key"
+    },
+    {
+     "id": "s5t5",
+     "name": "Feature / accessory activation",
+     "driver": "Enroll in eligible service or order useful accessories.",
+     "accelerator": "ON.E + ON.Match",
+     "action": "Recommend compatible options; confirm entitlements.",
+     "scene": {
+      "channel": "Connected services",
+      "prompt": "Review available owner services and entitlements.",
+      "cta": "Explore services",
+      "response": "Sample connected-services trial displayed. No subscription activated.",
+      "source": "Mock entitlement service",
+      "event": "Entitlements reviewed"
+     },
+     "friction": "Entitlements and accessories are difficult to discover after delivery.",
+     "driverImpact": "Understand available services, terms and compatible products before choosing.",
+     "businessImpact": "Increase first-month service and accessory attachment and reduce unactivated entitlements.",
+     "kpi": "Entitlement activation; first-month attach; return rate",
+     "visual": "Owner services • trial eligibility"
+    }
+   ]
+  },
+  {
+   "id": "drive",
+   "name": "Drive",
+   "short": "Enable mobility",
+   "tag": "ON.X / AI Agents",
+   "title": "Make daily mobility more useful",
+   "sub": "From vehicle data and preferences to approved services.",
+   "kpi": "Connected-service usage • ARPU • partner conversion",
+   "handoff": "Permitted usage + health events → service or retention",
+   "data": "Telematics, location permissions, maps, charging, billing and partner APIs",
+   "guard": "No distracting interactions; driver-safe HMI; confirmation for transactions.",
+   "steps": [
+    {
+     "id": "s6t1",
+     "name": "Personal settings",
+     "driver": "Sync permitted driver preferences and departure context.",
+     "accelerator": "Ready-to-Use Journeys",
+     "action": "Orchestrate approved profile and vehicle events.",
+     "scene": {
+      "channel": "Connected profile",
+      "prompt": "Review your saved mobility preferences.",
+      "cta": "Sync demo preferences",
+      "response": "Sample commute and preferred charging settings shown. No vehicle commands sent.",
+      "source": "Demo profile · permission",
+      "event": "Preferences reviewed"
+     },
+     "friction": "Driver preferences are fragmented across app and vehicle.",
+     "driverImpact": "Review and synchronize permitted settings for a consistent daily experience.",
+     "businessImpact": "Increase active connected-user engagement and reduce repetitive setup support.",
+     "kpi": "Monthly active connected users; sync success rate",
+     "visual": "Driver profile • preferences • privacy"
+    },
+    {
+     "id": "s6t2",
+     "name": "Trip / charging plan",
+     "driver": "Review range-aware route and charging options.",
+     "accelerator": "ON.X + AI Agent",
+     "action": "Explain options from trusted mobility APIs.",
+     "scene": {
+      "channel": "Trip planner",
+      "prompt": "Plan a trip with an illustrative charging stop.",
+      "cta": "Plan sample route",
+      "response": "Sample charging stop added to the demonstration route. Live routing not connected.",
+      "source": "Mock mobility data",
+      "event": "Trip plan shown"
+     },
+     "friction": "Charging and route information requires multiple apps.",
+     "driverImpact": "Plan an illustrative trip and see charging options in one place.",
+     "businessImpact": "Drive repeat connected-service use and partner conversion while improving trip confidence.",
+     "kpi": "Trip-plan completion; charging referral conversion",
+     "visual": "Trip planner • sample charging stop"
+    },
+    {
+     "id": "s6t3",
+     "name": "Partner services",
+     "driver": "Find parking, charging or nearby services.",
+     "accelerator": "AI Agents + ON.Browser",
+     "action": "Navigate supported partner discovery.",
+     "scene": {
+      "channel": "Mobility services",
+      "prompt": "Find a parking or charging partner.",
+      "cta": "Find service",
+      "response": "Two fictional partner options displayed. Actual availability and terms not verified.",
+      "source": "Demo partner catalog",
+      "event": "Partner options displayed"
+     },
+     "friction": "Finding parking or charging services disrupts the journey.",
+     "driverImpact": "Find relevant partner options with transparent availability and terms.",
+     "businessImpact": "Unlock partner referral or transaction contribution and increase ecosystem usage.",
+     "kpi": "Partner click-to-conversion; partner contribution",
+     "visual": "Nearby charging • parking • availability"
+    },
+    {
+     "id": "s6t4",
+     "name": "Contextual commerce",
+     "driver": "Select charging, parking, accessories or connected subscription.",
+     "accelerator": "ON.E + ON.Match",
+     "action": "Surface eligible offers and consented checkout.",
+     "scene": {
+      "channel": "Connected commerce",
+      "prompt": "Review a relevant mobility service offer.",
+      "cta": "Review demo checkout",
+      "response": "Sample offer displayed; explicit confirmation would be required for a real transaction.",
+      "source": "Mock commerce / billing",
+      "event": "Offer reviewed"
+     },
+     "friction": "Disconnected checkout creates unnecessary steps and distractions.",
+     "driverImpact": "Review an eligible mobility offer when it is safe and explicitly approve it.",
+     "businessImpact": "Grow connected-service revenue and reduce abandoned partner transactions.",
+     "kpi": "Connected ARPU; offer-to-purchase rate; cancellation rate",
+     "visual": "Mobility offer • review • confirm"
+    },
+    {
+     "id": "s6t5",
+     "name": "Feedback & continued use",
+     "driver": "Report issue or rate service; adapt future engagement.",
+     "accelerator": "Data Analytics Portal + Journeys",
+     "action": "Observe outcomes and trigger care.",
+     "scene": {
+      "channel": "Feedback",
+      "prompt": "Tell us how the connected experience worked.",
+      "cta": "Submit sample feedback",
+      "response": "Feedback event recorded locally in the demo.",
+      "source": "Demo experience events",
+      "event": "Mobility feedback recorded"
+     },
+     "friction": "Poor experiences go unnoticed or repeat across journeys.",
+     "driverImpact": "Provide feedback and receive more appropriate future assistance.",
+     "businessImpact": "Identify service defects early and improve ongoing engagement and retention.",
+     "kpi": "Feedback completion; repeat issue rate; active-user retention",
+     "visual": "Rate your connected experience"
+    }
+   ]
+  },
+  {
+   "id": "service",
+   "name": "Service",
+   "short": "Proactive care",
+   "tag": "AI Agent / Journeys",
+   "title": "Move from reactive support to proactive care",
+   "sub": "From vehicle signal to resolution and a trusted service relationship.",
+   "kpi": "Service return • first-contact resolution • cost-to-serve • NPS",
+   "handoff": "Service outcome + satisfaction → loyalty / renewal",
+   "data": "Diagnostics, DMS, service scheduler, warranty, CRM and parts",
+   "guard": "No autonomous diagnosis or repair; authorized technician validates safety advice.",
+   "steps": [
+    {
+     "id": "s7t1",
+     "name": "Vehicle health signal",
+     "driver": "Receive a validated maintenance or service alert.",
+     "accelerator": "Predictive Recommendations Model",
+     "action": "Prioritize care using approved signals.",
+     "scene": {
+      "channel": "Vehicle health",
+      "prompt": "A scheduled maintenance reminder is available.",
+      "cta": "Inspect alert",
+      "response": "Demo reminder: routine inspection due. An authorized technician validates real maintenance needs.",
+      "source": "Mock telematics event",
+      "event": "Service alert reviewed"
+     },
+     "friction": "Maintenance reminders arrive late or without context.",
+     "driverImpact": "Receive a clear, validated care reminder before a routine issue becomes disruptive.",
+     "businessImpact": "Increase authorized service return and reduce avoidable reactive support demand.",
+     "kpi": "Alert-to-booking rate; scheduled service return",
+     "visual": "Maintenance reminder • routine inspection"
+    },
+    {
+     "id": "s7t2",
+     "name": "Support & triage",
+     "driver": "Ask about alert, maintenance or warranty.",
+     "accelerator": "AI Agent for Sales & Service",
+     "action": "Ground support; escalate safety issues.",
+     "scene": {
+      "channel": "Service assistant",
+      "prompt": "What does the maintenance reminder mean?",
+      "cta": "Ask service agent",
+      "response": "The sample reminder suggests scheduling a routine inspection. Escalate actual safety concerns to qualified support.",
+      "source": "Demo service knowledge",
+      "event": "Support response shown"
+     },
+     "friction": "Owners cannot interpret alerts or find reliable guidance.",
+     "driverImpact": "Get approved information and reach qualified support when necessary.",
+     "businessImpact": "Resolve routine questions efficiently and route complex cases to the right specialist.",
+     "kpi": "First-contact resolution; escalation accuracy; cost/contact",
+     "visual": "Ask service assistant • maintenance guidance"
+    },
+    {
+     "id": "s7t3",
+     "name": "Appointment & parts",
+     "driver": "Choose authorized dealer and available service slot.",
+     "accelerator": "Service Agent + ON.E",
+     "action": "Integrate service booking and parts availability.",
+     "scene": {
+      "channel": "Service booking",
+      "prompt": "Choose a mock service appointment.",
+      "cta": "Book demo service",
+      "response": "Sample appointment recorded; no actual dealer contacted.",
+      "source": "Mock service scheduler",
+      "event": "Service booking recorded"
+     },
+     "friction": "Calling a dealer to check slots and parts creates delay.",
+     "driverImpact": "Request an available appointment and receive a clear next step.",
+     "businessImpact": "Increase workshop utilization and reduce scheduling workload and unproductive visits.",
+     "kpi": "Service booking conversion; slot utilization; parts readiness",
+     "visual": "Service appointment • authorized dealer"
+    },
+    {
+     "id": "s7t4",
+     "name": "Repair status / approval",
+     "driver": "Review estimate, authorize work, receive updates.",
+     "accelerator": "Ready-to-Use Journeys",
+     "action": "Notify; preserve explicit approval trail.",
+     "scene": {
+      "channel": "Repair status",
+      "prompt": "Review a fictional estimate and service status.",
+      "cta": "Review estimate",
+      "response": "Demo estimate available for review. No repair authorization or payment has occurred.",
+      "source": "Mock DMS",
+      "event": "Repair estimate reviewed"
+     },
+     "friction": "Repair costs and status are opaque until collection.",
+     "driverImpact": "Review an estimate and status with an explicit approval trail.",
+     "businessImpact": "Reduce status calls and authorization delays; protect trust and service revenue.",
+     "kpi": "Approval cycle time; status contacts/job; estimate acceptance",
+     "visual": "Repair estimate • status • approval"
+    },
+    {
+     "id": "s7t5",
+     "name": "Resolution / feedback",
+     "driver": "Receive service summary and share satisfaction.",
+     "accelerator": "Data Analytics Portal + Journeys",
+     "action": "Track closure and recover poor experience.",
+     "scene": {
+      "channel": "Service feedback",
+      "prompt": "Share satisfaction after the appointment.",
+      "cta": "Submit feedback",
+      "response": "Sample rating recorded; a low rating will create a recovery scenario in Retain.",
+      "source": "Demo feedback event",
+      "event": "Service feedback recorded"
+     },
+     "friction": "Negative service experiences may go unresolved.",
+     "driverImpact": "See a clear service summary and provide feedback that can trigger recovery.",
+     "businessImpact": "Retain at-risk owners, improve service quality and prevent premature promotional outreach.",
+     "kpi": "Feedback response; recovery closure; repeat service rate",
+     "visual": "Service summary • satisfaction score"
+    }
+   ]
+  },
+  {
+   "id": "retain",
+   "name": "Retain",
+   "short": "Grow lifetime value",
+   "tag": "Predictive Models / Journeys",
+   "title": "Earn the next purchase, not just the next click",
+   "sub": "From ongoing ownership engagement to renewal and advocacy.",
+   "kpi": "Repurchase • retention • service return • customer lifetime value",
+   "handoff": "Renewed consent + next-vehicle intent → Discovery / Research",
+   "data": "CRM/CDP, service history, usage permission, finance, loyalty and inventory",
+   "guard": "Suppress irrelevant offers; human-approved renewal eligibility; honor preferences.",
+   "steps": [
+    {
+     "id": "s8t1",
+     "name": "Owner engagement",
+     "driver": "Get useful tips and relevant feature education.",
+     "accelerator": "Ready-to-Use Journeys + ON.X",
+     "action": "Trigger context-aware education.",
+     "scene": {
+      "channel": "Owner app",
+      "prompt": "Receive useful guidance based on your ownership context.",
+      "cta": "Show care tip",
+      "response": "Seasonal care and feature education selected. Outreach is subject to permission.",
+      "source": "Demo owner profile",
+      "event": "Owner engagement reviewed"
+     },
+     "friction": "Owners receive generic messages unrelated to their vehicle.",
+     "driverImpact": "See timely tips and education that match ownership needs and preferences.",
+     "businessImpact": "Increase useful engagement, feature adoption and permissioned retention.",
+     "kpi": "Owner-app active rate; care-tip engagement; opt-outs",
+     "visual": "Owner care • seasonal checklist"
+    },
+    {
+     "id": "s8t2",
+     "name": "Loyalty & subscriptions",
+     "driver": "View benefits, expiry and eligible renewal offers.",
+     "accelerator": "ON.Match + ON.E",
+     "action": "Recommend benefits; manage subscription checkout.",
+     "scene": {
+      "channel": "Loyalty & subscriptions",
+      "prompt": "See relevant benefits and compatible accessories.",
+      "cta": "Recommend benefits",
+      "response": "Sample benefit: eligible charging-plan renewal or cargo organizer. Terms are fictional.",
+      "source": "Mock loyalty / catalog",
+      "event": "Benefit viewed"
+     },
+     "friction": "Benefits and renewal dates are hard to understand.",
+     "driverImpact": "Discover relevant, eligible plans and loyalty benefits with clear terms.",
+     "businessImpact": "Increase renewal and accessory contribution without excessive discounting.",
+     "kpi": "Subscription renewal; benefit redemption; incremental gross margin",
+     "visual": "Your benefits • renewal • compatible accessories"
+    },
+    {
+     "id": "s8t3",
+     "name": "At-risk / win-back",
+     "driver": "Receive helpful outreach if satisfaction or usage declines.",
+     "accelerator": "Predictive Recommendations Model + Journeys",
+     "action": "Flag risk; prioritize recovery.",
+     "scene": {
+      "channel": "Customer recovery",
+      "prompt": "Review the owner’s service experience before sending an offer.",
+      "cta": "Evaluate recovery",
+      "response": "A low service rating should trigger a recovery case, not an upsell.",
+      "source": "Demo satisfaction signal",
+      "event": "Recovery evaluated"
+     },
+     "friction": "A dissatisfied customer receives sales messages instead of help.",
+     "driverImpact": "Receive a service recovery response before another offer.",
+     "businessImpact": "Prevent avoidable churn and protect future repurchase and service contribution.",
+     "kpi": "Recovery SLA; recovered-owner retention; promotion suppression accuracy",
+     "visual": "Recovery case • assigned specialist"
+    },
+    {
+     "id": "s8t4",
+     "name": "Lease-end / trade-in",
+     "driver": "Explore verified trade-in and lease-end options.",
+     "accelerator": "Sales Agent + ON.Match",
+     "action": "Explain available offers and alternatives.",
+     "scene": {
+      "channel": "Renewal center",
+      "prompt": "Compare keep, return, trade-in or upgrade pathways.",
+      "cta": "Explore renewal",
+      "response": "Illustrative renewal choices shown; finance and valuation require confirmation.",
+      "source": "Mock contract and trade-in data",
+      "event": "Renewal options reviewed"
+     },
+     "friction": "Lease-end and trade-in choices arrive too late or lack transparency.",
+     "driverImpact": "Compare verified keep, return, trade-in or upgrade options in time.",
+     "businessImpact": "Increase renewal pipeline and repurchase opportunities; improve timing of dealer outreach.",
+     "kpi": "Renewal engagement; trade-in lead-to-sale; retention",
+     "visual": "Renewal center • keep / return / upgrade"
+    },
+    {
+     "id": "s8t5",
+     "name": "Repurchase / advocacy",
+     "driver": "Save next vehicle, book visit, refer or share feedback.",
+     "accelerator": "ON.X + Ready-to-Use Journeys",
+     "action": "Restart discovery with approved context.",
+     "scene": {
+      "channel": "Next vehicle",
+      "prompt": "Return to Research with saved, permissioned context.",
+      "cta": "Save next-vehicle interest",
+      "response": "Next-vehicle interest saved locally. The journey can now restart without repeating approved context.",
+      "source": "Demo CRM · consent",
+      "event": "Renewal interest recorded"
+     },
+     "friction": "A repeat purchase begins from scratch with no useful context.",
+     "driverImpact": "Resume a new vehicle search using approved preferences and optionally refer others.",
+     "businessImpact": "Lower repeat acquisition cost and grow repeat sales and referrals.",
+     "kpi": "Repurchase rate; referral conversion; customer lifetime value",
+     "visual": "Next vehicle • saved preferences • referral"
+    }
+   ]
+  }
+ ],
+ "portfolio": [
+  {
+   "accelerator": "ON.Optima / ON.Browser",
+   "capability": "AEO, content enrichment; agent connectivity",
+   "application": "AI discoverability, agent-readable vehicle facts",
+   "stages": "Discovery / Research"
+  },
+  {
+   "accelerator": "ON.X",
+   "capability": "Agentic assistant / guided navigation",
+   "application": "Vehicle advisor, ownership assistance, comparison",
+   "stages": "Discovery / Research / Drive"
+  },
+  {
+   "accelerator": "ON.Match",
+   "capability": "AI-driven catalog recommendations",
+   "application": "Trim, accessory and renewal matching (adapted)",
+   "stages": "Research / Purchase / Retain"
+  },
+  {
+   "accelerator": "ON.E",
+   "capability": "Composable commerce templates",
+   "application": "Checkout, parts, accessories, subscriptions (adapted)",
+   "stages": "Purchase / Service / Retain"
+  },
+  {
+   "accelerator": "Ready-to-Use Journeys",
+   "capability": "Preconfigured omnichannel orchestration",
+   "application": "Nurture, appointment, activation, service, renewal",
+   "stages": "All eight stages"
+  },
+  {
+   "accelerator": "AI Agents / Consultant Portal",
+   "capability": "Sales, service and marketing assistance",
+   "application": "Dealer handoff, content drafts, triage, owner recovery",
+   "stages": "Test Drive / Purchase / Service"
+  },
+  {
+   "accelerator": "Data Analytics / predictive models",
+   "capability": "Unified profiles, monitoring and analytics",
+   "application": "Journey conversion, propensity, churn hypotheses",
+   "stages": "All eight stages"
+  },
+  {
+   "accelerator": "CX-Ray / Journey Tracker / DXMA",
+   "capability": "Journey diagnosis, tracking, maturity assessment",
+   "application": "Detect friction, prioritize improvements and validate ROI",
+   "stages": "Cross-journey delivery"
+  }
+ ],
+ "measures": [
+  {
+   "stage": "Discovery",
+   "kpi": "Qualified lead rate",
+   "definition": "Qualified leads / eligible discovery sessions",
+   "owner": "Marketing"
+  },
+  {
+   "stage": "Research",
+   "kpi": "Configuration completion",
+   "definition": "Saved complete builds / configurations started",
+   "owner": "Digital Sales"
+  },
+  {
+   "stage": "Test Drive",
+   "kpi": "Show rate",
+   "definition": "Attended appointments / confirmed bookings",
+   "owner": "Dealer Sales"
+  },
+  {
+   "stage": "Purchase",
+   "kpi": "Quote-to-sale",
+   "definition": "Completed sales / eligible quotes",
+   "owner": "Sales / Finance"
+  },
+  {
+   "stage": "Onboard",
+   "kpi": "Vehicle activation",
+   "definition": "Verified paired owners / eligible deliveries",
+   "owner": "Connected Services"
+  },
+  {
+   "stage": "Drive",
+   "kpi": "Connected-service ARPU",
+   "definition": "Connected service revenue / active paying users",
+   "owner": "Mobility Services"
+  },
+  {
+   "stage": "Service",
+   "kpi": "Service return rate",
+   "definition": "Returning eligible owners / eligible prior service owners",
+   "owner": "Aftersales"
+  },
+  {
+   "stage": "Retain",
+   "kpi": "Repurchase rate",
+   "definition": "Repeat buyers / eligible owner cohort",
+   "owner": "CRM / Loyalty"
+  }
+ ]
+}

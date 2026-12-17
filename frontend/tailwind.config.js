@@ -14,7 +14,18 @@ module.exports = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      fontFamily: {
+        display: ['"Big Shoulders Display"', 'sans-serif'],
+        sans: ['"Hanken Grotesk"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
       colors: {
+        abyss: '#07090E',
+        surface: '#0D111A',
+        line: 'rgba(255,255,255,0.1)',
+        ink: { DEFAULT: '#F8FAFC', 2: '#A9B4C6', 3: '#8592A6' },
+        fpt: '#F37021',
+        cyan: '#00F0FF',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
