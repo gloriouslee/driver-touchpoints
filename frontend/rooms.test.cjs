@@ -69,3 +69,21 @@ test('deployment advertises solo mode until configured and rejects untrusted wri
   request.body={code:'x'.repeat(1100)};
   assert.equal(await handler(request,response), 400);
 });
+
+test("only one new device can claim a visitor and the display does not receive the ticket",async()=>{
+  const call=server();
+  const [, {id,admin}]=await call("create",{code});
+  const room=(path,body)=>call(id+"/"+path,body);
+  const a={secret:"a".repeat(36)};
+  a.number=(await room("join",a))[1].number;
+  await room("choose",{...a,step:0,choice:0});
+  const [, {ticket}]=await room("transfer",a);
+  assert.ok(!JSON.stringify(await room("status",{admin})).includes(ticket));
+  const claims=await Promise.all(["b","c"].map(x=>room("redeem",{ticket,number:a.number,secret:x.repeat(36)})));
+  assert.deepEqual(claims.map(([status])=>status).sort(),[200,410]);
+  assert.deepEqual(claims.find(([s])=>s===200)[1].steps,[0]);
+  assert.equal((await room("sync",a))[0],403);
+  assert.equal((await room("cancel",a))[0],403);
+  await room("close",{admin});
+  assert.equal((await room("redeem",{...a,ticket}))[0],410);
+});

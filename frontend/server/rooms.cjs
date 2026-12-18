@@ -9,9 +9,37 @@ function guestView({ number, steps, times, version, sales, service }) {
   return { number, steps, times, version, sales, service };
 }
 
+// Keep presenter and visitor credentials out of QR codes. Only the new device knows its next secret.
+function transfer(action, guest, body, now, guests) {
+  if (!["transfer","redeem","cancel"].includes(action)) return null;
+  if (!guest || !valid(body.secret)) return [403];
+  if (action === "redeem") {
+    if (!valid(body.ticket)) return [410];
+    // Acknowledgement may have been lost. Only the device that already claimed the ticket can retry.
+    if (guest.secret === body.secret && guest.claimed === body.ticket) return [200,guestView(guest)];
+    if (guest.pendingMove?.ticket !== body.ticket || now >= guest.pendingMove.until) return [410];
+    if (guests.some(g=>g.secret === body.secret)) return [400];
+    guest.secret = body.secret;
+    guest.claimed = body.ticket;
+    delete guest.pendingMove;
+    guest.last = now;
+    guest.version++;
+    return [200, guestView(guest)];
+  }
+  if (guest.secret !== body.secret) return [403];
+  if (action === "cancel") {
+    delete guest.pendingMove;
+    return [200,{}];
+  }
+  guest.pendingMove = { ticket:token(), until:now+60000 };
+  return [200,{ticket:guest.pendingMove.ticket}];
+}
+
 function transition(room, action, body, now) {
   const { number, secret, admin, choice, step, kind } = body;
   const guest = room.guests.find(item => item.number === number);
+  const move = transfer(action, guest, body, now, room.guests);
+  if (move) return move;
   if (action === "join") {
     if (!valid(secret)) return [400];
     const existing = room.guests.find(item => item.secret === secret);
@@ -105,4 +133,4 @@ async function execute(route, body, command, code) {
   return [429];
 }
 
-module.exports = { execute };
+module.exports = { execute, transfer };

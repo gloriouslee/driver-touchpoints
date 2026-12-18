@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
-import {Link, useLocation} from "react-router-dom";
+import {MoveSession, PersonalGuide} from "../components/showcase/PhoneGuide";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import {ArrowRight, Check, ChevronRight, Mail, Radio, WifiOff} from "lucide-react";
 import {Logo} from "../components/Logo";
 import {post, readSession, remember, useCommand, useRoom, visitorSecret} from "../lib/boothSync";
@@ -35,12 +36,13 @@ function Story({guest,select,locked}){
     <div className="bp-progress" role="progressbar" aria-label="Journey progress" aria-valuenow={n} aria-valuemin={0} aria-valuemax={8}>
       {options.map((_,index)=><i key={index} data-done={index<n}/>)}
     </div>
-    <div key={n} className="bp-step">
+    <div className="bp-step">
       <small>{events[n]} · {n} / 8</small>
       <h1>{prompts[n]}</h1>
       {n===5 && <b className="bp-sender"><img src="/drive/gmail.ico" alt="Gmail" width="20"/>{d.journey.sender}</b>}
       {n===6 && <b className="bp-sender">Agentforce · Aurora Motors</b>}
       <p>{detail}</p>
+      <PersonalGuide step={n} detail={detail}/>
       {n===7&&!guest.sales&&<p className="bp-wait"><Radio size={17}/> Watch for a reply from Mia on this screen.</p>}
       {n===8&&<AdvisorMessage kind="service" record={guest.service}/>}
       <AdvisorMessage kind="sales" record={guest.sales}/>
@@ -59,13 +61,14 @@ function Guest({id,auth,clear}) {
   const {snapshot,expired,offline,accept}=useRoom(id,auth);
   const {busy,error,run}=useCommand();
   useEffect(()=>{if(expired)remember("booth.guest."+id,null);},[expired,id]);
-  if(expired)return <div role="status"><h1>Session ended</h1><p>Scan the current booth code to join a new session.</p></div>;
+  if(expired)return <div role="status"><h1>Disconnected</h1><p>If you moved this session, continue on your new device. Otherwise scan the booth code to join again.</p></div>;
   return <>
     <small className="bp-chip">{offline?<WifiOff size={15}/>:<Radio size={15}/>} Visitor {auth.number} · {offline?"Reconnecting…":snapshot?"Connected":"Connecting…"}</small>
     {snapshot&&<Story guest={snapshot} locked={busy||offline} select={choice=>run(async()=>{
       accept(await post(id+"/choose",{...auth,choice,step:snapshot.steps.length}));
     })}/>}
     {error&&<p role="alert">{error}</p>}
+    {snapshot&&<MoveSession id={id} auth={auth} locked={busy||offline}/>}
     <button className="bp-leave" disabled={busy} onClick={()=>run(async()=>{
       await post(id+"/leave",auth);
       clear();
@@ -73,17 +76,23 @@ function Guest({id,auth,clear}) {
   </>;
 }
 
-function Join({id}) {
+function Join({id,number,ticket}) {
+  const navigate=useNavigate();
   const key="booth.guest."+id;
   const [auth,setAuth]=useState(()=>readSession(key));
   const [secret,setSecret]=useState(visitorSecret);
   const {busy,error,run}=useCommand();
-  const valid=/^[0-9a-f]{36}$/.test(id);
+  const valid=/^[0-9a-f]{36}$/.test(id) && (ticket===undefined && number===undefined ||
+    /^[0-9a-f]{36}$/.test(ticket) && /^[1-9][0-9]*$/.test(number));
   function join(){
     run(async()=>{
-      const {number}=await post(id+"/join",{secret});
-      remember(key,{number,secret});
-      setAuth({number,secret});
+      const next=ticket ? await post(id+"/redeem",{secret,number:Number(number),ticket}) :
+        await post(id+"/join",{secret});
+      if(!Number.isInteger(next.number))throw Error("Check the booth connection.");
+      const session={number:next.number,secret};
+      remember(key,session);
+      setAuth(session);
+      if(ticket)navigate("/join#"+id,{replace:true});
     });
   }
   return <main className="bp-page" style={{"--bp-photo":"url("+HERO_IMG+")"}}>
@@ -94,10 +103,11 @@ function Join({id}) {
         {auth?<Guest {...{id,auth}} clear={()=>{remember(key,null);setAuth(null);setSecret(visitorSecret());}}/>:
           <>
             <small>FPT DCX / Connected experience</small>
-            <h1>Drive the booth demo</h1>
+            <h1>{ticket?"Continue on this device":"Drive the booth demo"}</h1>
+            {ticket && <p>Accept only your own transfer. This disconnects the previous device. If the code expires, request another from that device.</p>}
             <p>Your choices appear on the shared display under a visitor number. All vehicles, messages and bookings are simulated.</p>
             <p className="bp-sender"><Check size={17}/> No name or email needed</p>
-            {valid?<button className="bp-choice bp-primary" onClick={join} disabled={busy}>Join display <ArrowRight size={18}/></button>:
+            {valid?<button className="bp-choice bp-primary" onClick={join} disabled={busy}>{ticket?"Accept transfer":"Join display"} <ArrowRight size={18}/></button>:
               <p role="alert">Scan a current booth code to join.</p>}
             {error&&<p role="alert">{error}</p>}
           </>}
@@ -107,6 +117,6 @@ function Join({id}) {
   </main>;
 }
 export default function Participant(){
-  const id=useLocation().hash.slice(1);
-  return <Join key={id} id={id}/>;
+  const [id,number,ticket,...rest]=useLocation().hash.slice(1).split(".");
+  return <Join key={id} id={rest.length?"":id} number={number} ticket={ticket}/>;
 }

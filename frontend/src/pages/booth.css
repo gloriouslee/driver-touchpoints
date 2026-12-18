@@ -88,3 +88,14 @@
 .bp-incoming p{margin:6px 0}
 @media(max-width:520px){.bp-page{background:white;padding:0;display:block}.bp-card{width:100%;border-radius:0;box-shadow:none}.bp-brand{padding:12px 20px}.bp-brand img{height:30px}.bp-content{padding:20px}}
 @media(prefers-reduced-motion:reduce){.bp-page *,.bp-page *::before,.bp-page *::after{animation:none!important}}
+
+.bp-guide{background:#eff5ff;border-radius:14px;padding:10px 14px;margin:14px 0;color:#164276;font-size:14px}
+.bp-guide>div,.bp-guide button,.bp-transfer .bp-solo{display:flex;align-items:center;gap:7px}
+.bp-guide b{flex:1}.bp-guide button{padding:7px;font-weight:650}
+.bp-guide span{display:block;margin:4px 0}
+.bp-transfer{text-align:center;border-top:1px solid #e0e7f0;margin-top:18px}
+.bp-transfer b{display:block;margin-top:14px}
+.bp-transfer svg{margin:0 auto}
+.bp-transfer .bp-solo{justify-content:center}
+.bp-transfer .bp-solo svg{margin:0}
+.bp-transfer a{font-weight:650;color:#034ea2;text-decoration:underline}
