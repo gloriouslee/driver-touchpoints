@@ -71,7 +71,13 @@ export default function Service({id,data,update,car,go}){
   const feed=useRef(),timer=useRef();
   useEffect(()=>()=>clearTimeout(timer.current),[]);
   const question=data.question?.target===id?data.question.text:prompts[id];
-  useEffect(()=>{const node=feed.current;node.scrollTop=node.scrollHeight;},[pending,menu,data.ticket,data.booking,data.question,hint]);
+  useEffect(()=>{
+    const node=feed.current;
+    if(pending||menu||hint){node.scrollTop=node.scrollHeight;return;}
+    const asks=node.querySelectorAll(".ask");
+    const current=asks[asks.length-1];
+    node.scrollTop=current?current.getBoundingClientRect().top-node.getBoundingClientRect().top+node.scrollTop-12:0;
+  },[pending,menu,data.question,hint,id]);
   function send(text){
     if(pending){clearTimeout(timer.current);wait("");type(pending);say("Stopped. Edit your question or try again.");return;}
     if(!text.trim())return;
@@ -93,7 +99,7 @@ export default function Service({id,data,update,car,go}){
       <div className="care-brand"><i>A</i>Aurora Care</div>
       <div className="care-widget" inert={!!pending}>
       {id==="lookup"?<><h3>Services for your {car.name}</h3>
-        {Object.entries(services).map(([name,[duration,price]])=><button key={name} className="workshop" aria-pressed={name===data.service} onClick={()=>update({service:name})}><span>{name}<small>{duration}</small></span><b>{price}</b></button>)}
+        {Object.entries(services).map(([name,[duration,price]])=><button key={name} className="workshop" aria-pressed={name===data.service} onClick={()=>update({service:name})}><img alt="" src={"/drive/"+({"Annual inspection":"s7t3","Battery check":"charge","Tire rotation":"s7t5"})[name]+".jpg"}/><span>{name}<small>{duration}</small></span><b>{price}</b></button>)}
         <p>{services[data.service][2]}</p><button className="solid" onClick={()=>send("Book a "+data.service.toLowerCase())}>Find a time</button></>:
         id==="booking"?<Appointment {...{data,update,car}}/>:<Complaint {...{data,update,car}}/>}
       </div></>}

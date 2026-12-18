@@ -27,6 +27,45 @@ test.each(screens.map(s=>[s.path,s]))("opens %s with no existing records",(_,s)=
 });
 const button=t=>Array.from(node.querySelectorAll("button")).find(b=>b.textContent===t);
 const click=t=>act(()=>button(t).click());
+
+test("switching the showroom vehicle updates imagery, price, range and favorites",()=>{
+ let d=seed();
+ const save=p=>{d=merge(d,p);render(screens[2],d,save);};
+ render(screens[2],d,save);
+ const hero=()=>node.querySelector(".au-stage img").src;
+ click("Aurora E5");
+ const original=hero();
+ click("Aurora E9");
+ expect(hero()).not.toEqual(original);
+ expect(node.textContent).toContain("$42,900");
+ expect(node.textContent).toContain("323 mi");
+ act(()=>node.querySelector('[aria-label="Save model"]').click());
+ expect(d.savedModels).toEqual([2]);
+ act(()=>node.querySelector('[aria-label="Next photo"]').click());
+ expect(node.querySelector(".au-stage img").alt).toBe("Passenger cabin");
+ click("Aurora E5");
+ expect(hero()).toEqual(original);
+ expect(node.querySelector('[aria-label="Save model"]').getAttribute("aria-pressed")).toBe("false");
+});
+test("drive booking requires a date and time and attaches the final selection to Sales",()=>{
+ let d=seed();
+ const save=p=>{d=merge(d,p);render(screens[11],d,save);};
+ render(screens[11],d,save);
+ const dates=daysFor(d.dealer);
+ const [a,b]=dates.map((x,i)=>i).filter(i=>dates[i].slots.length);
+ const choose=i=>act(()=>node.querySelectorAll(".visit-days button")[i].click());
+ choose(a);
+ act(()=>node.querySelector('.visit-where[aria-pressed]').click());
+ expect(button("Confirm test drive").disabled).toBe(false);
+ choose(b);
+ expect(button("Confirm test drive").disabled).toBe(true);
+ act(()=>node.querySelector('.visit-where[aria-pressed]').click());
+ click("Confirm test drive");
+ expect(d.lead.appointment).toContain(dates[b].label);
+ expect(d.lead.appointment).toContain(dates[b].slots[0]);
+ expect(d.lead.appointment).toBe(d.test);
+});
+
 test("service case is only created after review",()=>{
  let data=seed();const submit=p=>{data=merge(data,p);render(screens[34],data,submit);};
  render(screens[34],data,submit);click("Ask an advisor");expect(data.ticket).toBeFalsy();

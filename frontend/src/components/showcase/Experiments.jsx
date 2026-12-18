@@ -2,7 +2,7 @@ import {useState} from "react";
 import {seed,merge} from "../../data/ces";
 import Service from "./Service";
 import {vehicles} from "../../data/showcase";
-import {MapView} from "./Step";
+import MapView from "./MapView";
 
 export default function Experiments({kind,index}){
  const [data,setData]=useState(seed);

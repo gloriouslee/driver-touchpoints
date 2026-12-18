@@ -1,3 +1,5 @@
+import DiscoveryChat from "./DiscoveryChat";
+import {Store,TestVisit,Garage} from "./Aurora";
 import Step from "./Step";
 import {screenNumber} from "../../data/screens";
 import Vehicle from "./Vehicle";
@@ -32,7 +34,7 @@ function StatusBar() {
   </div>;
 }
 
-function Phone({ scene, children, car }) {
+function Phone({ scene, children, car, context }) {
   const n=screenNumber(scene);
   const service=["lookup","booking","complaint"].includes(scene.id)&&![31,34].includes(n);
   const chat=service||["ads","intent"].includes(scene.id);
@@ -41,7 +43,7 @@ function Phone({ scene, children, car }) {
   return <div className="phone-frame">
     <div className="handset">
     <StatusBar />
-    {service?children:<><div className="phone-title"><Icon size={18} />{n===31?"Vehicle health":n===34?"Aurora Service":n===14?"Test drive":channels[scene.id]}</div>
+    {n===2||n===4?<DiscoveryChat {...context} ad={n===2}/>:n>=11&&n<=13?<div className="phone-scroll" data-lenis-prevent><TestVisit {...context}/></div>:service?children:n>=23?<Garage {...context}>{children}</Garage>:<><div className="phone-title"><Icon size={18} />{n===31?"Vehicle health":n===34?"Aurora Service":n===14?"Test drive":channels[scene.id]}</div>
     <div className={"phone-scroll " + (chat ? "conversation" : "owner")} data-lenis-prevent>
       {!chat && <div className="owner-cover">
         <img src={photo} alt="" />
@@ -60,10 +62,10 @@ export default function Devices(props) {
   const [refresh, setRefresh] = useState(0);
   const n=screenNumber(scene);
   const simulator=scene.step?<Step {...props}><Simulator {...props}/></Step>:<Simulator {...props}/>;
-  if (!desktop.includes(scene.id)||n===14) return <Phone scene={scene} car={car}>{simulator}</Phone>;
+  if (!desktop.includes(scene.id)||n===14) return <Phone context={props} scene={scene} car={car}>{simulator}</Phone>;
   const mail = mailbox.includes(scene.id)&&n!==22;
   const search = scene.id === "search";
-  const address = mail ? "mail.example / oliver / inbox" : search ? "search.example / electric-vehicles" : "aurora.example / " + scene.id;
+  const address = mail ? "mail.example / oliver / inbox" : search ? "search.example / electric-vehicles" : "aurora.example/" + (n===3?car.name.slice(-2).toLowerCase():scene.stage.id);
   return <div className="notebook">
     <div className="display-bezel">
       <div className="desktop-window">
@@ -75,7 +77,7 @@ export default function Devices(props) {
         </div>
         <div className="desktop-scroll" key={refresh} data-lenis-prevent>
           {search ? <SearchDemo {...props} /> : mail ? <Mailbox {...props}>{simulator}</Mailbox> :
-            <div className="storefront">
+            n&&![7,9].includes(n)?<Store {...props}>{simulator}</Store>:<div className="storefront">
               {scene.id==="configure"||n===7 ? <Vehicle data={props.data} update={props.update}/> : <div className="store-cover">
                 <img src={n?"/drive/"+scene.source.id+".jpg":HERO_IMG} alt="" />
                 <div><span>A U R O R A</span><b>{car.name}</b></div>

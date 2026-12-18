@@ -1,27 +1,13 @@
 import {useState} from "react";
-import {BatteryCharging,Lock,MapPin,Thermometer,Unlock} from "lucide-react";
+import {BatteryCharging,Lock,Thermometer,Unlock} from "lucide-react";
 import {Choices,Result} from "./Controls";
 import {screenNumber} from "../../data/screens";
-import {money,vehicles,profiles} from "../../data/showcase";
+import {money,profiles} from "../../data/showcase";
 import {completeDrive} from "../../data/marketing";
-import {recordChange} from "../../data/crm";
 import {tripPlan,payment} from "../../data/owner";
 import "./owner.css";
 
-export function MapView({choice,pick,trip=false}){
-  const pins=trip?["Lakeside","Summit"]:["Central","Westside"];
-  return <div className="road-map">
-    <svg viewBox="0 0 320 158" preserveAspectRatio="none" aria-hidden="true">
-      <defs><pattern id="streets" width="44" height="26" patternTransform="rotate(-15)" patternUnits="userSpaceOnUse"><path d="M0 0H44M0 0V26" stroke="white" strokeWidth="5"/></pattern></defs>
-      <path fill="#cae5c9" d="M0 0h108L30 110H0Z"/><path fill="#a7daed" d="M280 0q-58 66 40 154V0Z"/>
-      <rect width="320" height="158" fill="url(#streets)"/>
-      <path d="M-10 120L330 29M100 -8L153 168" stroke="#ffd882" strokeWidth="6"/>
-      <path d="M22 142L64 129L60 101L229 55L224 38L276 21" fill="none" stroke="#306ce3" strokeWidth="4" strokeLinejoin="round"/>
-    </svg>
-    {pins.map((p,i)=><button key={p} style={{left:i?"54%":"6%",top:i?"15%":"51%"}} aria-pressed={choice===p} onClick={()=>pick(p)}><MapPin size={15}/>{p}</button>)}
-    <small>Illustrative route</small>
-  </div>;
-}
+import MapView from "./MapView";
 
 export default function Step({scene,data:d,car,go,update:u,total,children}){
   const n=screenNumber(scene);
@@ -47,30 +33,11 @@ export default function Step({scene,data:d,car,go,update:u,total,children}){
   const summary=<>{line("Oliver · "+car.name,d.color)}{line("Test drive",d.test||"Not booked")}</>;
   const ownerHeader=<div className="owner-status"><span><BatteryCharging size={20}/>{d.soc??80}%</span><strong>{Math.round(car.range*(d.soc??80)/100/1.609344)} mi</strong></div>;
   switch(n){
-    case 2:return <>
-      <p className="bubble">What should I consider when choosing an EV?</p>
-      <p>Check rear seat space, your daily mileage and where you can charge overnight.</p>
-      {show?<button onClick={()=>set(false)}>Undo hide</button>:<article className="o-ad"><small>Sponsored · Aurora Motors</small>
-        <img src="/drive/aurora-preview.webp" alt="Aurora electric SUV"/>
-        <h3>Explore the Aurora E5</h3><p>From $34,900 · 261 mi estimated range</p>
-        {link("Visit showroom",()=>{u({source:"Sponsored visit",model:0});go("site");})}
-        <details><summary>About this ad</summary>Shown for this EV topic. The sponsor has no influence on the answer.<button onClick={()=>set(true)}>Hide ad</button></details></article>}</>;
-    case 3:return <><small>Models　 /　 Electric SUVs</small><h3>{car.name} · From {money(car.price)}</h3>
-      {select("Explore models",vehicles.map(v=>v.name),car.name,name=>u({model:vehicles.findIndex(v=>v.name===name)}))}
-      {line("Estimated range",Math.round(car.range/1.609344)+" mi")}
-      <details><summary>What fits my routine?</summary>{d.consent?profiles[d.profile][3]:"Compare daily mileage with the available range. Allow for weather, speed and charging access."}</details>
-      {link("Ask a vehicle advisor")}</>;
-    case 4:return <><p className="bubble">Help me choose a family EV.</p><h3>What matters most?</h3>
-      {select("Priority",["Lower price","Longer range","Maximum range"],choice,pick)}
-      <label>Budget · {money(d.budget)}<input type="range" min="34000" max="47000" step="500" value={d.budget} onChange={e=>u({budget:+e.target.value})}/></label>
-      {choice&&(()=>{const i=["Lower price","Longer range","Maximum range"].indexOf(choice),v=vehicles[i];return <><p>{v.name} · {money(v.price)} · {Math.round(v.range/1.609344)} mi</p>
-        {v.price>d.budget?<p>Over budget by {money(v.price-d.budget)}. Try another model or adjust your limit.</p>:link("Use "+v.name,()=>{u({model:i});next();})}</>})()}</>;
-    case 5:return <><h3>Your preferences</h3><p>Use your driving needs to suggest accessories. You can browse as a guest.</p>
-      {select("Driving profile",Object.keys(profiles),d.profile,v=>u({profile:v,consent:false}))}
+    case 5:return <><h3>What fits your routine?</h3><p>Choose what matters to you, or continue as a guest.</p>
+      <label>Driving profile<select className="au-profile" value={d.profile} onChange={e=>u({profile:e.target.value,consent:false})}>{Object.keys(profiles).map(p=><option key={p}>{p}</option>)}</select></label>
       <label><input type="checkbox" checked={!!d.consent} onChange={e=>u({consent:e.target.checked})}/> Personalize my showroom</label>
       <Result>{d.consent?profiles[d.profile][0]:"Guest · All compatible options"}</Result>
       {link("Compare models",()=>go("advisor"))}</>;
-    case 6:return <>{children}{link("Explore in 3D",next,car.price>d.budget||car.range<(d.minimum||400))}</>;
     case 7:return <>{line("Selected paint",d.color)}{link("Estimate running costs")}</>;
     case 8:{
       const miles=num||900,rate=choice==="Public charging"?0.43:0.16;
@@ -87,17 +54,6 @@ export default function Step({scene,data:d,car,go,update:u,total,children}){
         {["Central","Westside"].map((s,i)=><button key={s} aria-pressed={choice===s} onClick={()=>pick(s)}>{s} · {i?"8.4":"2.1"} mi · Stock #{d.model+4}0{i+1}</button>)}
         {link("Approve dealer",()=>{u({dealer:choice,approved:true});go("test");},!choice)}
         <button onClick={()=>{set(false);pick("");}}>Stop search</button></>}</>;
-    case 11:return <><h3>Choose your showroom</h3><MapView choice={draft} pick={edit}/>{select("Las Vegas",["Central","Westside"],draft,edit)}
-      <p>{draft==="Central"?"Arts District · 2.1 mi":"Summerlin · 8.4 mi"} · 9 AM – 6 PM</p>
-      {link("See available times",()=>{if(draft!==d.dealer)u({dealer:draft,test:null});next();})}</>;
-    case 12:return <><h3>Aurora {d.dealer}</h3>{summary}
-      {select("Pacific time",["Fri 2:00 PM","Sat 10:00 AM","Sun 3:30 PM"],choice,pick)}
-      {choice&&<p>Share Oliver’s selected vehicle and appointment with this showroom.</p>}
-      {link(d.test?"Update appointment":"Confirm test drive",()=>{u({test:car.name+" · "+d.dealer+" · "+choice});next();},!choice||d.test?.endsWith(choice))}
-      {d.test&&<button onClick={next}>Keep appointment</button>}</>;
-    case 13:return <>{summary}{!d.test?link("Choose a time",()=>go("/experience/test-drive/2")):d.checkedIn||d.journey?<><Result>Mia Chen · Checked in</Result>{link("Open drive details")}</>:<>
-      <label>Arrival code · Try 0101<input maxLength={4} inputMode="numeric" value={input} onChange={e=>type(e.target.value)}/></label>
-      {link("Check in",()=>input==="0101"?u({...recordChange("lead",d.lead,{},"Checked in at "+d.dealer),checkedIn:true}):tell("Code not recognized. Try 0101."))}{note}</>}</>;
     case 14:return <>{summary}{d.journey?link("Open follow-up email"):!d.checkedIn?link("Go to check-in",()=>go("/experience/test-drive/3")):<>
       <MapView trip choice={draft} pick={edit}/>{select("After parking, rate the drive",["Comfortable","Need more room","Too expensive"],choice,pick)}
       {link("Complete test drive",()=>{u({...completeDrive(d),driveFeedback:choice});next();},!choice)}</>}</>;
@@ -175,7 +131,7 @@ export default function Step({scene,data:d,car,go,update:u,total,children}){
     case 36:return <><h3>Oliver’s garage</h3>{ownerHeader}{line("Rewards",d.redeemed?"400 pts":"1,400 pts")}
       {pending?<><p>Marketing paused while we review {d.ticket.id}.</p>{link("View case",()=>go("/experience/service/5"))}</>:<p>Owner benefits · {car.name}</p>}
       {link("Open wallet")}</>;
-    case 37:return <><h3>My wallet</h3>{line("Available",d.redeemed?"400 pts":"1,400 pts")}
+    case 37:return <><h3>My wallet</h3>
       {d.redeemed?<Result>{d.reward} · Voucher AU-726</Result>:<>
       {select("Redeem points",["Charging credit","Accessory voucher","Workshop discount"],choice,pick)}
       {choice&&line("Points required",choice==="Accessory voucher"?"1,600":"1,000")}

@@ -28,7 +28,7 @@ export default function SceneGuide({scene, tab, paused}) {
   const [expanded,setExpanded] = useState(true);
   const [audio,setAudio] = useState(false);
   const text = tab === "Business view" ? scene.source.businessImpact :
-    tab === "How it works" ? scene.implementation : scene.step ? scene.source.driver : steps[scene.id];
+    tab === "How it works" ? scene.implementation : scene.step ? scene.guide || scene.source.driver : steps[scene.id];
   useEffect(()=>{
     if (!audio || paused || !window.speechSynthesis) return;
     const line = new SpeechSynthesisUtterance(text);

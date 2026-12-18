@@ -14,6 +14,7 @@ import { clearSolutions, sceneSolutions } from "../data/solutions";
 import SceneGuide from "../components/showcase/SceneGuide";
 import Devices from "../components/showcase/Devices";
 import "../components/showcase/devices.css";
+import "../components/showcase/aurora.css";
 
 const key = "dcx.visitor.v1";
 export function resetVisitor() {
@@ -36,7 +37,8 @@ export default function Showcase({ scene, fast }) {
   });
   const optimized=data.faqTopics?data.faqTopics.includes(data.profile):!!data.optimized;
   const focus = focusRecord(scene);
-  const record = data[focus];
+  const record = labels[focus] && data[focus]?.id ? data[focus] : null;
+  const [expanded,expand]=useState(false);
   const business = tab === "Business view";
   const car = vehicles[data.model];
   const total = car.price + (data.cost || 0);
@@ -64,7 +66,7 @@ export default function Showcase({ scene, fast }) {
     sessionStorage.setItem(key, JSON.stringify(changed));
     setData(changed);
   };
-  useEffect(() => { setTab("Experience"); }, [scene]);
+  useEffect(() => { setTab("Experience");expand(false); }, [scene]);
   useEffect(() => {
     if(explorer)return;
     const onKey = event => {
@@ -81,7 +83,7 @@ export default function Showcase({ scene, fast }) {
 
   const back = route[position - 1];
   const next = route[position + 1];
-  return <main className="showcase">
+  return <main className={"showcase journey-shell"+(expanded?" explain-open":"")} >
     <header>
       <Link to="/"><Logo /></Link>
       <div className="flex items-center gap-4">
@@ -92,9 +94,9 @@ export default function Showcase({ scene, fast }) {
     </header>
     <div className={business ? "drive-grid crm-mode" : "drive-grid"}>
       <img className="stage-photo" src={img(scene.source.id)} alt="" />
-      <section className="story" key={scene.id} data-scene={scene.id}>
+      <section className="story" key={scene.path} data-scene={scene.id}>
         <div>
-          <small>{pad(scene.index + 1)} / {scene.stage.name} · Oliver’s journey</small>
+          <button className="journey-label" aria-expanded={expanded} onClick={()=>expand(!expanded)}>{scene.title}<span>{expanded?"Close ×":"Guide +"}</span></button><small>{pad(scene.index + 1)} / {scene.stage.name} · Oliver’s journey</small>
           <h1 className="display-title">{scene.title}</h1>
           {sceneSolutions[scene.id]?
             <SolutionButton id={scene.id==="follow"&&data.journey?.responded?"agentforce":sceneSolutions[scene.id]} open={setExplorer}>{scene.tech}</SolutionButton>:
@@ -116,13 +118,12 @@ export default function Showcase({ scene, fast }) {
           {business && <div className="crm-context">{scene.source.businessImpact}<b>Measure · {scene.source.kpi}</b></div>}
           <SceneGuide scene={scene} tab={tab} paused={!!explorer}/>
           <nav className="channel-tabs">{["Experience", "How it works", "Business view"].map(name =>
-            <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</nav>
+            <button key={name} aria-pressed={tab === name} onClick={() => {setTab(name);expand(false);}}>{name}</button>)}</nav>
         </div>
       </section>
       <section className="device-area" hidden={tab !== "Experience"}>
         <Devices key={scene.path + inboxVisit} previous={back && (() => navigate(link(back)))} forward={next && (() => navigate(link(next)))}
           {...{ scene, data, update, go, car, total, optimized }} />
-        <div className="device-label">Interactive simulation · Aurora Motors</div>
       </section>
       {business && <Business key={scene.id} {...{ data, scene, car, total, update }} start={id => {
         setTab("Experience");
@@ -150,7 +151,7 @@ export default function Showcase({ scene, fast }) {
     <footer>
       <Link aria-label="Back" to={back ? link(back) : "/"}><ArrowLeft /></Link>
       <div className="flex-1 min-w-0">
-        <small>{route === quick ? "Quick tour" : "Full journey"} · {position + 1} / {route.length}</small>
+        <small>{route === quick ? "Quick tour" : "Full journey"} · {position + 1} / {route.length}<span className="current-stage"> · {scene.stage.name}</span></small>
         <div className="rail">{STAGES.map(stage => {
           const target = route.find(item => item.stage === stage);
           return target && <Link key={stage.id} aria-current={stage === scene.stage ? "step" : undefined}
@@ -158,7 +159,7 @@ export default function Showcase({ scene, fast }) {
         })}</div>
       </div>
       <Link className="advance" data-testid="exp-next-btn" onClick={() => { if (!next) resetVisitor(); }} to={next ? link(next) : "/"}>
-        {next ? (scene.id === "booking" ? "Review visit" : "Next") : "Finish"} <ArrowRight size={18} />
+        {next ? (scene.id === "booking" && data.booking ? "Review visit" : "Next") : "Finish"} <ArrowRight size={18} />
       </Link>
     </footer>
   </main>;
