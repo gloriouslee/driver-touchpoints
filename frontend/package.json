@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "three": "0.180.0",
     "@fontsource/big-shoulders-display": "^5.3.1",
     "@fontsource/hanken-grotesk": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",

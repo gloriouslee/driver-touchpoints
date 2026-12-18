@@ -86,6 +86,7 @@ export const Hero = () => {
           {[
             ["AI Agent Journey", "/ces?chapter=Search&view=agent"],
             ["Business View", "/ces?chapter=Test+drive&view=business"],
+            ["3D showroom", "/ces?chapter=Build"],
             ["What If Simulator", "/lab"],
             ["Experience Studio", "/studio"],
             ["AI readiness", "/ces?chapter=Impact&view=readiness"],

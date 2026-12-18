@@ -16,7 +16,7 @@ export function previewEmail(lead, template) {
   return {
     subject: "Oliver, " + (compare ? "let’s compare options for your " : "how was your drive in the ") + vehicle + (compare ? "" : "?"),
     sender: owner + " · Aurora " + dealer,
-    body: intro + (compare ? " Would you like to compare trims or review the price?" : " How did it feel on the road? I can prepare your configuration or help you explore other options."),
+    body: intro + (lead.accessory ? " Your saved build includes the " + lead.accessory.toLowerCase() + "." : "") + (compare ? " Would you like to compare trims or review the price?" : " How did it feel on the road? I can prepare your configuration or help you explore other options."),
   };
 }
 

@@ -1,0 +1,17 @@
+.ev-stage{background:#edf3f9;color:#15294c;font:500 14px/1.35 "Hanken Grotesk",sans-serif;padding-bottom:12px}
+.ev-viewport{height:clamp(200px,26vh,320px);position:relative;background:linear-gradient(#a8c2dc,#e9f3fc 58%,#c7d8e8 60%,#edf3f9)}
+.ev-viewport canvas,.ev-viewport img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev-viewport canvas{cursor:grab;touch-action:none}
+.ev-viewport canvas:active{cursor:grabbing}
+.ev-hint,.ev-viewport .ev-spin{position:absolute;display:flex;align-items:center;gap:6px;border-radius:28px;background:#ffffffe5;color:#142448}
+.ev-hint{top:9px;left:12px;font-size:11px;padding:5px 10px;pointer-events:none}
+.ev-viewport .ev-spin{left:8px;top:48%;padding:8px;border:1px solid #d8e3ee}
+.ev-viewport .ev-spin:last-child{right:8px;left:auto}
+.ev-info{text-align:center;font-weight:700;padding:0 12px 6px}
+.ev-tabs,.ev-models{display:flex;align-items:stretch;justify-content:center;gap:6px;flex-wrap:wrap;padding:4px 10px}
+.ev-stage .ev-tabs button,.ev-stage .ev-models button{font-size:13px;padding:7px 9px;border-radius:12px;color:#18335a}
+.ev-stage .ev-tabs button[aria-pressed=true]{background:#173563;color:white}
+.ev-stage .ev-models button{background:white;display:flex;flex:1;max-width:168px;border:1px solid #c5d2e3;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 8px}
+.ev-stage .ev-models button[aria-pressed=true]{border-color:#034ea2;box-shadow:inset 0 0 0 1px #034ea2;color:#034ea2}
+.ev-stage .ev-models button span{font-size:12px}
+@media(max-width:520px){.ev-viewport{height:200px}.ev-stage .ev-tabs button,.ev-stage .ev-models button{font-size:12px;padding:7px 5px}.ev-tabs,.ev-models{gap:3px;padding:3px 6px}}

@@ -20,7 +20,7 @@ export function syncRecords(previous, patch, next) {
     const lead = {
       id: "TD-101", owner: "Mia Chen", status: "New", ...previous.lead,
       source: next.source || "Aurora website", vehicle, appointment: patch.test,
-      finish: next.color, budget: next.budget, followUp: null, followUpDone: false,
+      finish: next.color, accessory: next.extra || null, configuredPrice: vehicles[next.model].price + (next.cost || 0), budget: next.budget, followUp: null, followUpDone: false,
     };
     next.journey = null;
     next.reply = null;

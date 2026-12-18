@@ -1,3 +1,4 @@
+import Vehicle from "./Vehicle";
 import { useEffect, useState } from "react";
 import { Wifi, Signal, LockKeyhole, Ellipsis, ChevronLeft, ChevronRight, RotateCw, CalendarDays, CarFront, Sparkles, Navigation } from "lucide-react";
 import { HERO_IMG } from "../../data/images";
@@ -69,10 +70,10 @@ export default function Devices(props) {
         <div className="desktop-scroll" key={refresh} data-lenis-prevent>
           {search ? <SearchDemo {...props} /> : mail ? <Mailbox {...props}>{simulator}</Mailbox> :
             <div className="storefront">
-              <div className="store-cover">
+              {scene.id==="configure" ? <Vehicle data={props.data} update={props.update}/> : <div className="store-cover">
                 <img src={HERO_IMG} alt="" />
                 <div><span>A U R O R A</span><b>{car.name}</b></div>
-              </div>
+              </div>}
               <div className="controls">{simulator}</div>
             </div>}
         </div>

@@ -1,3 +1,4 @@
+import { act, seed, merge } from "./ces";
 import { simulate, defaults, scenarios } from "./scenarios";
 import { tourFrom, tourParams } from "./tours";
 
@@ -23,6 +24,14 @@ test("replaying the queued booking preserves its identity without starting marke
   expect(run(2).emails).toBe(0);
   expect(simulate({...defaults,scenario:"optout"}).booking.marketingConsent).toBe(false);
   expect(simulate({...defaults,scenario:"stock"}).booking).toBeNull();
+});
+
+test("a showroom build reaches Sales and the follow-up without stale choices", () => {
+  const car = merge(seed(), {model:2, color:"Graphite", extra:"Child seat", cost:220});
+  const afterDrive = act(4,act(3,car));
+  expect(afterDrive.lead).toMatchObject({vehicle:"Aurora E9",finish:"Graphite",accessory:"Child seat",configuredPrice:43120});
+  expect(afterDrive.journey.body).toMatch(/graphite Aurora E9.*child seat/);
+  expect(merge(afterDrive,{color:"Pearl white"}).lead).toBeNull();
 });
 
 test("pitch links preserve platform, service priority, and time", () => {

@@ -8,7 +8,7 @@ const steps = {
   intent: "Choose a priority. ON.X suggests a vehicle and explains the trade-off.",
   advisor: "Set a budget and minimum range. Choose one of the models that meets both filters.",
   browser: "Run the agent search and approve a showroom before sharing Oliver’s choice.",
-  configure: "Choose a finish and add a compatible accessory. Check the updated price.",
+  configure: "Rotate the car, choose a model and finish, then add an accessory to see the new price.",
   test: "Pick a time and confirm a test drive. Inspect the lead in Business view, then complete the drive.",
   follow: "Open the dealer’s email and try a reply. Inspect Journey Builder and the conversation in Business view.",
   quote: "Choose a purchase preference and check the configured price.",

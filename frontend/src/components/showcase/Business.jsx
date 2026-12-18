@@ -68,7 +68,7 @@ function Details({ type, record, update, showProfile, openConversation, data }) 
   const change = (patch, message) => update(recordChange(type, record, patch, message));
   const rows = {
     lead: [["Test drive", record.appointment], ["Lead source", record.source], ["Budget", money(record.budget || 0)],
-      ["Paint", record.finish], ["Feedback", data.reply], ["Opportunity", record.opportunity]],
+      ["Paint", record.finish], ["Accessory",record.accessory], ["Configured price",record.configuredPrice && money(record.configuredPrice)], ["Feedback", data.reply], ["Opportunity", record.opportunity]],
     ticket: [["Channel", "ChatGPT Apps · Aurora Care"], ["Visit", record.visit],
       ["Customer message", record.message || "Please contact me about this issue."], ["Resolution", record.resolution]],
     booking: [["Workshop", record.site], ["Scheduled time", record.slot], ["Service", record.service]],

@@ -49,7 +49,7 @@ export default function Showcase({ scene, fast }) {
     if (changed.model !== data.model) {
       Object.assign(changed, { test: null, approved: false });
     }
-    if (changed.dealer !== data.dealer) changed.test = null;
+    if (invalidate || changed.dealer !== data.dealer) Object.assign(changed,{test:null,lead:null,journey:null,reply:null});
     syncRecords(data, patch, changed);
     sessionStorage.setItem(key, JSON.stringify(changed));
     setData(changed);
