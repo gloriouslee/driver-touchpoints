@@ -15,17 +15,18 @@ module.exports = {
         sm: 'calc(var(--radius) - 4px)'
       },
       fontFamily: {
-        display: ['"Big Shoulders Display"', 'sans-serif'],
-        sans: ['"Hanken Grotesk"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        sans: ['"BR Omega"', '"Segoe UI"', 'system-ui', 'sans-serif'],
       },
       colors: {
-        abyss: '#07090E',
-        surface: '#0D111A',
-        line: 'rgba(255,255,255,0.1)',
-        ink: { DEFAULT: '#F8FAFC', 2: '#A9B4C6', 3: '#8592A6' },
+        abyss: 'rgb(var(--canvas) / <alpha-value>)',
+        surface: 'rgb(var(--panel) / <alpha-value>)',
+        line: 'var(--divider)',
+        ink: { DEFAULT: 'var(--heading)', 2: 'var(--copy)', 3: 'var(--meta)' },
         fpt: '#F37021',
-        cyan: '#00F0FF',
+        brand: '#034EA2',
+        leaf: '#50B848',
+        violet: '#19226D',
+        ocean: '#33B2C1',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

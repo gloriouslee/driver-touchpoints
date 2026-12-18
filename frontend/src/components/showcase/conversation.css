@@ -1,0 +1,29 @@
+.af-email-thread, .af-console, .af-thread, .af-side { min-width: 0; }
+.af-console { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(205px, 1fr); gap: 14px; align-items: start; }
+.af-thread, .af-side { background: white; border: 1px solid #dce6f1; border-radius: 13px; padding: 14px; }
+.af-heading, .af-who, .af-compose, .af-quick { display: flex; align-items: center; gap: 8px; }
+.af-heading { justify-content: space-between; border-bottom: 1px solid #e3ebf4; padding-bottom: 10px; }
+.af-heading strong { font-size: 12px; color: #075d52; background: #e5f7f2; border-radius: 20px; padding: 5px 10px; }
+.af-thread .af-log { max-height: clamp(240px, 100svh - 520px, 430px); overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+.af-message { background: #f3f6fa; padding: 11px 13px; margin: 10px 6% 10px 0; border-radius: 4px 14px 14px; overflow-wrap: anywhere; }
+.af-message p { margin: 4px 0 0; }
+.af-who { color: #344f73; font-size: 12px; flex-wrap: wrap; }
+.af-who time { margin-left: auto; font-size: 11px; }
+.af-customer { background: #e8f1ff; margin: 10px 0 10px 6%; border-radius: 14px 4px 14px 14px; }
+.af-agent { background: #f0edff; }
+.af-agent .af-who { color: #5942aa; }
+.af-sales { background: #e4f6ee; }
+.af-thread .af-handoff p { display: none; }
+.af-handoff, .af-receipt { background: #fff3e5; border-left: 3px solid #f37021; border-radius: 6px; margin-right: 0; }
+.af-receipt { padding: 10px; font-size: 13px; }
+.af-side p { margin-bottom: 12px; }
+.af-side .af-receipt p { margin: 5px 0 0; }
+.af-compose { padding-top: 10px; }
+.af-compose input { min-width: 0; width: 100%; border: 1px solid #c9d5e4; border-radius: 9px; padding: 11px; }
+.af-compose button { flex: none; }
+.af-quick { flex-wrap: wrap; }
+.controls .af-quick button { font-size: 13px; padding: 8px 11px; min-height: 36px; color: #095cb9; border-radius: 24px; }
+@media (max-width: 1120px) {
+  .af-console { grid-template-columns: minmax(0,1fr); }
+  .af-thread .af-log { max-height: 380px; }
+}
