@@ -10,6 +10,7 @@
 
 # production
 /build
+/.ces-rehearsal/
 
 # misc
 .DS_Store

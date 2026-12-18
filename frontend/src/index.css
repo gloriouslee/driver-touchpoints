@@ -2,11 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark violet blue, with white surfaces for editorial content. */
+:root, .on-photo {
+    --canvas: 25 34 109;
+    --panel: 20 43 122;
+    --divider: rgb(255 255 255 / 24%);
+    --heading: #fff;
+    --copy: #eef3fa;
+    --meta: #cedcec;
+}
+
+.on-paper {
+    --canvas: 255 255 255;
+    --panel: 242 246 251;
+    --divider: rgb(3 78 162 / 18%);
+    --heading: #034ea2;
+    --copy: #253553;
+    --meta: #485d78;
+    color: var(--copy);
+}
+
 body {
     margin: 0;
-    font-family: "Hanken Grotesk", sans-serif;
-    background: #07090E;
-    color: #F8FAFC;
+    @apply font-sans bg-abyss text-ink;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -76,9 +94,7 @@ code {
     * {
         @apply border-border;
     }
-    body {
-        @apply bg-background text-foreground;
-    }
+
 }
 
 @layer base {

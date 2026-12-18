@@ -9,7 +9,7 @@ export const AccStrip = ({ active = [] }) => (
           key={a.id}
           title={a.name}
           data-testid={`acc-chip-${a.id}`}
-          className={`rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.15em] transition-[background-color,border-color,color,box-shadow] duration-500 ${on ? "border-fpt bg-fpt text-black shadow-[0_0_18px_rgba(243,112,33,0.55)]" : "border-line text-ink-3"}`}
+          className={`rounded-full border px-2.5 py-1 text-[10px] tracking-wider transition-[background-color,border-color,color,box-shadow] duration-500 ${on ? "border-fpt bg-fpt text-black" : "border-line text-ink-3"}`}
         >
           {a.code}
         </span>

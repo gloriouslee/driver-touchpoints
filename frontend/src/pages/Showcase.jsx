@@ -1,0 +1,153 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Maximize, RotateCcw } from "lucide-react";
+import { Logo } from "../components/Logo";
+import { STAGES, pad } from "../data/journey";
+import { img } from "../data/images";
+import { initial, quick, scenes, vehicles } from "../data/showcase";
+import { labels, syncRecords } from "../data/crm";
+import Business, { focusRecord } from "../components/showcase/Business";
+import "./showcase.css";
+import SolutionExplorer, { SolutionButton } from "../components/showcase/SolutionExplorer";
+import { clearSolutions, sceneSolutions } from "../data/solutions";
+import Devices from "../components/showcase/Devices";
+import "../components/showcase/devices.css";
+
+const key = "dcx.visitor.v1";
+export function resetVisitor() {
+  sessionStorage.removeItem(key);
+  clearSolutions();
+}
+
+export default function Showcase({ scene, fast }) {
+  const navigate = useNavigate();
+  const [inboxVisit, setInboxVisit] = useState(0);
+
+  const [explorer,setExplorer]=useState(null);
+  const [tab, setTab] = useState("Experience");
+  const [data, setData] = useState(() => {
+    const saved = JSON.parse(sessionStorage.getItem(key) || "null");
+    if (!saved) return initial;
+    const restored = { ...initial, ...saved };
+    syncRecords(saved, saved, restored);
+    return restored;
+  });
+  const optimized=data.faqTopics?data.faqTopics.includes(data.profile):!!data.optimized;
+  const focus = focusRecord(scene);
+  const record = data[focus];
+  const business = tab === "Business view";
+  const car = vehicles[data.model];
+  const total = car.price + (data.cost || 0);
+  const route = fast && quick.includes(scene) ? quick : scenes;
+  const position = route.indexOf(scene);
+  const link = target => target.path + (route === quick && quick.includes(target) ? "?tour=quick" : "");
+  const go = id => navigate(link(scenes.find(item => item.id === id)));
+  const update = patch => {
+    const invalidate = ["model", "color", "extra"].some(field => field in patch && patch[field] !== data[field]);
+    const changed = { ...data, ...(invalidate ? { order: null, delivered: false, handover: null, offer: null } : {}), ...patch };
+    if (changed.model !== data.model) {
+      Object.assign(changed, { test: null, approved: false });
+    }
+    if (changed.dealer !== data.dealer) changed.test = null;
+    syncRecords(data, patch, changed);
+    sessionStorage.setItem(key, JSON.stringify(changed));
+    setData(changed);
+  };
+  useEffect(() => { setTab("Experience"); }, [scene]);
+  useEffect(() => {
+    if(explorer)return;
+    const onKey = event => {
+      if (event.target.closest("input, textarea, select, [contenteditable]") || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === "Escape" && !document.fullscreenElement) navigate("/");
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      const offset = event.key === "ArrowLeft" ? -1 : 1;
+      const target = route[position + offset];
+      if (target) navigate(target.path + (route === quick ? "?tour=quick" : ""));
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate, position, route, explorer]);
+
+  const back = route[position - 1];
+  const next = route[position + 1];
+  return <main className="showcase">
+    <header>
+      <Link to="/"><Logo /></Link>
+      <div className="flex items-center gap-4">
+        <Link to="/#journey">Journey map</Link>
+        <button aria-label="Reset demo" onClick={() => { resetVisitor(); navigate("/"); }}><RotateCcw size={18} /> Reset</button>
+        {document.fullscreenEnabled && <button aria-label="Toggle fullscreen" onClick={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()}><Maximize size={18} /></button>}
+      </div>
+    </header>
+    <div className={business ? "drive-grid crm-mode" : "drive-grid"}>
+      <img className="stage-photo" src={img(scene.source.id)} alt="" />
+      <section className="story" key={scene.id} data-scene={scene.id}>
+        <div>
+          <small>{pad(scene.index + 1)} / {scene.stage.name} · Oliver’s journey</small>
+          <h1 className="display-title">{scene.title}</h1>
+          {sceneSolutions[scene.id]?
+            <SolutionButton id={scene.id==="follow"&&data.journey?.responded?"agentforce":sceneSolutions[scene.id]} open={setExplorer}>{scene.tech}</SolutionButton>:
+            <p>{scene.tech}</p>}
+          {scene.id === "search" && tab === "Experience" && <>
+            <button className="optimize" aria-pressed={optimized} onClick={() => update({optimized:!optimized,faqTopics:null})}>
+              {optimized ? "Compare original results" : "Optimize with ON.Optima"}
+            </button>
+            <p className="mt-3 !text-sm text-white/80">{optimized ? "Product specs and FAQs published. Open the Aurora E5 result to inspect its source." : "Aurora is missing from the shortlist. Add its product specs and FAQs to the search index."}</p>
+          </>}
+          {record && tab === "Experience" && (
+            <button className="crm-link" onClick={() => setTab("Business view")}>
+              {scene.id === "test" && data.journey ? "View Journey Builder" : "View " + labels[focus] + " " + record.id} <ArrowRight size={16} />
+            </button>
+          )}
+          {scene.id === "follow" && !business && <button className="crm-link" onClick={() => setTab("Business view")}>
+            {data.journey?.responded ? "View Agentforce 1:1" : "View Journey Builder"} <ArrowRight size={16} />
+          </button>}
+          {business && <div className="crm-context">{scene.source.businessImpact}<b>Measure · {scene.source.kpi}</b></div>}
+          <nav className="channel-tabs">{["Experience", "How it works", "Business view"].map(name =>
+            <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</nav>
+        </div>
+      </section>
+      <section className="device-area" hidden={tab !== "Experience"}>
+        <Devices key={scene.id + inboxVisit} previous={back && (() => navigate(link(back)))} forward={next && (() => navigate(link(next)))}
+          {...{ scene, data, update, go, car, total, optimized }} />
+        <div className="device-label">Interactive simulation · Aurora Motors</div>
+      </section>
+      {business && <Business key={scene.id} {...{ data, scene, car, total, update }} start={id => {
+        setTab("Experience");
+        if (id === "follow") setInboxVisit(value => value + 1);
+        go(id);
+      }} />}
+      <section className="workspace" hidden={tab !== "How it works"}>
+        {tab === "How it works" && <div className="controls">
+          <small>FPT DCX · {scene.pillar}</small>
+          <h3>{scene.tech}</h3>
+          <p>{scene.implementation}</p>
+          {[
+            ["Customer intent", scene.source.driver],
+            ["Integration", scene.source.action],
+            ["Outcome", scene.source.driverImpact],
+          ].map(([label, content]) => <details key={label}><summary>{label}</summary><p>{content}</p></details>)}
+          <Link className="text-brand underline" to="/#architecture">Explore DCX services</Link>
+        </div>}
+      </section>
+    </div>
+    {explorer&&<SolutionExplorer initial={explorer} close={()=>setExplorer(null)}
+      context={{profile:data.profile,optimized,coverage:data.faqTopics,apply:scene.id==="search"?faqTopics=>{
+        update({faqTopics});setTab("Experience");setExplorer(null);
+      }:null}}/>}
+    <footer>
+      <Link aria-label="Back" to={back ? link(back) : "/"}><ArrowLeft /></Link>
+      <div className="flex-1 min-w-0">
+        <small>{route === quick ? "Quick tour" : "Full journey"} · {position + 1} / {route.length}</small>
+        <div className="rail">{STAGES.map(stage => {
+          const target = route.find(item => item.stage === stage);
+          return target && <Link key={stage.id} aria-current={stage === scene.stage ? "step" : undefined}
+            to={link(target)}>{stage.name}</Link>;
+        })}</div>
+      </div>
+      <Link className="advance" data-testid="exp-next-btn" onClick={() => { if (!next) resetVisitor(); }} to={next ? link(next) : "/"}>
+        {next ? (scene.id === "booking" ? "Try complaint" : "Next") : "Finish"} <ArrowRight size={18} />
+      </Link>
+    </footer>
+  </main>;
+}
