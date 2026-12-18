@@ -20,6 +20,7 @@ function AdvisorMessage({record,kind}) {
 function Story({guest,select,locked}){
   const d=useMemo(()=>replay(guest),[guest]);
   const n=guest.steps.length;
+  const [review,setReview]=useState(null);
   const car=vehicles[d.model];
   const detail=[
     "Two SUVs made the shortlist. Can a clearer product FAQ help Aurora appear in the answer?",
@@ -42,12 +43,14 @@ function Story({guest,select,locked}){
       {n===5 && <b className="bp-sender"><img src="/drive/gmail.ico" alt="Gmail" width="20"/>{d.journey.sender}</b>}
       {n===6 && <b className="bp-sender">Agentforce · Aurora Motors</b>}
       <p>{detail}</p>
+      {n===7&&<article className="bp-receipt rounded-2xl border border-slate-300 p-4"><strong>Aurora Central · SV-1038</strong><p>Inspection　$120<br/>Battery check　$45</p><b>Total charged　$165</b></article>}
+      {n===3&&<p>Aurora Central · {car.name} · {d.color} · Pacific time</p>}
       <PersonalGuide step={n} detail={detail}/>
       {n===7&&!guest.sales&&<p className="bp-wait"><Radio size={17}/> Watch for a reply from Mia on this screen.</p>}
       {n===8&&<AdvisorMessage kind="service" record={guest.service}/>}
       <AdvisorMessage kind="sales" record={guest.sales}/>
-      {options[n]?.map((label,index)=>
-        <button className={"bp-choice"+(options[n].length===1?" bp-primary":"")} key={label} disabled={locked} onClick={()=>select(index)}>
+      {review?.step===n?<><p>{options[n][review.index]} · {n===7?"Share invoice SV-1038 with Aurora Care":"Share your selected vehicle and time with Aurora Central"}</p><button disabled={locked} className="bp-choice bp-primary" onClick={()=>select(review.index)}>Confirm</button><button disabled={locked} className="bp-choice" onClick={()=>setReview(null)}>Edit</button></>:options[n]?.map((label,index)=>
+        <button className={"bp-choice"+(options[n].length===1?" bp-primary":"")} key={label} disabled={locked} onClick={()=>[3,7].includes(n)?setReview({step:n,index}):select(index)}>
           {n===2&&<i style={{background:["#124779","#f6f6ef","#434950"][index]}}/>}
           <span>{label}{n===1&&<em>{Math.round(vehicles[index].range/1.609344)} mi range</em>}</span>
           <ChevronRight size={18}/>

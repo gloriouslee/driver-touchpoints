@@ -68,6 +68,11 @@ export function customerReply(data, message) {
   const thread = [...threadFor(data), { role: "customer", name: "Oliver", text, time: now }];
   const journey = { ...data.journey, thread, responded: data.journey.responded || now };
   let lead = activity(data.lead, "Oliver replied · " + text);
+  if (data.contact==="No promotions" || /unsubscribe|stop (email|sending|marketing)|do not contact|opt out/i.test(text)) {
+    journey.intent="Marketing opt-out";
+    journey.suppressed=true;
+    return {journey,contact:"No promotions",lead:{...lead,followUp:null,followUpDone:true}};
+  }
   if (journey.handoff) {
     return { journey, lead: { ...lead, followUp: "Reply to Oliver", followUpDone: false } };
   }

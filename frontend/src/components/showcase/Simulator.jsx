@@ -5,7 +5,7 @@ import { completeDrive } from "../../data/marketing";
 import { EmailConversation } from "./Conversation";
 import Service from "./Service";
 
-export default function Simulator({ scene, data, update, go, car, total, ces }) {
+export default function Simulator({ scene, data, update, go, car, total }) {
   const [phase, setPhase] = useState(0);
   const [choice, setChoice] = useState("");
   const [headline, accessory, price, reason] = profiles[data.profile];
@@ -41,16 +41,16 @@ export default function Simulator({ scene, data, update, go, car, total, ces }) 
       </>}
     </>;
     case "advisor": {
-      const unit = ces ? " mi" : " km";
-      const range = km => ces ? Math.round(km / 1.609344) : km;
+      const unit = " mi";
+      const range = km => Math.round(km / 1.609344);
       const values = [400,450,500];
       const ranges = values.map(value => range(value) + unit);
-      const filter = ces ? ranges[values.indexOf(data.minimum || 400)] : choice || ranges[0];
+      const filter = ranges[values.indexOf(data.minimum || 400)];
       return <>
       <label>My budget · {money(data.budget)}
         <input type="range" min="35000" max="45000" step="500" value={data.budget} onChange={e => update({ budget: Number(e.target.value) })} />
       </label>
-      <Choices label="Minimum range" value={filter} options={ranges} select={value => ces ? update({minimum:values[ranges.indexOf(value)]}) : setChoice(value)} />
+      <Choices label="Minimum range" value={filter} options={ranges} select={value => update({minimum:values[ranges.indexOf(value)]})} />
       {vehicles.map((vehicle, model) => <button key={vehicle.name} aria-pressed={model === data.model}
         disabled={vehicle.price > data.budget || range(vehicle.range) < parseInt(filter, 10)}
         onClick={() => update({ model })}>{vehicle.name} · {money(vehicle.price)} · {range(vehicle.range)}{unit}</button>)}

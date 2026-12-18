@@ -63,14 +63,15 @@ function Details({ type, record, update, showProfile, openConversation, data }) 
   const [resolution, setResolution] = useState("");
   const stages = pipelines[type];
   const current = stages.indexOf(record.status);
-  const next = stages[current + 1];
+  const next = current < 0 ? null : stages[current + 1];
+  const [reply,setReply]=useState("");
   const owners = type === "lead" ? ["Mia Chen", "Leo Park"] : ["Noah Tran", "Ava Patel"];
   const change = (patch, message) => update(recordChange(type, record, patch, message));
   const rows = {
     lead: [["Test drive", record.appointment], ["Lead source", record.source], ["Budget", money(record.budget || 0)],
       ["Paint", record.finish], ["Accessory",record.accessory], ["Configured price",record.configuredPrice && money(record.configuredPrice)], ["Feedback", data.reply], ["Opportunity", record.opportunity]],
     ticket: [["Channel", "ChatGPT Apps · Aurora Care"], ["Visit", record.visit],
-      ["Customer message", record.message || "Please contact me about this issue."], ["Resolution", record.resolution]],
+      ["Feedback",record.rating],["Customer message", record.message || "Please contact me about this issue."], ["Resolution", record.resolution]],
     booking: [["Workshop", record.site], ["Scheduled time", record.slot], ["Service", record.service]],
   };
   function advance() {
@@ -90,6 +91,15 @@ function Details({ type, record, update, showProfile, openConversation, data }) 
         {i < current && <Check size={13} />}{stage}
       </li>)}</ol>
     <div className="crm-work">
+        {type==="ticket" && <section className="case-reply">
+          {record.invoice && <p>Estimate $120 · Invoice $165 · Battery check +$45</p>}
+          {record.publicReplies?.map((r,i)=><p key={i}><b>{r.by}</b> · {r.body}</p>)}
+          {record.status!=="Resolved" && <><textarea aria-label="Reply visible to Oliver" placeholder="Reply to Oliver…" maxLength={320} value={reply} onChange={e=>setReply(e.target.value)}/>
+          <button className="crm-action" disabled={!reply.trim()} onClick={()=>{
+            const by=record.owner==="Service queue"?owners[0]:record.owner;
+            change({owner:by,status:"In progress",publicReplies:[...(record.publicReplies||[]),{by,body:reply.trim()}]},"Replied to Oliver");setReply("");
+          }}>Send public reply</button></>}
+        </section>}
         {next === "Resolved" && <textarea aria-label="Resolution for Oliver" placeholder="Resolution visible to Oliver" maxLength={240}
           value={resolution} onChange={event => setResolution(event.target.value)} />}
         {next && <button className="crm-action" onClick={advance} disabled={next === "Resolved" && !resolution.trim()}>
@@ -187,7 +197,7 @@ export default function Business({ data, scene, car, total, update, start, conne
                 ["Audience", data.consent ? data.profile : "Guest"], ["Configuration", [data.color, data.extra, money(total)].filter(Boolean).join(" · ")],
                 ["Acquisition", data.source], ["Feedback", data.reply], ["Sales", data.offer],
                 ["Order", data.order && "AU-1024 · " + data.shipping], ["Handover", data.handover],
-                ["Owner app", data.feature], ["Workshop", booking && [booking.site, booking.slot].join(" · ")],
+                ["Contact preference",data.contact],["Pairing",data.paired&&"Connected"],["Trip feedback",data.tripFeedback?.choice],["Service estimate",data.approval],["Drive feedback",data.driveFeedback],["Owner app", data.feature], ["Workshop", booking && [booking.site, booking.slot].join(" · ")],
                 ["Loyalty", data.redeemed && data.reward], ["Renewal", data.intent],
               ]} />
             </section>

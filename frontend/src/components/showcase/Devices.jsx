@@ -1,3 +1,5 @@
+import Step from "./Step";
+import {screenNumber} from "../../data/screens";
 import Vehicle from "./Vehicle";
 import { useEffect, useState } from "react";
 import { Wifi, Signal, LockKeyhole, Ellipsis, ChevronLeft, ChevronRight, RotateCw, CalendarDays, CarFront, Sparkles, Navigation } from "lucide-react";
@@ -31,20 +33,23 @@ function StatusBar() {
 }
 
 function Phone({ scene, children, car }) {
-  const chat = ["lookup", "booking", "complaint", "ads", "intent"].includes(scene.id);
+  const n=screenNumber(scene);
+  const service=["lookup","booking","complaint"].includes(scene.id)&&![31,34].includes(n);
+  const chat=service||["ads","intent"].includes(scene.id);
   const Icon = chat ? Sparkles : scene.id === "trip" ? Navigation : scene.id === "test" ? CalendarDays : CarFront;
-  const photo = { trip: "/drive/road.jpg", care: "/drive/charge.jpg", activate: "/drive/charge.jpg" }[scene.id] || HERO_IMG;
+  const photo = n ? "/drive/"+scene.source.id+".jpg" : { trip: "/drive/road.jpg", care: "/drive/charge.jpg", activate: "/drive/charge.jpg" }[scene.id] || HERO_IMG;
   return <div className="phone-frame">
     <div className="handset">
     <StatusBar />
-    <div className="phone-title"><Icon size={18} />{channels[scene.id]}</div>
+    {service?children:<><div className="phone-title"><Icon size={18} />{n===31?"Vehicle health":n===34?"Aurora Service":n===14?"Test drive":channels[scene.id]}</div>
     <div className={"phone-scroll " + (chat ? "conversation" : "owner")} data-lenis-prevent>
-      {(!chat || scene.id === "ads") && <div className="owner-cover">
+      {!chat && <div className="owner-cover">
         <img src={photo} alt="" />
         <b>{car.name}</b>
       </div>}
       <div className="controls">{children}</div>
     </div>
+    </>}
     <div className="gesture" />
     </div>
   </div>;
@@ -53,9 +58,10 @@ function Phone({ scene, children, car }) {
 export default function Devices(props) {
   const { scene, car, previous, forward } = props;
   const [refresh, setRefresh] = useState(0);
-  const simulator = <Simulator {...props} />;
-  if (!desktop.includes(scene.id)) return <Phone scene={scene} car={car}>{simulator}</Phone>;
-  const mail = mailbox.includes(scene.id);
+  const n=screenNumber(scene);
+  const simulator=scene.step?<Step {...props}><Simulator {...props}/></Step>:<Simulator {...props}/>;
+  if (!desktop.includes(scene.id)||n===14) return <Phone scene={scene} car={car}>{simulator}</Phone>;
+  const mail = mailbox.includes(scene.id)&&n!==22;
   const search = scene.id === "search";
   const address = mail ? "mail.example / oliver / inbox" : search ? "search.example / electric-vehicles" : "aurora.example / " + scene.id;
   return <div className="notebook">
@@ -70,8 +76,8 @@ export default function Devices(props) {
         <div className="desktop-scroll" key={refresh} data-lenis-prevent>
           {search ? <SearchDemo {...props} /> : mail ? <Mailbox {...props}>{simulator}</Mailbox> :
             <div className="storefront">
-              {scene.id==="configure" ? <Vehicle data={props.data} update={props.update}/> : <div className="store-cover">
-                <img src={HERO_IMG} alt="" />
+              {scene.id==="configure"||n===7 ? <Vehicle data={props.data} update={props.update}/> : <div className="store-cover">
+                <img src={n?"/drive/"+scene.source.id+".jpg":HERO_IMG} alt="" />
                 <div><span>A U R O R A</span><b>{car.name}</b></div>
               </div>}
               <div className="controls">{simulator}</div>

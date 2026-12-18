@@ -14,8 +14,8 @@ import "./studio.css";
 const modules = ["Events","Content","Media library","Pitch builder","Demo leads","Analytics","Booth control","Roles"];
 const metrics = ["Home","Tour","Solutions","Assessment","Full journey","Simulator","Booth","Pitch complete",
   "Assessment complete","Share opened","Showroom viewed","Booking confirmed","Case opened",...chapters.map(c=>"Chapter · "+c.label)];
-function reportLink(progress) {
-  const rows=metrics.map(label=>[label,Number(progress[label])||0].join(","));
+function reportLink(progress,items=metrics) {
+  const rows=items.map(label=>[label,Number(progress[label])||0].join(","));
   return "data:text/csv;charset=utf-8," + encodeURIComponent(["Metric,Count",...rows].join("\r\n"));
 }
 const statuses = ["New","Reviewed","Qualified","Contacted","Meeting","Closed"];
@@ -137,6 +137,8 @@ function Media() {
 }
 
 export default function Studio() {
+  const [filter,filterBy]=useState("");
+  const matching=metrics.filter(label=>label.toLowerCase().includes(filter.trim().toLowerCase()));
   const [state,setState] = useState(getStudio);
   const [tab,setTab] = useState(0);
   const [name,setName] = useState("");
@@ -171,7 +173,7 @@ export default function Studio() {
         {tab===1 && <>
           <p>Set the welcome line for Attract Mode on this device. Select an earlier version to restore it.</p>
           <label>Welcome line<input maxLength={72} value={copy} placeholder={current.notes[0] || "FPT DCX · Driver Experience"} onChange={e=>setCopy(e.target.value)}/></label>
-          <button className="es-primary" disabled={!copy.trim()} onClick={()=>{update({notes:[copy.trim(),...current.notes].slice(0,10)});setCopy("");}}>Save version</button>
+          <div className="es-count" aria-live="polite">Preview · {copy||current.notes[0]||"FPT DCX · Driver Experience"}</div><button className="es-primary" disabled={!copy.trim()} onClick={()=>{update({notes:[copy.trim(),...current.notes].slice(0,10)});setCopy("");}}>Save version</button>
           <Link to="/?attract=1">Open Attract Mode <ArrowUpRight size={16}/></Link>
           {current.notes.map((note,i)=><button key={i} onClick={()=>setCopy(note)}>{i?"Previous":"Current"} · {note}</button>)}
         </>}
@@ -186,10 +188,11 @@ export default function Studio() {
         </>}
         {tab===5 && <>
           <p>Page views and actions on this device for the selected event. Counts include repeat visits. The export contains totals only.</p>
-          <a download="event-counts.csv" href={reportLink(current.progress)}>Export counts · CSV</a>
-          {metrics.map(label=>
+          <label>Filter metrics<input value={filter} onChange={e=>filterBy(e.target.value)} placeholder="Chapter or event"/></label>
+            <a download="event-counts.csv" href={reportLink(current.progress,matching)}>Export counts · CSV</a>
+          {matching.map(label=>
             <div key={label} className="es-count">{label}<b>{current.progress[label]||0}</b></div>)}
-          <button onClick={()=>update({progress:{}})}>Reset demo counts</button>
+          <button onClick={()=>{if(window.confirm("Reset counts for this event?"))update({progress:{}});}}>Reset demo counts</button>
         </>}
         {tab===6 && <>
           <p>Start a session, pause new joins, inspect a guest’s progress and end the session from the shared display.</p>

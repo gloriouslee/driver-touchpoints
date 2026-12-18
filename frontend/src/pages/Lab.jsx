@@ -24,7 +24,7 @@ export function Workflow({data}) {
     setIndex(next.retries ? simulate(next, data).events.length - 1 : 0);
     if (next.retries) setView("Impact");
   }
-  const views = { Customer: result.customer, Business: result.business, Technology: event.outcome, Impact: result.impact };
+  const views = { Customer: last?result.customer:event.name==="Availability checked"?"Your time is reserved. Waiting for confirmation.":event.outcome, Business: last?result.business:event.outcome, Technology: event.outcome, Impact: last?result.impact:"Run to the final event to see the outcome." };
   return <div className="workflow">
     <div className="wf-switch">{modes.map(label =>
       <button key={label} aria-pressed={mode===label} onClick={() => setMode(label)}>{label}</button>)}</div>
@@ -57,6 +57,7 @@ export function Workflow({data}) {
         )}</div>
         <p>{view==="Technology" ? result.events.slice(0,index+1).map(e=>e.name).join(" → ") : views[view]}</p>
         <div className="wf-switch">
+          <button disabled={!index} onClick={()=>setIndex(index-1)}>Previous event</button>
           <button className="wf-run" onClick={()=>setIndex(last?0:index+1)}><Play size={15}/>{last?"Replay":"Next event"}</button>
           {settings.scenario==="offline" && <button onClick={()=>change({retries:(settings.retries||0)+1})}>{settings.retries ? "Replay same booking" : "Reconnect CRM & retry"}</button>}
           <button onClick={()=>{setSettings(defaults);setPrevious(null);setIndex(0);setView("Customer");}}><RotateCcw size={15}/> Reset</button>

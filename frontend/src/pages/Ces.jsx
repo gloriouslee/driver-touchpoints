@@ -36,6 +36,7 @@ function start(query, tour) {
   try {return JSON.parse(sessionStorage.getItem(visitor))||fresh;} catch {return fresh;}
 }
 function actionName(i,data,next) {
+  if(i===6 && !data.ticket)return data.reviewRequested?"Review in chat":"Review service charge";
   if(i===0 && data.optimized)return "Restore original results";
   if (i === 5 && waitingForCustomer(data)) return "View conversation";
   if(i===5 && data.journey?.responded && !data.journey.handoff)return "Talk to Sales";
@@ -111,7 +112,7 @@ export default function Ces() {
   const [tools,setTools]=useState("");
   const [feedback, setFeedback] = useState("Too expensive");
   const c=chapters[i];
-  const scene=c.scene;
+  const scene=i===6 && ["lookup","booking"].includes(data.serviceView) ? scenes.find(s=>s.id===data.serviceView) : c.scene;
   const counted=useRef({});
   useEffect(()=>{
     const last=counted.current;
@@ -139,7 +140,7 @@ export default function Ces() {
   const main=useRef();
   const message=status(i,data);
   function guidance() {
-    if (i === 5 && waitingForCustomer(data)) return actions[data.journey.intent].detail;
+    if (i === 5 && waitingForCustomer(data)) return actions[data.journey.intent]?.detail || "Marketing paused at Oliver’s request.";
     if (i === 0 && tab === 0 && audience && !agent) return "Can AI find Aurora for this driver? Compare the answers before and after publishing the FAQ.";
     if (i === 4 && tab === 1) return "Select an activity in Journey Builder to inspect the trigger, personalized email or decision split.";
     if (tab === 1) return c.scene.implementation;
@@ -194,6 +195,7 @@ export default function Ces() {
     main.current?.scrollIntoView();
   }
   function go(id) {
+    if(i===6 && ["lookup","booking","complaint"].includes(id)){update({serviceView:id});setTab(0);setPlay(false);return;}
     const target = id === "site" ? "advisor" : id;
     const index = chapters.findIndex(ch => ch.scene.id === target);
     if (stops.some(stop => stop.index === index)) jump(index);
@@ -204,6 +206,7 @@ export default function Ces() {
     }
   }
   function perform() {
+    if(i===6&&!data.ticket&&!play&&!agent){update({serviceView:"complaint",reviewRequested:(data.reviewRequested||0)+1});setTab(0);return;}
     if(i===7){setTab(0);return;}
     if(i && done(i,data)) {
       if(i<3 || tab===1)jump(next);
@@ -310,7 +313,7 @@ export default function Ces() {
       <div className="cx-stage" key={"stage"+i}>
         {agent&&tab===0&&i!==7&&<AgentJourney {...{i,data,perform,action}} chapter={c}/>}
         {i!==7 && <section className="device-area" hidden={tab!==0||agent}>
-          <Devices {...props} previous={position ? () => jump(previous) : null} forward={() => jump(next)}/>
+          <Devices key={scene.id} {...props} previous={position ? () => jump(previous) : null} forward={() => jump(next)}/>
         </section>}
         {tab===0&&i===7&&<Readiness answers={answers} setAnswers={a=>setState(s=>({...s,answers:a}))}/>}
         {tab===1&&i===0&&<Audit data={data} change={perform}/>}

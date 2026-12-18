@@ -26,7 +26,7 @@ export default function AgentJourney({data,i,perform,action,chapter}) {
     "Aurora "+data.dealer+" · Saturday at 10 AM · "+car.name+". Confirm to share the booking with the dealer.",
     "After the dealer confirms the drive, the follow-up journey can send a personalized email.",
     responded?threadFor(data).at(-1)?.text:"Send a price objection in the existing email thread. The simulated advisor will check the catalog.",
-    "Review before sending · Unexpected charge on annual inspection at Aurora "+data.dealer+". Request a breakdown from a service advisor.",
+    "Invoice SV-1038 · $120 inspection + $45 battery check. Share this invoice with Aurora "+data.dealer+". Request a breakdown from a service advisor.",
   ];
   const outcome=[
     "Aurora E5 now appears in the sample answer. Source · " + searchIntents[data.profile][2],
@@ -45,7 +45,7 @@ export default function AgentJourney({data,i,perform,action,chapter}) {
     <article>
       <b>{done(i,data)?"Result":"Proposed next step"}</b>
       <p>{done(i,data)?outcome[i]:preview[i]}</p>
-      <button className="cx-solid" disabled={i===1&&!candidate} onClick={perform}>{action}<ChevronRight size={17}/></button>
+      <button className="cx-solid" disabled={i===1&&!candidate} onClick={perform}>{i===6&&!data.ticket?"Confirm and open case":action}<ChevronRight size={17}/></button>
     </article>
     <button className="flex gap-2 mt-5 items-center font-semibold" aria-expanded={inspect} onClick={()=>setInspect(!inspect)}>
       <CheckCircle2 size={17}/> {inspect?"Hide":"Show"} source and permissions

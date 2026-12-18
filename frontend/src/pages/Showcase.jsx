@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Maximize, RotateCcw } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { STAGES, pad } from "../data/journey";
 import { img } from "../data/images";
+import { screens } from "../data/screens";
 import { initial, quick, scenes, vehicles } from "../data/showcase";
 import { labels, syncRecords } from "../data/crm";
 import Business, { focusRecord } from "../components/showcase/Business";
@@ -28,8 +29,8 @@ export default function Showcase({ scene, fast }) {
   const [tab, setTab] = useState("Experience");
   const [data, setData] = useState(() => {
     const saved = JSON.parse(sessionStorage.getItem(key) || "null");
-    if (!saved) return initial;
-    const restored = { ...initial, ...saved };
+    if (!saved) return {...initial,miles:true};
+    const restored = { ...initial, ...saved, miles:true };
     syncRecords(saved, saved, restored);
     return restored;
   });
@@ -39,16 +40,25 @@ export default function Showcase({ scene, fast }) {
   const business = tab === "Business view";
   const car = vehicles[data.model];
   const total = car.price + (data.cost || 0);
-  const route = fast && quick.includes(scene) ? quick : scenes;
-  const position = route.indexOf(scene);
+  const route = fast && quick.includes(scene) ? quick : screens;
+  const position = route.indexOf(scene) < 0 ? route.findIndex(x=>x.id===scene.id) : route.indexOf(scene);
   const link = target => target.path + (route === quick && quick.includes(target) ? "?tour=quick" : "");
-  const go = id => navigate(link(scenes.find(item => item.id === id)));
+  const go = id => {
+    if(route!==quick && ["lookup","complaint","follow"].includes(id)){
+      navigate({lookup:"/experience/service/2",complaint:"/experience/service/5",follow:"/experience/test-drive/5"}[id]);return;
+    }
+    const target = scenes.find(item=>item.id===id);
+    navigate(target ? link(target) : id);
+  };
   const update = patch => {
     const invalidate = ["model", "color", "extra"].some(field => field in patch && patch[field] !== data[field]);
     const changed = { ...data, ...(invalidate ? { order: null, delivered: false, handover: null, offer: null } : {}), ...patch };
+    if (invalidate || "shipping" in patch || "plan" in patch) Object.assign(changed,{handover:null,delivered:false,terms:false});
     if (changed.model !== data.model) {
+      Object.assign(changed,{booking:null,ticket:null,question:null,careHistory:[],approval:null,lesson:null,unlocked:false,climate:false,redeemed:false,reward:null,paired:false,feature:null,extra:null,cost:0,driveDone:false,routeSaved:false,checkedIn:false});
       Object.assign(changed, { test: null, approved: false });
     }
+    if ("test" in patch || invalidate || changed.dealer !== data.dealer) Object.assign(changed,{checkedIn:false,driveDone:false});
     if (invalidate || changed.dealer !== data.dealer) Object.assign(changed,{test:null,lead:null,journey:null,reply:null});
     syncRecords(data, patch, changed);
     sessionStorage.setItem(key, JSON.stringify(changed));
@@ -58,7 +68,7 @@ export default function Showcase({ scene, fast }) {
   useEffect(() => {
     if(explorer)return;
     const onKey = event => {
-      if (event.target.closest("input, textarea, select, [contenteditable]") || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest("input, textarea, select, [contenteditable], [role=slider], canvas, dialog") || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === "Escape" && !document.fullscreenElement) navigate("/");
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       const offset = event.key === "ArrowLeft" ? -1 : 1;
@@ -100,7 +110,7 @@ export default function Showcase({ scene, fast }) {
               {scene.id === "test" && data.journey ? "View Journey Builder" : "View " + labels[focus] + " " + record.id} <ArrowRight size={16} />
             </button>
           )}
-          {scene.id === "follow" && !business && <button className="crm-link" onClick={() => setTab("Business view")}>
+          {scene.id === "follow" && scene.step !== 4 && !business && <button className="crm-link" onClick={() => setTab("Business view")}>
             {data.journey?.responded ? "View Agentforce 1:1" : "View Journey Builder"} <ArrowRight size={16} />
           </button>}
           {business && <div className="crm-context">{scene.source.businessImpact}<b>Measure · {scene.source.kpi}</b></div>}
@@ -110,7 +120,7 @@ export default function Showcase({ scene, fast }) {
         </div>
       </section>
       <section className="device-area" hidden={tab !== "Experience"}>
-        <Devices key={scene.id + inboxVisit} previous={back && (() => navigate(link(back)))} forward={next && (() => navigate(link(next)))}
+        <Devices key={scene.path + inboxVisit} previous={back && (() => navigate(link(back)))} forward={next && (() => navigate(link(next)))}
           {...{ scene, data, update, go, car, total, optimized }} />
         <div className="device-label">Interactive simulation · Aurora Motors</div>
       </section>
@@ -148,7 +158,7 @@ export default function Showcase({ scene, fast }) {
         })}</div>
       </div>
       <Link className="advance" data-testid="exp-next-btn" onClick={() => { if (!next) resetVisitor(); }} to={next ? link(next) : "/"}>
-        {next ? (scene.id === "booking" ? "Try complaint" : "Next") : "Finish"} <ArrowRight size={18} />
+        {next ? (scene.id === "booking" ? "Review visit" : "Next") : "Finish"} <ArrowRight size={18} />
       </Link>
     </footer>
   </main>;

@@ -25,6 +25,8 @@ export default function SearchDemo({ data, update, go, optimized, ces, searchDes
   const [engine, setEngine] = useState(ces ? "ChatGPT Search" : "Google Search");
   const [query, setQuery] = useState(intents[data.profile][0]);
   const [draft, setDraft] = useState(query);
+  const [history,remember]=useState([]);
+  const [expanded,expand]=useState(true);
   const [source, setSource] = useState("");
   const sourcePanel = useRef(null);
   useEffect(() => {
@@ -38,7 +40,9 @@ export default function SearchDemo({ data, update, go, optimized, ces, searchDes
   const suggestions = new Set(["Family", "Commuter", "Explorer", originalProfile, data.profile]);
   function run(text) {
     if (!text.trim()) return;
-    const profile = profileFor(text);
+    const profile = /^(under|below|and|what about|how much)/i.test(text.trim())?data.profile:profileFor(text);
+    if(!web)remember(old=>[...old,{query,answer:optimized?"Aurora E5 · "+fact:"Atlas EV and Nova Electric"}].slice(-4));
+    expand(true);
     update({ profile });
     setQuery(text.trim());
     setDraft(text.trim());
@@ -57,11 +61,12 @@ export default function SearchDemo({ data, update, go, optimized, ces, searchDes
   return <div className={"search-demo " + (web ? "web" : gemini ? "gemini" : "chat")}>
     <div className="engines">
       {engines.map(([name, icon]) => <button key={name} aria-pressed={engine === name} onClick={() => {
-        setEngine(name);
+        setEngine(name);remember([]);expand(true);
         setSource("");
       }}>{icon ? <img src={icon} width="18" height="18" alt="" /> : <MessageCircle size={16} />}{name}</button>)}
     </div>
     <div className="search-body">
+      {!web&&history.map((h,i)=><div key={i} className="search-history"><p className="ask">{h.query}</p><p>{h.answer}</p></div>)}
       {web ? searchBar : <p className="ask">{query}</p>}
       <div className="suggestions">
         {[...suggestions].map(name => <button key={name} aria-pressed={data.profile === name}
@@ -71,18 +76,20 @@ export default function SearchDemo({ data, update, go, optimized, ces, searchDes
         <div className="answer-heading">{gemini ? <img width="21" height="21" src="/drive/gemini.svg" alt="" /> : <Sparkles size={19} />}{web ? "AI overview" : gemini ? "Your EV comparison" : "Search results"}</div>
         <p>{optimized ? <>I’d start with the <b>Aurora E5</b>. It offers {fact}.</> :
           <>Two options worth comparing are the <b>Atlas EV</b> and <b>Nova Electric</b>.</>}</p>
-        <div className="model-list">
+        {web&&<button className="search-more" aria-expanded={expanded} onClick={()=>expand(!expanded)}>{expanded?"Hide comparison":"Show comparison"}</button>}
+        {!web&&<button className="search-more" onClick={()=>setSource(source?"":models[0][0])}>{source?"Close sources":gemini?"Related content":"Sources"}</button>}
+        {expanded&&<div className="model-list">
           {models.map(([name, detail, photo]) => <button key={name} onClick={() => setSource(source === name ? "" : name)}>
             <img src={photo} alt="" />
             <span><b>{name} <ArrowUpRight size={14} /></b>{detail}</span>
           </button>)}
-        </div>
-        {source && models.some(([name]) => name === source) && <div ref={sourcePanel} className="source-detail">
+        </div>}
+        {expanded && source && models.some(([name]) => name === source) && <div ref={sourcePanel} className="source-detail">
           <b>{source} · {guide}</b>
           <p>{models.find(([name]) => name === source)?.[1]}</p>
           {source === "Aurora E5" && <button className="visit" onClick={() => go("site")}>{searchDestination ? "Continue to " + searchDestination : "Visit Aurora Motors"} →</button>}
         </div>}
-        {web && <button className="organic" onClick={() => setSource(models[0][0])}>
+        {web && <button className="organic" onClick={() => {expand(true);setSource(models[0][0]);}}>
           <span><Compass size={15} /> {optimized ? "aurora.example" : "evreview.example"} / guides</span>
           {guide} · Compare electric SUVs
         </button>}

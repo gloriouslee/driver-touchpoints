@@ -1,0 +1,19 @@
+.search-more{font-size:13px;color:#17599d;background:#edf5fe;border-radius:20px;min-height:36px;padding:6px 14px;margin:8px 0}.search-history{padding-bottom:16px;border-bottom:1px solid #ddd;margin-bottom:14px}
+.search-demo.gemini .model-list button{border:0;border-radius:16px;background:white;box-shadow:0 2px 8px #25305b0d}.search-demo.chat .model-list button{border:0;border-radius:0;border-bottom:1px solid #eee;padding-block:7px}
+.search-demo.chat .model-list img{border-radius:12px}.search-demo.chat .source-detail{border-radius:16px;background:white;border:1px solid #ddd}
+.road-map{position:relative;overflow:hidden;background:#eeebe1;border-radius:15px;min-height:154px;isolation:isolate}
+.road-map>svg{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+.controls .road-map button{position:absolute;display:flex;gap:3px;align-items:center;background:white;color:#18395b;box-shadow:0 3px 10px #24345333;font-size:12px;padding:6px;border-radius:18px}
+.controls .road-map button[aria-pressed=true]{background:#153250;color:white}.road-map small{position:absolute;bottom:4px;right:6px;background:#ffffffdc;padding:1px 4px;color:#364555;font-size:11px}
+.o-line,.owner-status,.owner-status span,.o-grid,.o-grid button{display:flex;align-items:center;gap:8px}
+.o-line,.owner-status{justify-content:space-between}.o-line{font-size:14px;line-height:1.4;padding:9px 0;border-bottom:1px solid #e4e8ed;color:#506078}.o-line strong{text-align:right;color:#172d41}
+.owner-status{font-size:17px;color:#00695e}.o-grid button{flex:1;flex-direction:column}
+.controls .o-ad img{width:100%;height:auto;max-height:190px;object-fit:cover;border-radius:14px;margin:8px 0}.o-ad{display:grid;gap:8px}
+.controls .o-ad small{color:#62676f}.handset .controls input:not([type=checkbox]),.storefront .controls input:not([type=checkbox]){display:block;width:100%;padding:8px;border-radius:10px;border:1px solid #ccd5e2}
+.handset .controls button{min-height:42px}.handset .controls .o-grid button{min-height:76px}.controls summary{cursor:pointer}
+.handset .controls h3{font-size:18px;letter-spacing:-.4px}
+.handset .controls .primary{border-radius:24px}
+.handset .controls textarea{border-radius:12px;border:1px solid #cad2dc}
+.handset .controls fieldset{min-width:0}
+.handset .owner-cover img{object-fit:cover}
+@media(max-width:600px){.showcase .device-area>.phone-frame{width:min(100%,390px)}.showcase .phone-frame .phone-scroll{scrollbar-width:none}}

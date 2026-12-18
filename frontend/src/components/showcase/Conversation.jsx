@@ -51,10 +51,11 @@ export function EmailConversation({ data, update }) {
   const suggested = messages.length ? ["Request a quote", "Talk to Sales"] : Object.keys(actions);
   return <div className="af-email-thread">
     <Transcript messages={messages} />
-    {!data.journey.handoff && <div className="af-quick">
+    {data.journey.suppressed && <p role="status">Marketing paused at your request.</p>}
+    {!data.journey.suppressed && !data.journey.handoff && <div className="af-quick">
       {suggested.map(text => <button key={text} onClick={() => send(text)}>{text}</button>)}
     </div>}
-    <Composer send={send} label={data.journey.handoff ? "Reply to Sales" : "Reply to this email"} />
+    {!data.journey.suppressed&&<Composer send={send} label={data.journey.handoff ? "Reply to Sales" : "Reply to this email"} />}
   </div>;
 }
 

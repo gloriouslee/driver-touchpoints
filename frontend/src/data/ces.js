@@ -63,12 +63,13 @@ export function merge(data, patch) {
     Object.assign(changed,{test:null,lead:null,journey:null,reply:null,ticket:null,delivered:false});
   }
   if (patch.test && patch.test !== data.test) changed.ticket = null;
+  if(changed.model!==data.model)Object.assign(changed,{booking:null,serviceView:null,question:null,careHistory:[],extra:patch.extra??null,cost:patch.cost??0,reviewRequested:0});
   syncRecords(data,patch,changed);
   return changed;
 }
 
 export function waitingForCustomer(data) {
-  return ["Need more time", "Compare another brand"].includes(data.journey?.intent) && !data.journey?.handoff;
+  return ["Marketing opt-out", "Need more time", "Compare another brand"].includes(data.journey?.intent) && !data.journey?.handoff;
 }
 
 export function act(i,data,feedback) {
@@ -88,7 +89,7 @@ export function act(i,data,feedback) {
       const message = data.journey.responded ? "Can I talk to Sales?" : feedback || "I love the car, but it is too expensive.";
       return merge(opened, customerReply(opened, message));
     }
-    case 6:return merge(data,{ticket:{topic:"Unexpected charge",message:"Please explain the extra charge on my inspection.",visit:"Annual inspection · Aurora "+data.dealer,status:"Open"}});
+    case 6:return merge(data,{serviceView:"complaint",ticket:{invoice:true,topic:"Unexpected charge",message:"Please explain the extra charge on my inspection.",visit:"SV-1038 · Annual inspection · Aurora "+data.dealer,status:"Open"}});
     default:return data;
   }
 }

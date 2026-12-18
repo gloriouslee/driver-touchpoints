@@ -1,3 +1,4 @@
+import Experiments from "./Experiments";
 import { useState } from "react";
 import { ArrowRight, Check, FileCheck, MessageCircle, Sparkles } from "lucide-react";
 import { money, profiles, vehicles, searchIntents, searchFact } from "../../data/showcase";
@@ -58,13 +59,15 @@ function Optima({profile,optimized,apply,coverage}){
 function Agentforce(){
   const [index,pick]=useState(0);
   const choices=["It’s too expensive","My budget is $25,000","I need more time","Compare another brand","I loved it","Can I speak to Sales?"];
+  const [custom,type]=useState("");
   const data=prepare(5,seed());
-  const {journey}=customerReply(data,choices[index]);
+  const {journey}=customerReply(data,custom.trim()||choices[index]);
   const reply=journey.thread.at(-1);
   return <>
     <h3>How should the dealer handle a reply?</h3>
     <p>Oliver drove an Aurora E7 priced at $39,500. Choose his next email to test the response rules.</p>
-    <Choices items={choices} current={index} pick={pick}/>
+    <Choices items={choices} current={custom?-1:index} pick={i=>{pick(i);type("");}}/>
+    <input className="sx-custom" aria-label="Custom email reply" placeholder="Or type your own reply" value={custom} maxLength={220} onChange={e=>type(e.target.value)}/>
     <Result label={journey.handoff?"Transferred to Sales":"Agentforce · "+journey.intent} title={reply.name}>
       <p>{reply.text}</p>
       <b>{journey.handoff?"The advisor receives the original conversation.":"The conversation stays in the email thread."}</b>
@@ -117,8 +120,9 @@ export default function Lab({solution:s, ...context}){
   const [,title,body]=s.options[index];
   return <>
     <h3>{s.question}</h3>
-    <Choices items={s.options.map(o=>o[0])} current={index} pick={pick}/>
-    <Result label="Simulated response" title={title}><p>{body}</p></Result>
+    <Choices items={s.options.map((o,i)=>s.id==="browser"&&i===1?"Choose a dealer":o[0])} current={index} pick={pick}/>
+    <Experiments key={s.id+index} kind={s.id} index={index}/>
+    {s.id!=="service"&&s.id!=="browser"&&<Result label="Scenario" title={title}><p>{body}</p></Result>}
     <p className="sx-disclaimer"><MessageCircle size={16}/> Try a different choice to compare outcomes.</p>
   </>;
 }
