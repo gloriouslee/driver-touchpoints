@@ -1,0 +1,97 @@
+.drive-grid.crm-mode { grid-template-columns: minmax(230px, .54fr) minmax(0, 1.85fr); gap: 3vw; }
+.crm-mode .story h1 { font-size: clamp(38px, 4vw, 68px); }
+.crm-mode .story .crm-context { margin-top: 24px; color: #e2ecff; font-size: 14px; }
+.crm-context b { display: block; margin-top: 12px; color: white; }
+.crm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  margin-top: 18px;
+  padding: 11px 14px;
+  background: #fff;
+  color: #134581;
+  font-weight: 600;
+  font-size: 14px;
+}
+.crm {
+  background: #f0f4fa;
+  color: #182e4b;
+  border-radius: 16px;
+  box-shadow: 0 20px 55px #050e355e;
+  min-width: 0;
+  overflow: hidden;
+  font: 14px/1.4 "Segoe UI", sans-serif;
+  --crm-blue: #095cb9;
+  --crm-line: #dbe4f0;
+}
+.crm-top, .crm-top label, .crm nav, .crm button, .crm-title, .crm-path, .crm-path li, .crm form, .crm-selects, .crm-events li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.crm-top { padding: 13px 20px; background: #12335b; color: white; }
+.crm-top b { font-size: 17px; }
+.crm-top span { color: #d4e7ff; font-size: 12px; }
+.crm-top label { margin-left: auto; width: 32%; border-radius: 8px; padding: 8px 12px; background: #ffffff18; }
+.crm-top input { background: transparent; min-width: 0; width: 100%; }
+.crm-top input::placeholder { color: #d1ddeb; }
+.crm-top i { font-style: normal; border-radius: 50%; background: #d8ecff; color: #134580; padding: 8px; font-weight: bold; }
+.crm-task { border-radius: 8px; padding: 10px; background: #eaf4ff; margin-bottom: 12px; }
+.crm nav { gap: 2px; padding: 0 12px; background: white; border-bottom: 1px solid var(--crm-line); flex-wrap: wrap; }
+.crm button { font-weight: 600; color: var(--crm-blue); padding: 9px 12px; border-radius: 7px; }
+.crm button:hover { background: #e9f2ff; }
+.crm button:disabled { opacity: .5; }
+.crm nav button { padding: 12px 9px; gap: 6px; color: #506480; border-radius: 0; border-bottom: 3px solid transparent; }
+.crm nav [aria-pressed=true] { color: var(--crm-blue); border-bottom-color: currentColor; background: #edf6ff; }
+.crm nav span { border-radius: 5px; background: #e3ecf6; padding: 1px 6px; font-size: 12px; }
+.crm-body { padding: 20px; height: clamp(416px, 100svh - 318px, 660px); overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.crm h2 { font-size: 23px; font-weight: 700; letter-spacing: -.02em; }
+.crm h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.crm-title { justify-content: space-between; margin-bottom: 16px; }
+.crm em { display: block; font-style: normal; color: #627794; font-size: 12px; }
+.crm-title .crm-person { background: white; border: 1px solid var(--crm-line); }
+.crm-path { gap: 4px; margin-bottom: 16px; }
+.crm-path li { justify-content: center; text-align: center; flex: 1; padding: 9px 4px; background: #dfe7f2; font-size: 13px; font-weight: 600; border-radius: 6px; }
+.crm-path li.done { background: #cef2e5; color: #106248; }
+.crm-path [aria-current] { background: var(--crm-blue); color: white; }
+.crm-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.crm-columns section, .crm-list, .crm-empty { min-width: 0; border-radius: 12px; border: 1px solid var(--crm-line); background: white; padding: 16px; }
+.crm-list { padding: 5px; margin-top: 12px; }
+.crm-list p { padding: 10px; }
+.crm-list button { width: 100%; text-align: left; flex-wrap: wrap; }
+.crm-list button span { flex: 1; }
+.crm-list strong, .crm-title strong { padding: 5px 8px; font-size: 12px; background: #e0f5ed; color: #08604f; border-radius: 8px; }
+.crm-selects { flex-wrap: wrap; }
+.crm-selects label { flex: 1; color: #60738c; font-size: 12px; }
+.crm select, .crm textarea, .crm form input { background: white; color: #193955; border-radius: 7px; border: 1px solid #c6d3e6; padding: 8px; font-size: 14px; width: 100%; min-width: 0; }
+.crm-fields { margin: 10px 0; }
+.crm-fields div { display: grid; grid-template-columns: 32% 1fr; gap: 6px; padding: 7px 0; border-bottom: 1px solid #eef2f8; }
+.crm-fields dt { color: #60738c; }
+.crm-fields dd { font-weight: 600; }
+.crm button.crm-action, .crm form button { background: var(--crm-blue); color: white; }
+.crm-work { margin: 12px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crm-work textarea { flex: 1 1 140px; min-height: 52px; }
+.crm button.crm-action:hover, .crm form button:hover { background: #074a92; }
+.crm form button { flex-shrink: 0; }
+.crm form input { flex: 1; }
+.crm-events li { align-items: start; border-left: 1px solid #d4e1ef; margin-left: 7px; padding: 0 0 18px 0; }
+.crm-events { margin-top: 18px; }
+.crm-events svg { flex-shrink: 0; background: white; margin: 3px 0 0 -8px; color: var(--crm-blue); }
+.crm-empty p { margin: 12px 0 20px; }
+@media (max-width: 1050px) {
+  .crm-columns { grid-template-columns: minmax(0,1fr); }
+  .crm nav button { font-size: 13px; padding: 10px 8px; }
+  .crm nav svg { display: none; }
+}
+@media (max-width: 940px) {
+  .drive-grid.crm-mode { grid-template-columns: minmax(0, 1fr); }
+  .crm-body { height: auto; padding: 12px; }
+  .crm-top { flex-wrap: wrap; padding: 12px; }
+  .crm-top label { width: 100%; order: 4; }
+  .crm-top i { display: none; }
+  .crm nav { padding: 0; }
+  .crm nav button { width: 49%; justify-content: center; }
+  .crm-path li { font-size: 11px; gap: 2px; }
+  .crm-mode .story .crm-context { display: none; }
+}

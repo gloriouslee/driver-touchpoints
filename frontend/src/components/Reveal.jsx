@@ -38,5 +38,5 @@ export const FadeUp = ({ children, delay = 0, className = "", ...rest }) => (
 );
 
 export const Eyebrow = ({ children, className = "" }) => (
-  <p className={`font-mono text-xs uppercase tracking-[0.28em] text-fpt ${className}`}>{children}</p>
+  <p className={`flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-ink before:h-1 before:w-8 before:bg-fpt ${className}`}>{children}</p>
 );

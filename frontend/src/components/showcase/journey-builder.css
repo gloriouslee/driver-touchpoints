@@ -1,0 +1,97 @@
+.crm .builder { color: #173753; }
+.jb-heading, .jb-metrics { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.jb-heading { justify-content: space-between; }
+.jb-metrics { font-size: 12px; margin: 12px 0; }
+.jb-metrics > b { padding: 4px 10px; color: #006851; background: #d5f2e8; border-radius: 20px; }
+.jb-metrics span b { color: #065bb5; margin-left: 3px; }
+.jb-canvas {
+  border: 1px solid var(--crm-line);
+  border-radius: 12px;
+  background: radial-gradient(#cddbef 1px, transparent 1px) 0 0 / 16px 16px, #f9fcff;
+  padding: 12px;
+  overflow: hidden;
+}
+.jb-flow, .jb-branches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; position: relative; }
+.jb-branches { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 34px; }
+.crm button.jb-node {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: white;
+  color: #243d5b;
+  font-size: 12px;
+  line-height: 1.25;
+  border: 1px solid #c8d8e9;
+  padding: 8px 3px;
+  box-shadow: 0 2px 4px #182e4b0a;
+}
+.crm .jb-node span {
+  position: relative;
+  background: #e5f1ff;
+  color: #145cb5;
+  padding: 5px;
+  border-radius: 8px;
+}
+.crm .jb-node.executed span { background: #d6f6ef; color: #00765a; }
+.jb-node span svg + svg { position: absolute; right: -5px; top: -4px; background: #117963; color: white; border-radius: 50%; }
+.crm button.jb-node:hover, .crm button.jb-node[aria-pressed=true] { border-color: #156dcd; box-shadow: 0 0 0 2px #98caff; }
+.jb-flow button:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  width: 20px;
+  left: 100%;
+  color: #4381bf;
+  font-size: 18px;
+}
+.jb-branches::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 16px);
+  height: 18px;
+  left: calc((100% - 32px) / 10);
+  right: calc((100% - 32px) / 10);
+  border: solid #89aace;
+  border-width: 0 0 2px;
+}
+.jb-branches::after {
+  content: "";
+  position: absolute;
+  height: 18px;
+  bottom: calc(100% + 17px);
+  right: calc((100% - 60px) / 8);
+  border-right: 2px solid #89aace;
+}
+.jb-branches button::before {
+  content: "";
+  position: absolute;
+  height: 18px;
+  bottom: 100%;
+  width: 2px;
+  background: #89aace;
+}
+.jb-inspector { scroll-margin-bottom: 80px; border: 1px solid var(--crm-line); margin-top: 12px; background: white; border-radius: 12px; padding: 14px; }
+.crm .jb-inspector h3 { margin-bottom: 6px; }
+.crm .jb-inspector button { display: inline-flex; padding-left: 0; }
+.jb-inspector p { margin-top: 4px; }
+.jb-inspector select { max-width: 185px; }
+.jb-letter { margin-top: 10px; padding-left: 12px; border-left: 3px solid #1e75c8; }
+.jb-letter b { display: block; margin-top: 6px; }
+@media (min-width: 941px) and (max-height: 820px) {
+  .crm-body:has(.builder) { padding: 12px 16px; }
+  .builder .jb-inspector { padding: 10px 14px; }
+  .builder .jb-metrics { margin: 8px 0; }
+  .crm button.jb-node { padding-block: 6px; }
+}
+@media (max-width: 700px) {
+  .jb-canvas { padding: 10px; }
+  .jb-flow, .jb-branches { grid-template-columns: 1fr; gap: 15px; }
+  .crm button.jb-node { flex-direction: row; justify-content: flex-start; padding: 8px; gap: 9px; }
+  .jb-node em { margin-left: auto; }
+  .jb-flow button:not(:last-child)::after { content: "↓"; left: 12px; top: 100%; line-height: 14px; }
+  .jb-branches { margin-top: 14px; padding-left: 16px; border-left: 2px solid #89aace; }
+  .jb-branches::before, .jb-branches::after { display: none; }
+  .jb-branches button::before { height: 2px; width: 18px; right: 100%; bottom: 50%; }
+}

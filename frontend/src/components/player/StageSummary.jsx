@@ -13,16 +13,16 @@ export const StageSummary = ({ stage, si }) => {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="mx-auto grid max-w-[1400px] gap-8 lg:grid-cols-12" data-testid="stage-summary">
       <div className="lg:col-span-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-fpt">Stage {pad(si + 1)} · Summary</p>
-        <h2 className="mt-4 font-display text-5xl font-black uppercase leading-[0.88] text-ink sm:text-6xl">{stage.title}</h2>
+        <p className="text-[11px] uppercase tracking-wider text-fpt">Stage {pad(si + 1)} · Summary</p>
+        <h2 className="mt-4 text-5xl font-bold leading-tight text-ink sm:text-6xl">{stage.title}</h2>
         <p className="mt-4 text-base text-ink-2">{stage.sub}</p>
-        <div className="mt-8 rounded-2xl border border-cyan/40 bg-cyan/[0.06] p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-cyan">Primary KPI · {m.owner}</p>
-          <p className="mt-2 font-display text-3xl font-black uppercase text-ink">{m.kpi}</p>
+        <div className="mt-8 rounded-2xl border border-ocean/40 bg-ocean/[0.06] p-5">
+          <p className="text-[10px] uppercase tracking-wider text-ocean">Primary KPI · {m.owner}</p>
+          <p className="mt-2 text-3xl font-bold text-ink">{m.kpi}</p>
           <p className="mt-1 text-sm text-ink-2">{m.definition}</p>
         </div>
         <div className="mt-4 rounded-2xl border border-fpt/50 bg-fpt/[0.07] p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-fpt">FPT accelerators in this stage</p>
+          <p className="text-[10px] uppercase tracking-wider text-fpt">FPT accelerators in this stage</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {accs.map((a) => <span key={a.id} className="rounded-full bg-fpt px-3 py-1 text-xs font-semibold text-black">{a.name}</span>)}
           </div>
@@ -31,15 +31,15 @@ export const StageSummary = ({ stage, si }) => {
       <div className="flex flex-col gap-4 lg:col-span-7">
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-line bg-surface p-5">
-            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-3"><TrendingUp className="h-3.5 w-3.5" />KPIs to track</p>
+            <p className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-ink-3"><TrendingUp className="h-3.5 w-3.5" />KPIs to track</p>
             <ul className="mt-3 space-y-1.5 text-sm text-ink">{splitList(stage.kpi).map((k) => <li key={k}>— {k}</li>)}</ul>
           </div>
           <div className="rounded-2xl border border-line bg-surface p-5">
-            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-3"><Database className="h-3.5 w-3.5" />Data & integration</p>
+            <p className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-ink-3"><Database className="h-3.5 w-3.5" />Data & integration</p>
             <p className="mt-3 text-sm text-ink">{stage.data}</p>
           </div>
           <div className="rounded-2xl border border-line bg-surface p-5">
-            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ink-3"><ShieldCheck className="h-3.5 w-3.5" />Guardrail</p>
+            <p className="flex items-center gap-2 text-[10px] uppercase tracking-wider text-ink-3"><ShieldCheck className="h-3.5 w-3.5" />Guardrail</p>
             <p className="mt-3 text-sm text-ink">{stage.guard}</p>
           </div>
         </div>
@@ -54,7 +54,7 @@ export const StageSummary = ({ stage, si }) => {
         </div>
         <div className="flex flex-col gap-4 rounded-2xl border border-line bg-abyss p-5 sm:flex-row sm:items-center sm:justify-between" data-testid="stage-handoff">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink-3">Handoff</p>
+            <p className="text-[10px] uppercase tracking-wider text-ink-3">Handoff</p>
             <p className="mt-1 text-base text-ink">{stage.handoff}</p>
           </div>
           <Link to={next ? `/experience/${next.id}/1` : "/#value"} data-testid="handoff-next-btn" className="group flex shrink-0 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-black transition-transform duration-300 hover:scale-[1.04]">
