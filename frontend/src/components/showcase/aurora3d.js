@@ -1,154 +1,151 @@
 import * as T from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const tau = Math.PI * 2;
-const finishes = {"Ocean blue":0x1379dc, "Pearl white":0xe5edf5, Graphite:0x434c5f};
+const paint = { "Ocean blue": 0x1465c5, "Pearl white": 0xe3ebf7, Graphite: 0x384153 };
+const shots = {
+  Exterior: [.69,.193,.035,.71,0,1],
+  Profile: [0,.106,0,.81,0,1],
+  Roof: [-.55,.91,-.22,1.31,0,1.31],
+  Lighting: [1.25,.142,1.72,.64,0,1.65],
+  Wheels: [.19,.095,1.49,.465,.87,2.32],
+  Rear: [-.91,.212,-.06,.725,0,1]
+};
 
-// Aurora concept, in metres. Each cross section runs from the sill to the roof.
-function concept() {
-  const car = new T.Group();
-  const material = (color,metalness=.42,roughness=.29) => new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});
-  const paint=material(finishes["Ocean blue"],.55,.22);
-  const glass=material(0x112136,.63,.16), trim=material(0x0e1725,.24,.41);
-  const silver=material(0xabbace,.77,.25), rubber=material(0x101320,0,.86);
-  const bright=color=>new T.MeshBasicMaterial({color,side:T.DoubleSide});
-  const led=bright(0xe6fcff),red=bright(0xff412a);
-  const mesh=(geo,mat,x=0,y=0,z=0,parent=car)=>{
-    const obj=new T.Mesh(geo,mat);
-    obj.position.set(x,y,z);
-    parent.add(obj);
-    return obj;
-  };
-  const box=(w,h,d,mat,x,y,z,r=.01,parent)=>mesh(new RoundedBoxGeometry(w,h,d,2,r),mat,x,y,z,parent);
-  const line=(pts,r,mat)=>mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),24,r,6,false),mat);
-  function skin(rows,mat,closed=true) {
-    const geometry=new T.BufferGeometry(), idx=[], n=rows[0].length;
-    rows.forEach((_,i)=>{
-      if(!i)return;
-      for(let j=0;j<(closed?n:n-1);j++){
-        const a=(i-1)*n+j,b=(i-1)*n+(j+1)%n;
-        idx.push(a,b,a+n,b,b+n,a+n);
-      }
-    });
-    if(closed){
-      const k=(rows.length-1)*n;
-      for(let j=1;j<n-1;j++) idx.push(0,j+1,j,k,k+j,k+j+1);
+// Studio strips are generated once. No remote HDR or decoder is required at the booth.
+function studioMap() {
+  const w=512,h=256, pixels=new Uint16Array(w*h*4);
+  const stops=[[0,.27],[.34,.065],[.445,.05],[.482,.29],[.505,.71],[.535,.95],[.557,.18],
+    [.63,.115],[.705,.92],[.774,1.24],[.82,.65],[.9,.16],[1,.31]];
+  for(let j=0;j<h;j++) {
+    const v=j/h;
+    const k=stops.findIndex(([p])=>p>v);
+    const [v0,a]=stops[k-1], [v1,b]=stops[k];
+    for(let i=0;i<w;i++) {
+      const u=i/w;
+      let c=T.MathUtils.lerp(a,b,(v-v0)/(v1-v0));
+      if(v>.67&&v<.711&&u%.25<.19)c=4.2;
+      if(v>.54&&v<.764&&(Math.abs(u-.39)<.009||Math.abs(u-.87)<.009))c=3.3;
+      if(v>.815&&v<.855&&u%.5<.38)c=5;
+      const n=(j*w+i)*4;
+      pixels[n]=T.DataUtils.toHalfFloat(c*.84);
+      pixels[n+1]=T.DataUtils.toHalfFloat(c*.93);
+      pixels[n+2]=T.DataUtils.toHalfFloat(c*1.1);
+      pixels[n+3]=T.DataUtils.toHalfFloat(1);
     }
-    geometry.setAttribute("position",new T.Float32BufferAttribute(rows.flat(2),3));
-    geometry.setIndex(idx);
-    geometry.computeVertexNormals();
-    mesh(geometry,mat);
   }
-  // Rounded shoulders, undercut doors and a low bonnet.
-  const hull=[[-2.33,.74,1.10],[-2.29,.86,1.14],[-2.15,.94,1.19],[-1.58,.98,1.18],
-    [-1,.944,1.13],[.15,.934,1.065],[.94,.952,1.04],[1.51,.98,1.02],[2.05,.94,.946],[2.29,.858,.89],[2.35,.72,.84]];
-  skin(hull.map(([x,w,h])=>{
-    const half=[[x,.23,w*.85],[x,.29,w*.945],[x,.48,w*.97],[x,.69,w],[x,h-.115,w*1.006],
-      [x,h-.055,w*.985],[x,h-.012,w*.93],[x,h,w*.76]];
-    return [...half,...half.slice().reverse().map(([a,b,c])=>[a,b,-c])];
-  }),paint);
-  box(4.48,.21,1.8,trim,0,.245,0,.09);
-  const cabin=[[-2.17,1.18,.84],[-1.72,1.59,.735],[-1.54,1.64,.72],[-.55,1.675,.708],[.16,1.616,.71],[.35,1.56,.727],[1.15,1.03,.845]];
-  skin(cabin.map(([x,y,z])=>[[x,.93,.864],[x,y-.062,z],[x,y,z-.094],[x,y+.024,0],
-    [x,y,-z+.094],[x,y-.062,-z],[x,.93,-.864]]),glass);
-  box(1.94,.068,1.39,paint,-.69,1.643,0,.034);
-  box(1.535,.026,1.21,glass,-.69,1.673,0);
-  box(.35,.062,1.53,trim,-1.865,1.6,0,.025);
-  for(const s of [-1,1]){
-    const mirror=points=>points.map(([x,y,z])=>[x,y,z*s]);
-    const rail=(pts,r,mat)=>line(mirror(pts),r,mat);
-    rail(cabin.map(([x,y,z])=>[x,y-.012,z-.005]),.038,paint);
-    rail([[-2.12,1.17,.86],[-1.3,1.152,.86],[.36,1.065,.862],[1.15,1.04,.86]],.017,silver);
-    rail([[-.49,1.13,.837],[-.57,1.36,.79],[-.63,1.61,.72]],.051,trim);
-    rail([[-1.63,1.18,.834],[-1.53,1.39,.776],[-1.42,1.598,.72]],.036,trim);
-    for(const x of [-.94,.1]) box(.19,.028,.032,trim,x,.93,s*.955);
-    box(.25,.105,.155,paint,.68,1.151,s*1.01,.052);
-    box(.158,.043,.19,trim,.68,1.106,s*.932);
-    box(2.12,.055,.08,silver,0,.296,s*.922,.024);
-    rail([[-.48,1.059,.915],[-.48,.88,.949],[-.54,.67,.944],[-.53,.35,.916]],.006,trim);
-    rail([[1.02,1.04,.76],[1.61,1.024,.685],[2.25,.897,.549]],.01,silver);
-    for(const x of [-1.5,1.5]){
-      const wheel=new T.Group();
-      wheel.position.set(x,.429,s*.939);
-      car.add(wheel);
-      const ring=(radius,tube,mat,z)=>mesh(new T.TorusGeometry(radius,tube,14,56),mat,0,0,s*z,wheel);
-      ring(.341,.092,rubber,.008);
-      ring(.302,.016,silver,.09);
-      ring(.319,.009,trim,.097);
-      const disk=(radius,mat,z)=>mesh(new T.CylinderGeometry(radius,radius,.032,48),mat,0,0,s*z,wheel).rotation.x=Math.PI/2;
-      disk(.288,trim,.055);disk(.206,silver,.07);disk(.15,trim,.085);
-      for(let j=0;j<10;j++){
-        const a=tau*j/10;
-        const spoke=box(.044,.25,.018,silver,Math.cos(a)*.17,Math.sin(a)*.17,s*.102,.007,wheel);
-        spoke.rotation.z=a-1.35;
-      }
-      disk(.086,trim,.108);disk(.043,silver,.125);
-      mesh(new T.TorusGeometry(.459,.035,8,48,Math.PI+.37),trim,x,.429,s*.985).rotation.z=-.185;
-    }
-    rail([[2.367,.765,.02],[2.361,.765,.596],[2.285,.795,.83],[2.032,.825,.94]],.024,led);
-    rail([[2.32,.728,.773],[2.34,.647,.754],[2.335,.527,.738]],.019,led);
-    rail([[-2.347,.978,.005],[-2.348,.98,.611],[-2.3,1.012,.85],[-2.025,1.035,.963]],.026,red);
-    box(.07,.168,.12,trim,2.336,.432,.712*s,.026);
-  }
-  box(.052,.17,1.09,trim,2.35,.413,0,.026);
-  box(.045,.043,1.54,silver,2.296,.279,0);
-  box(.034,.123,.53,trim,-2.346,.655,0);
-  box(.039,.067,.067,led,2.363,.697,0).rotation.x=Math.PI/4;
-  return {car,paint};
-}
-
-function texture(width,height,draw) {
-  const c=document.createElement("canvas");
-  c.width=width;c.height=height;
-  draw(c.getContext("2d"));
-  const tex=new T.CanvasTexture(c);
-  tex.colorSpace=T.SRGBColorSpace;
+  const tex=new T.DataTexture(pixels,w,h,T.RGBAFormat,T.HalfFloatType);
+  tex.mapping=T.EquirectangularReflectionMapping;
+  tex.needsUpdate=true;
   return tex;
 }
 
-export function mountStage(canvas) {
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
-  const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.1,100);
-  const {car,paint}=concept();
+function ground(scene) {
+  const c=document.createElement("canvas");c.width=c.height=256;
+  const ctx=c.getContext("2d");
+  const grad=ctx.createRadialGradient(128,128,0,128,128,128);
+  grad.addColorStop(0,"#fff");grad.addColorStop(.53,"#ffffffe8");grad.addColorStop(1,"#ffffff00");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,256,256);
+  const map=new T.CanvasTexture(c);
+  function contact(x,z,w,d,opacity){
+    const surface=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({
+      color:0x050c19,map,transparent:true,opacity,depthWrite:false
+    }));
+    surface.rotation.x=-Math.PI/2;surface.position.set(x,0,z);scene.add(surface);
+  }
+  contact(0,0,6.9,3.47,.50);
+  contact(0,0,5.31,2.42,.71);
+  for (const x of [-1.484,1.49]) for (const z of [-.862,.862])contact(x,z,.99,.55,.96);
+  return map;
+}
+
+export async function mountStage(canvas,signal) {
+  const res=await fetch("/drive/aurora.glb",{signal});
+  if(!res.ok)throw Error("Vehicle asset unavailable");
+  const {scene:car}=await new GLTFLoader().parseAsync(await res.arrayBuffer(),"");
+  const materials=new Map(), geometries=new Set();
+  const scene=new T.Scene();
   scene.add(car);
-  const env=texture(512,256,ctx=>{
-    const grad=ctx.createLinearGradient(0,0,0,256);
-    ["#dfeaff","#8eaccc","#ffffff","#33405a","#56647c"].forEach((c,n)=>grad.addColorStop(n*.25,c));
-    ctx.fillStyle=grad;ctx.fillRect(0,0,512,256);
-    ctx.fillStyle="#ffffff";
-    for(let i=0;i<4;i++)ctx.fillRect(124*i+14,33,88,52);
+  const floor=ground(scene);
+  scene.traverse(o=>{
+    if(!o.isMesh)return;
+    geometries.add(o.geometry);
+    materials.set(o.material.uuid,o.material);
   });
-  env.mapping=T.EquirectangularReflectionMapping;
+  function clear(){
+    geometries.forEach(g=>g.dispose());
+    materials.forEach(m=>m.dispose());
+    floor.dispose();
+  }
+  if(signal.aborted){clear();throw new DOMException("Aborted","AbortError");}
+  let renderer;
+  try { renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"}); }
+  catch(e){clear();throw e;}
+  const env=studioMap();
   scene.environment=env;
-  const key=new T.DirectionalLight(0xfffaff,2.5);
-  key.position.set(4,7,4);
-  const edge=new T.DirectionalLight(0x9acaff,2.85);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  const camera=new T.PerspectiveCamera(25,1,.05,60);
+  const key=new T.DirectionalLight(0xfffaff,1.78);
+  key.position.set(4,6,4);
+  const edge=new T.DirectionalLight(0x9bc7ff,2.1);
   edge.position.set(-4,3,-6);
-  scene.add(key,edge,new T.HemisphereLight(0xfffaff,0x60708e,.78));
-  const shadow=texture(256,256,ctx=>{
-    const grad=ctx.createRadialGradient(128,128,12,128,128,128);
-    grad.addColorStop(0,"#09142cf5");grad.addColorStop(.64,"#09142ca0");grad.addColorStop(1,"#09142c00");
-    ctx.fillStyle=grad;ctx.fillRect(0,0,256,256);
-  });
-  const floor=new T.Mesh(new T.PlaneGeometry(6.6,3.7),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}));
-  floor.rotation.x=-Math.PI/2;scene.add(floor);
-  function draw({angle,color,model,elevation}) {
+  const sky=new T.HemisphereLight(0xf9fbff,0x667799,.49);
+  scene.add(key,edge,sky);
+  const target=new T.Vector3();
+  const orbit=new T.Vector3();
+  let current=null,previous=0,raf=0;
+  let pose={};
+  const still=window.matchMedia("(prefers-reduced-motion: reduce)");
+  function frame(time) {
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
     const ratio=renderer.getPixelRatio();
     if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
-    const d=Math.max(6.75,11.6/camera.aspect);
-    camera.position.set(Math.sin(angle)*d,.83+elevation*d,Math.cos(angle)*d);
-    camera.lookAt(0,.79,0);
-    paint.color.setHex(finishes[color] ?? finishes["Ocean blue"]);
-    car.scale.x=.957+model*.043;
+    const desired=[...shots[pose.view]];
+    desired[0]=pose.angle;desired[1]=pose.elevation;
+    if(!current||still.matches)current=desired;
+    const dt=Math.min(55,Math.max(1,time-previous));previous=time;
+    const ease=1-Math.exp(-dt/(pose.dragging?12:108));
+    let moving=false;
+    desired.forEach((n,i)=>{
+      let delta=n-current[i];
+      if(i===0)delta=Math.atan2(Math.sin(delta),Math.cos(delta));
+      if(Math.abs(delta)>.0006)moving=true;
+      current[i]+=Math.abs(delta)>.0006?delta*ease:delta;
+    });
+    const [az,el,x,y,z,zoom]=current;
+    target.set(x,y,z);
+    const distance=Math.max(7.08+Math.max(0,el-.24)*3.25,13.42/camera.aspect)/zoom;
+    orbit.setFromSphericalCoords(distance,Math.PI/2-el,az);
+    camera.position.copy(target).add(orbit);
+    camera.lookAt(target);
     renderer.render(scene,camera);
+    if(moving)raf=requestAnimationFrame(frame);
+  }
+  function draw(next) {
+    pose={...next};
+    const {model,color,night}=pose;
+    for(const mat of materials.values()) {
+      switch(mat.name){
+        case "AuroraPaint":mat.color.setHex(paint[color]??paint["Ocean blue"]);mat.metalness=color==="Pearl white" ? .31 : .54;break;
+        case "PolishedAlloy":mat.color.setHex([0x9baabc,0xe5eeff,0xf3d4ac][model]);break;
+        case "Caliper":mat.color.setHex([0x475168,0xf2572b,0xd5221f][model]);break;
+        case "Daylight":mat.emissiveIntensity=night?5:2;break;
+        default:break;
+      }
+    }
+    // Wheel centres and body retain the same physical proportions across finishes.
+    scene.environmentIntensity=night ? .34 : .92;
+    key.intensity=night ? .32 : 1.78;
+    sky.intensity=night ? .12 : .52;
+    edge.intensity=night?3.85:2;
+    renderer.toneMappingExposure=night ? .95 : 1.13;
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
   }
   return {draw,dispose(){
-    scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
-    env.dispose();shadow.dispose();renderer.dispose();
+    cancelAnimationFrame(raf);clear();env.dispose();renderer.dispose();renderer.forceContextLoss();
   }};
 }
+export const getPose=view=>({view,angle:shots[view][0],elevation:shots[view][1]});

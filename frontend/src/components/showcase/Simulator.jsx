@@ -68,7 +68,6 @@ export default function Simulator({ scene, data, update, go, car, total, ces }) 
       </>}
     </>;
     case "configure": return <>
-      {select("Paint finish", "color", ["Ocean blue", "Pearl white", "Graphite"])}
       <h3>{car.name} · {money(total)}</h3>
       <p>{data.consent ? "ON.Match · " + reason : "Explore compatible accessories for this model."}</p>
       {(data.consent ? [[accessory, price]] : Object.values(profiles).map(row => row.slice(1, 3))).map(([name, cost]) =>

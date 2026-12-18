@@ -16,7 +16,7 @@ export const chapters = [
     "Capture the budget and range requested by the driver.|Map prices and range to consistent units and check available models.|Present eligible vehicles and let Oliver decide.",
     "Compare spec sheets by hand","See eligible vehicles together","Shortlist to configuration rate"],
   ["configure",20,"Build","Make it yours.","AI Accessibility","ON.Match · Adobe Commerce",
-    "Pick a finish and accessory. See how a preference changes the price that travels with Oliver.",
+    "Drag to rotate the car. Choose a model, paint and accessory, then check the price saved for Oliver.",
     "Add a matching extra","Driver profile|Accessory catalog|Configured price",
     "Use the preference shared in this demo.|Read eligible accessories and prices from the commerce catalog.|Send the chosen finish and total to the next screen.",
     "One catalog for every driver","Relevant accessories with prices","Accessory attachment rate"],
