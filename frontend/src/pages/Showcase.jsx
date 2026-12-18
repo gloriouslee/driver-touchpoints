@@ -10,6 +10,7 @@ import Business, { focusRecord } from "../components/showcase/Business";
 import "./showcase.css";
 import SolutionExplorer, { SolutionButton } from "../components/showcase/SolutionExplorer";
 import { clearSolutions, sceneSolutions } from "../data/solutions";
+import SceneGuide from "../components/showcase/SceneGuide";
 import Devices from "../components/showcase/Devices";
 import "../components/showcase/devices.css";
 
@@ -103,6 +104,7 @@ export default function Showcase({ scene, fast }) {
             {data.journey?.responded ? "View Agentforce 1:1" : "View Journey Builder"} <ArrowRight size={16} />
           </button>}
           {business && <div className="crm-context">{scene.source.businessImpact}<b>Measure · {scene.source.kpi}</b></div>}
+          <SceneGuide scene={scene} tab={tab} paused={!!explorer}/>
           <nav className="channel-tabs">{["Experience", "How it works", "Business view"].map(name =>
             <button key={name} aria-pressed={tab === name} onClick={() => setTab(name)}>{name}</button>)}</nav>
         </div>
@@ -132,7 +134,7 @@ export default function Showcase({ scene, fast }) {
       </section>
     </div>
     {explorer&&<SolutionExplorer initial={explorer} close={()=>setExplorer(null)}
-      context={{profile:data.profile,optimized,coverage:data.faqTopics,apply:scene.id==="search"?faqTopics=>{
+      context={{profile:data.profile,model:data.model,optimized,coverage:data.faqTopics,apply:scene.id==="search"?faqTopics=>{
         update({faqTopics});setTab("Experience");setExplorer(null);
       }:null}}/>}
     <footer>

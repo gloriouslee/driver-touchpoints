@@ -50,7 +50,7 @@ function Story({guest,select,locked}){
           <span>{label}{n===1&&<em>{Math.round(vehicles[index].range/1.609344)} mi range</em>}</span>
           <ChevronRight size={18}/>
         </button>)}
-      {n===8&&<Link to="/ces?chapter=Impact" className="bp-choice bp-primary">Check your AI readiness <ArrowRight size={18}/></Link>}
+      {n===8&&<Link to="/ces?chapter=Impact&view=readiness" className="bp-choice bp-primary">Check your AI readiness <ArrowRight size={18}/></Link>}
     </div>
   </>;
 }

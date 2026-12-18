@@ -86,6 +86,8 @@ export const Hero = () => {
           {[
             ["AI Agent Journey", "/ces?chapter=Search&view=agent"],
             ["Business View", "/ces?chapter=Test+drive&view=business"],
+            ["What If Simulator", "/lab"],
+            ["Experience Studio", "/studio"],
             ["AI readiness", "/ces?chapter=Impact&view=readiness"],
           ].map(([label, path])=><Link key={label} className="flex items-center gap-1.5 py-3 hover:underline" to={path}>
             {label}<ArrowUpRight size={15} className="text-orange-300"/>

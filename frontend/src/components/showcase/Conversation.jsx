@@ -48,7 +48,7 @@ function Composer({ send, label }) {
 export function EmailConversation({ data, update }) {
   const messages = threadFor(data).slice(1);
   const send = text => update(customerReply(data, text));
-  const suggested = !messages.length ? Object.keys(actions) : ["Request a quote", "Talk to Sales"];
+  const suggested = messages.length ? ["Request a quote", "Talk to Sales"] : Object.keys(actions);
   return <div className="af-email-thread">
     <Transcript messages={messages} />
     {!data.journey.handoff && <div className="af-quick">

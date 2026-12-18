@@ -6,6 +6,7 @@ import { STAGES } from "../data/journey";
 import { parseIds } from "../data/solutions";
 import SolutionExplorer from "../components/showcase/SolutionExplorer";
 import TourPlanner from "../components/home/TourPlanner";
+import { getStudio } from "../lib/studio";
 import { Nav } from "../components/Nav";
 import { Hero } from "../components/home/Hero";
 import { Marquee } from "../components/home/Marquee";
@@ -17,6 +18,10 @@ import { ValueMatrix } from "../components/home/ValueMatrix";
 import { FinalCta } from "../components/home/FinalCta";
 
 function Attract() {
+  const [welcome] = useState(() => {
+    const studio = getStudio();
+    return studio.events[studio.active].notes[0] || "FPT DCX · Driver Experience";
+  });
   const [slide, setSlide] = useState(0);
   const navigate = useNavigate();
   useEffect(() => {
@@ -33,7 +38,7 @@ function Attract() {
     <button onClick={() => navigate("/ces", { replace: true })} className="relative grid h-[100svh] w-full place-items-center overflow-hidden bg-violet text-white">
       <img src={img(STAGE_COVER[slide])} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
       <div className="relative px-6">
-        <p className="text-lg font-semibold">FPT DCX · Driver Experience</p>
+        <p className="text-lg font-semibold">{welcome}</p>
         <h1 className="display-title my-10 text-[min(11vw,13vh,9rem)]">{["Will AI find you?", "Which EV fits?", "One tap. One lead.", "Ready to order?", "Meet your EV.", "Time to charge?", "Need a hand?", "What comes next?"][slide]}</h1>
         {!["localhost","127.0.0.1","[::1]"].includes(window.location.hostname) &&
           <span className="mb-5 flex flex-col items-center gap-2"><QRCodeSVG size={148} marginSize={4} value={window.location.origin+"/ces"}/>Scan to explore independently</span>}

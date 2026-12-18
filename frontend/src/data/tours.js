@@ -47,13 +47,18 @@ export function tourFrom(query) {
     return { stops: chapters.map(({ seconds }, index) => ({ index, seconds })), duration: 180 };
   }
   const count = duration === 180 ? audience.priority.length : duration === 90 ? 3 : 2;
-  const middle = audience.priority.slice(0, count).sort((a, b) => a - b);
+  const platform = ["1","2","3"].includes(query.get("platform")) ? Number(query.get("platform")) : 0;
+  const goal = ["1","2","3"].includes(query.get("goal")) ? Number(query.get("goal")) : 0;
+  const goalStops = [[], [4,5], [6], [1,2]][goal];
+  const platformStops = [[], [3,4,5], [2], [1,2]][platform];
+  const ranked = new Set([...goalStops, ...platformStops, ...audience.priority]);
+  const middle = [...ranked].slice(0, count).sort((a, b) => a - b);
   const indexes = [0, ...middle, chapters.length - 1];
   const seconds = Math.floor(duration / indexes.length);
   const stops = indexes.map((index, position) => ({
     index, seconds: position === indexes.length - 1 ? duration - seconds * position : seconds
   }));
-  return { audience, driver, duration, stops };
+  return { audience, driver, duration, stops, platform, goal };
 }
 
 export function tourData({ driver }) {
@@ -63,7 +68,10 @@ export function tourData({ driver }) {
   return { ...data, profile, budget, minimum, model: bestFit(driver) };
 }
 
-export function tourParams({ audience, driver, duration }) {
+export function tourParams({ audience, driver, duration, platform, goal }) {
   if (!audience) return new URLSearchParams();
-  return new URLSearchParams({ tour: audience.id, driver: driver.id, duration: String(duration) });
+  const params = new URLSearchParams({ tour: audience.id, driver: driver.id, duration: String(duration) });
+  if (platform) params.set("platform", platform);
+  if (goal) params.set("goal", goal);
+  return params;
 }

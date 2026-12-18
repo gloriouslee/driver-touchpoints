@@ -6,6 +6,9 @@ import { resetVisitor } from "./pages/Showcase";
 import Ces, { clearCes } from "./pages/Ces";
 import Booth from "./pages/Booth";
 import Participant from "./pages/Participant";
+import Studio from "./pages/Studio";
+import { countVisit } from "./lib/studio";
+import Lab from "./pages/Lab";
 import Home from "./pages/Home";
 import Experience from "./pages/Experience";
 import { scrollToTarget, startLenis } from "./lib/lenis";
@@ -13,6 +16,14 @@ import { scrollToTarget, startLenis } from "./lib/lenis";
 const ScrollManager = () => {
   const { pathname, hash, search } = useLocation();
   const navigate = useNavigate();
+  useEffect(() => {
+    const query = new URLSearchParams(search);
+    let page = {"/":"Home", "/ces":"Tour", "/booth":"Booth", "/lab":"Simulator"}[pathname];
+    if (pathname.startsWith("/experience")) page = "Full journey";
+    if (query.has("solutions")) page = "Solutions";
+    if (query.get("view") === "readiness") page = "Assessment";
+    if (page && !query.has("customize") && !query.has("attract")) countVisit(page);
+  }, [pathname, search]);
   const attract = pathname === "/" && new URLSearchParams(search).has("attract");
   useEffect(() => {
     if (attract) {
@@ -20,7 +31,7 @@ const ScrollManager = () => {
       clearCes();
       return;
     }
-    if (["/ces","/join","/booth"].includes(pathname)) return;
+    if (["/ces","/join","/booth","/studio"].includes(pathname)) return;
     let timer;
     const restart = () => {
       clearTimeout(timer);
@@ -56,6 +67,8 @@ function App() {
     <BrowserRouter>
       <ScrollManager />
       <Routes>
+        <Route path="/studio" element={<Studio />} />
+        <Route path="/lab" element={<Lab />} />
         <Route path="/booth" element={<Booth />} />
         <Route path="/join" element={<Participant />} />
         <Route path="/ces" element={<Ces />} />

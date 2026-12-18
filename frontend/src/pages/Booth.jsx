@@ -71,6 +71,9 @@ function LiveRoom({room,reset}){
       {local?<p>Try the phone experience in a second tab. QR pairing needs a private LAN address.</p>:
         <QRCodeSVG aria-label="Join booth via QR code" value={url} size={184} marginSize={4}/>}
       <a className="bx-open" href={url} target="_blank" rel="noreferrer">Open visitor view <ArrowRight size={16}/></a>
+      <button className="bx-end" disabled={locked || !snapshot} onClick={()=>run(()=>command("pause",{paused:!snapshot.paused}))}>
+        {snapshot?.paused ? "Resume joining" : "Pause joining"}
+      </button>
       <strong>Visitors · {guests.length}</strong>
       <div className="cx-guests" data-lenis-prevent>{guests.map(g=>
         <button key={g.number} aria-pressed={active===g} onClick={()=>{setCurrent(g.number);remember(key,{...room,current:g.number});}}>
@@ -88,12 +91,13 @@ function LiveRoom({room,reset}){
   </div>;
 }
 
-function Welcome({message,onClick,label,busy}){
+function Welcome({message,onClick,label,busy,children}){
   return <div className="bx-welcome" style={backdrop}>
     <section><small>FPT DCX　/　Connected experience</small>
       <h1 className="display-title">One drive.<br/><span className="display-outline">Two views.</span></h1>
       <p>Follow a visitor from AI search to aftercare. Answer their email as Sales and see the reply land on their phone.</p>
-      <button className="cx-action" disabled={busy} onClick={onClick}>{label} <ArrowRight size={18}/></button>
+      {children}
+      {label && <button className="cx-action" disabled={busy} onClick={onClick}>{label} <ArrowRight size={18}/></button>}
       {message&&<p role="alert">{message}</p>}
     </section>
     <div className="bx-devices">
@@ -106,10 +110,31 @@ function Welcome({message,onClick,label,busy}){
 export default function Booth(){
   const [room,setRoom]=useState(()=>readSession(key));
   const {busy,error,run}=useCommand();
+  const [server,setServer]=useState(null);
+  const [code,setCode]=useState("");
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch("/api/room",{signal:controller.signal, cache:"no-store"})
+      .then(response => response.json()).then(setServer)
+      .catch(()=>{if(!controller.signal.aborted)setServer({enabled:false});});
+    return ()=>controller.abort();
+  },[]);
   function save(next){remember(key,next);setRoom(next);}
   return <main className="showcase ces">
-    <header><Link to="/"><Logo/></Link><Link to="/ces">Independent tour →</Link></header>
+    <header><Link to="/"><Logo/></Link><Link to="/studio">Experience Studio</Link><Link to="/ces">Independent tour →</Link></header>
     {room?<LiveRoom key={room.id} room={room} reset={()=>save(null)}/>:
-      <Welcome busy={busy} message={error} label="Start booth session" onClick={()=>run(async()=>save(await post("create")))}/>}
+      <Welcome busy={busy} message={error} label={server?.enabled ? "Start booth session" : ""}
+        onClick={()=>run(async()=>{save(await post("create", {code}));setCode("");})}>
+        {!server && <p>Checking display connection…</p>}
+        {server?.enabled && server.presenterCode &&
+          <label className="mb-4 block">Presenter code
+            <input className="mt-1 block rounded-lg p-3 text-black" type="password" autoComplete="off" value={code} onChange={e=>setCode(e.target.value)}/>
+          </label>}
+        {server && !server.enabled && <div>
+          <p>Shared display unavailable. Scan to run an independent tour on your phone.</p>
+          {!local && <QRCodeSVG size={168} marginSize={4} value={window.location.origin+"/ces?chapter=Search"}/>}
+          <Link className="cx-action" to="/ces?chapter=Search">Start independent tour →</Link>
+        </div>}
+      </Welcome>}
   </main>;
 }

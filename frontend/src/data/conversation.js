@@ -83,8 +83,8 @@ export function customerReply(data, message) {
   const intent = classify(text) || (budget ? "Too expensive" : null);
   // Keep the original feedback when the customer subsequently requests a handoff.
   const reply = data.reply || intent || (wantsSales ? "Talk to Sales" : null);
-  if (intent || reply) {
-    journey.intent = intent || journey.intent || reply;
+  if (intent || (wantsSales && !journey.intent)) {
+    journey.intent = intent || "Talk to Sales";
     lead = { ...lead, followUp: actions[journey.intent].title, followUpDone: false };
   }
   const patch = { journey, lead, reply };

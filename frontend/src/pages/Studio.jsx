@@ -1,0 +1,142 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check, Play, QrCode } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import { Logo } from "../components/Logo";
+import { chapters } from "../data/ces";
+import { media, solutions } from "../data/solutions";
+import { getStudio, addEvent, saveStudio } from "../lib/studio";
+import { img } from "../data/images";
+import { audiences, drivers, durations, tourFrom, tourParams } from "../data/tours";
+import "./studio.css";
+
+const modules = ["Events","Content","Media library","Pitch builder","Demo leads","Analytics","Booth control","Roles"];
+const statuses = ["New","Reviewed","Qualified","Contacted","Meeting","Closed"];
+const roles = {
+  Presenter: "Launch pitches, pair visitors and reset the display.",
+  Editor: "Prepare a headline, review local media and preview the welcome screen.",
+  Sales: "Rehearse the follow-up pipeline with fictional leads.",
+  Analyst: "Review page views recorded on this device."
+};
+const platforms = ["Any stack","Salesforce","Adobe","Composable"];
+const challenges = ["Show brand visibility","Improve lead follow-up","Resolve service issues","Personalize the offer"];
+function Pitch() {
+  const [role,setRole] = useState("marketing");
+  const [driver,setDriver] = useState("family");
+  const [duration,setDuration] = useState(60);
+  const [platform,setPlatform] = useState(0);
+  const [goal,setGoal] = useState(0);
+  const plan = tourFrom(new URLSearchParams({tour:role, driver, duration, platform, goal}));
+  const url = "/ces?" + tourParams(plan);
+  return <>
+    <p>Automotive · Set a sales brief and preview the recommended sequence.</p>
+    <div className="es-grid">
+      <label>Visitor role<select value={role} onChange={e=>setRole(e.target.value)}>
+        {audiences.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+      <label>Driver<select value={driver} onChange={e=>setDriver(e.target.value)}>
+        {drivers.map(item=><option key={item.id} value={item.id}>{item.profile}</option>)}</select></label>
+      <label>Existing platform<select value={platform} onChange={e=>setPlatform(Number(e.target.value))}>
+        {platforms.map((item,i)=><option key={item} value={i}>{item}</option>)}</select></label>
+      <label>Business challenge<select value={goal} onChange={e=>setGoal(Number(e.target.value))}>
+        {challenges.map((item,i)=><option key={item} value={i}>{item}</option>)}</select></label>
+      <label>Length<select value={duration} onChange={e=>setDuration(Number(e.target.value))}>
+        {durations.map(n=><option key={n} value={n}>{n} seconds</option>)}</select></label>
+    </div>
+    <div className="es-sequence">{plan.stops.map(({index,seconds})=>
+      <div key={index}><b>{chapters[index].label}</b><span>{seconds}s</span></div>)}</div>
+    <Link className="es-primary" to={url+"&play=1"}><Play size={16}/> Play pitch</Link>
+    <Link to={url}>Guided preview <ArrowUpRight size={15}/></Link>
+    <label>Shareable pitch<input readOnly value={window.location.origin+url} onFocus={e=>e.target.select()}/></label>
+    {!["localhost","127.0.0.1","[::1]"].includes(window.location.hostname) &&
+      <QRCodeSVG size={170} marginSize={3} value={window.location.origin+url}/>}
+  </>;
+}
+
+function Media() {
+  const [file,setFile] = useState(null);
+  const [error,setError] = useState("");
+  useEffect(() => () => { if (file) URL.revokeObjectURL(file); }, [file]);
+  return <>
+    <p>Check a local clip on the presentation device. Preview files stay in this tab.</p>
+    <label>Preview video<input type="file" accept="video/*" onChange={e=>{
+      const clip=e.target.files[0];
+      setError("");
+      setFile(clip ? URL.createObjectURL(clip) : null);
+    }}/></label>
+    {file && <video controls playsInline src={file} onError={()=>setError("Choose another video format.")}/>}
+    {error && <p role="alert">{error}</p>}
+    <div className="es-grid">{solutions.map(item=>
+      <Link key={item.id} to={"/?solutions="+item.id}><img src={img(item.photo)} alt=""/>
+        <span>{item.name}<small>{media[item.id]?"Product video":"Simulation"}</small></span>
+      </Link>)}</div>
+  </>;
+}
+
+export default function Studio() {
+  const [state,setState] = useState(getStudio);
+  const [tab,setTab] = useState(0);
+  const [name,setName] = useState("");
+  const [copy,setCopy] = useState("");
+  const [error,setError] = useState("");
+  const current = state.events[state.active];
+  function save(next) {
+    if (!saveStudio(next)) return setError("Device storage is full or unavailable.");
+    setError(""); setState(next);
+  }
+  function update(patch) {
+    const latest = getStudio();
+    latest.events[state.active] = {...latest.events[state.active],...patch};
+    save(latest);
+  }
+  return <main className="es-page">
+    <header><Link to="/"><Logo/></Link><Link to="/booth"><QrCode size={17}/> Connected Booth</Link></header>
+    <div className="es-wrap">
+      <aside><small>FPT DCX · Device preview</small><h1 className="display-title">Experience Studio</h1>
+        <nav>{modules.map((label,i)=><button key={label} aria-pressed={tab===i} onClick={()=>{setTab(i);setState(getStudio());}}>{label}</button>)}</nav>
+      </aside>
+      <section><small>{current.name} · Local simulation</small><h2>{modules[tab]}</h2>
+        {error && <p role="alert">{error}</p>}
+        {tab===0 && <>
+          <p>Choose the event for this display. Drafts, practice leads and counts stay in this browser.</p>
+          {state.events.map((event,i)=><button key={i} aria-pressed={state.active===i} onClick={()=>{save({...state,active:i});setCopy("");}}>
+            {state.active===i && <Check size={16}/>}{event.name}</button>)}
+          <form onSubmit={e=>{e.preventDefault();if(name.trim()){save(addEvent(name.trim()));setName("");setCopy("");}}}>
+            <label>New event<input maxLength={64} value={name} onChange={e=>setName(e.target.value)} required/></label>
+            <button className="es-primary">Create event</button>
+          </form></>}
+        {tab===1 && <>
+          <p>Set the welcome line for Attract Mode on this device. Select an earlier version to restore it.</p>
+          <label>Welcome line<input maxLength={72} value={copy} placeholder={current.notes[0] || "FPT DCX · Driver Experience"} onChange={e=>setCopy(e.target.value)}/></label>
+          <button className="es-primary" disabled={!copy.trim()} onClick={()=>{update({notes:[copy.trim(),...current.notes].slice(0,10)});setCopy("");}}>Save version</button>
+          <Link to="/?attract=1">Open Attract Mode <ArrowUpRight size={16}/></Link>
+          {current.notes.map((note,i)=><button key={i} onClick={()=>setCopy(note)}>{i?"Previous":"Current"} · {note}</button>)}
+        </>}
+        {tab===2 && <Media/>}
+        {tab===3 && <Pitch/>}
+        {tab===4 && <>
+          <p>Fictional contacts for staff rehearsal. Choose a status to practice a handoff.</p>
+          {["Oliver · Sales Cloud","Morgan · Adobe","Taylor · ON.X"].map((lead,i)=>
+            <label key={lead}>{lead}<select value={current.leads[i]||"New"} onChange={e=>update({leads:{...current.leads,[i]:e.target.value}})}>
+              {statuses.map(value=><option key={value}>{value}</option>)}
+            </select></label>)}
+        </>}
+        {tab===5 && <>
+          <p>Page views for this event on this browser. The counts include repeat visits.</p>
+          {["Home","Tour","Solutions","Assessment","Full journey","Simulator","Booth","Pitch complete"].map(label=>
+            <div key={label} className="es-count">{label}<b>{current.progress[label]||0}</b></div>)}
+          <button onClick={()=>update({progress:{}})}>Reset demo counts</button>
+        </>}
+        {tab===6 && <>
+          <p>Start a session, pause new joins, inspect a guest’s progress and end the session from the shared display.</p>
+          <Link className="es-primary" to="/booth">Open presenter controls</Link><Link to="/?attract=1">Attract Mode</Link>
+        </>}
+        {tab===7 && <>
+          <p>Role rehearsal · This preview uses fictional data and device settings. These roles illustrate staff responsibilities.</p>
+          {Object.keys(roles).map(role=><button key={role} aria-pressed={role===current.roles} onClick={()=>update({roles:role})}>{role}</button>)}
+          <p>{roles[current.roles]}</p>
+          <button className="es-primary" onClick={()=>setTab({Presenter:6,Editor:1,Sales:4,Analyst:5}[current.roles])}>Open workspace</button>
+        </>}
+      </section>
+    </div>
+  </main>;
+}

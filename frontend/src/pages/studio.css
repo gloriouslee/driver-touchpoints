@@ -1,0 +1,27 @@
+.es-page {background:#eff4fb;min-height:100svh;color:#162b52}
+.es-page header,.es-page a,.es-page button,.es-count,.es-sequence {display:flex;align-items:center;gap:8px}
+.es-page header,.es-count {justify-content:space-between;padding:16px 4%;background:white}
+.es-wrap {display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1220px;margin:auto;padding:38px 3%;gap:26px}
+.es-wrap aside,.es-wrap section {padding:28px;border-radius:20px;background:white;min-width:0}
+.es-wrap aside {background:linear-gradient(165deg,#182570,#001735);color:white;align-self:start}
+.es-page small {display:block;font-weight:650;opacity:.8;font-size:13px}
+.es-page h1 {font-size:46px;margin:16px 0 24px}
+.es-page h2 {font-size:32px;font-weight:700;letter-spacing:-.03em}
+.es-page p {margin:16px 0;line-height:1.6;color:#3c5778}
+.es-page a,.es-page button {font-weight:600;color:#034ea2}
+.es-wrap button,.es-wrap section a {border:1px solid #d8e3f1;display:inline-flex;padding:11px 16px;min-height:44px;border-radius:12px;margin:4px 6px 4px 0;text-align:left}
+.es-wrap nav button {width:100%;background:transparent;border:0;color:white}
+.es-page button:hover,.es-page button[aria-pressed=true] {background:#e6f2ff;color:#034ea2}
+.es-wrap nav button[aria-pressed=true] {background:white;box-shadow:inset 5px 0 #f37021}
+.es-page label {display:block;font-size:14px;font-weight:650;margin:12px 0}
+.es-page input,.es-page select {display:block;width:100%;margin-top:6px;padding:11px;border-radius:9px;border:1px solid #c4d2e5;font-weight:450;background:white}
+.es-wrap section .es-primary {background:#f37021;color:#121c39;border:0}
+.es-wrap button:disabled {opacity:.55}
+.es-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.es-grid img {width:68px;height:54px;object-fit:cover;border-radius:8px}
+.es-count {border-bottom:1px solid #d8e3f1}
+.es-page video {width:100%;max-height:320px;background:#0c1739}
+.es-sequence {flex-wrap:wrap;margin-bottom:18px}
+.es-sequence div {background:#e7f2ff;padding:12px 14px;border-radius:12px}
+.es-sequence span {display:block;color:#034ea2;font-size:13px}
+@media(max-width:820px){.es-wrap{grid-template-columns:1fr;padding:14px;gap:14px}.es-page h1{font-size:36px;margin:10px 0}.es-wrap nav{display:flex;overflow:auto}.es-wrap nav button{width:auto;white-space:nowrap}.es-wrap aside,.es-wrap section{padding:16px}.es-grid{grid-template-columns:1fr}}

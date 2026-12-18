@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Maximize, Pause, Play, QrCode, RotateCcw, Volume2, VolumeX, X, Captions, Presentation } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import { countVisit } from "../lib/studio";
 import { Logo } from "../components/Logo";
 import SolutionExplorer, { SolutionButton } from "../components/showcase/SolutionExplorer";
 import { clearSolutions, sceneSolutions } from "../data/solutions";
@@ -121,6 +122,7 @@ export default function Ces() {
   function guidance() {
     if (i === 5 && waitingForCustomer(data)) return actions[data.journey.intent].detail;
     if (i === 0 && tab === 0 && audience && !agent) return "Can AI find Aurora for this driver? Compare the answers before and after publishing the FAQ.";
+    if (i === 4 && tab === 1) return "Select an activity in Journey Builder to inspect the trigger, personalized email or decision split.";
     if (tab === 1) return c.scene.implementation;
     if (tab === 2) return c.notes[0];
     if (tab === 3) return c.before + ". " + c.after + ".";
@@ -135,6 +137,8 @@ export default function Ces() {
   const caption = guidance();
   const remaining = stops.slice(position).reduce((sum, stop) => sum + stop.seconds, 0) - elapsed;
   const choosingReply = i === 5 && !data.journey?.responded && !agent && tab === 0;
+  const replyTopic = data.journey?.intent || (choosingReply ? feedback : "Too expensive");
+  const title = i === 5 && replyTopic !== "Too expensive" ? replyTopic : c.title;
   const action = choosingReply && feedback !== "Too expensive" ? "Send reply" : actionName(i, data, next);
   const update=patch=>setState(s=>({...s,data:merge(s.data,{...patch,...("model" in patch?{selected:true}:{})})}));
   useEffect(()=>{
@@ -204,6 +208,7 @@ export default function Ces() {
     if (elapsed >= seconds) {
       if (next === undefined) {
         setPlay(false);
+        countVisit("Pitch complete");
         setElapsed(seconds);
       } else jump(next);
       return;
@@ -260,7 +265,7 @@ export default function Ces() {
       <img className="stage-photo" key={"photo"+i} alt="" src={img(scene.source.id)}/>
       <section className="story" key={"story"+i}>
         <small>0{position+1} / {c.offering}</small>
-        <h1 className="display-title">{i === 5 && data.journey.intent && data.journey.intent !== "Too expensive" ? data.journey.intent : c.title}</h1>
+        <h1 className="display-title">{title}</h1>
         <SolutionButton id={solution} open={()=>{setPlay(false);setTools("explore");}}>
           {i===7?"Explore all solutions":c.product}
         </SolutionButton>

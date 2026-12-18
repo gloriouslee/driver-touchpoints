@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Play, X } from "lucide-react";
 import { audiences, drivers, durations, tourFrom, tourData, tourParams } from "../../data/tours";
 import { chapters } from "../../data/ces";
@@ -9,11 +9,11 @@ import "./tour-planner.css";
 
 export default function TourPlanner({ query, close }) {
   const dialog = useRef(null);
-  const [options, setOptions] = useState(() => {
-    const initial = new URLSearchParams(query);
-    if (!audiences.some(item => item.id === initial.get("tour"))) initial.set("tour", audiences[0].id);
-    return initial;
-  });
+  const [, setQuery] = useSearchParams();
+  const options = new URLSearchParams(query);
+  if (!audiences.some(item => item.id === options.get("tour"))) {
+    options.set("tour", audiences[0].id);
+  }
   const plan = tourFrom(options);
   const { audience, driver, duration, stops } = plan;
   const path = "/ces?" + tourParams(plan);
@@ -28,7 +28,7 @@ export default function TourPlanner({ query, close }) {
   function choose(key, value) {
     const next = new URLSearchParams(options);
     next.set(key, value);
-    setOptions(next);
+    setQuery(next, { replace: true });
   }
 
   return <dialog ref={dialog} className="tour-planner" aria-labelledby="plan-title" onCancel={close} data-lenis-prevent>

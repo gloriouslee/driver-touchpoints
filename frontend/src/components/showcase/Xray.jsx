@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ArrowDown, ArrowUpRight, Check, Printer } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowDown } from "lucide-react";
 
-import { readiness } from "../../data/ces";
 import { money, vehicles, searchFact, searchIntents } from "../../data/showcase";
+export { default as Readiness } from "./Assessment";
 
 export function Architecture({chapter}) {
   const [node,setNode]=useState(0);
@@ -16,6 +17,7 @@ export function Architecture({chapter}) {
         <small>{chapter.scene.pillar}</small>
         <h3>{chapter.nodes[node]}</h3><p>{chapter.notes[node]}</p>
         <b>FPT delivery</b><p>{chapter.scene.implementation}</p>
+        <Link to="/lab#control" className="font-bold text-brand underline">Inspect a test drive integration →</Link>
       </article>
     </div>
   </section>;
@@ -42,34 +44,6 @@ export function Impact({chapter,data}) {
     </div>
     <b>What to measure</b><p>{chapter.kpi}</p>
     <Recap data={data}/>
-  </section>;
-}
-
-export function Readiness({answers,setAnswers}) {
-  const [active,setActive]=useState(0);
-  const count=Object.keys(answers).length;
-  const complete=count===readiness.length;
-  const [name,question,step,pillar]=readiness[active];
-  const levels=["Not yet","In pilot","In operation"];
-  return <section className="cx-panel cx-check">
-    <small>FPT DCX / Quick self-assessment · {count} of 6</small>
-    <h2>How ready is your business?</h2>
-    <div className="cx-dimensions">{readiness.map(([label],i)=><button key={label} onClick={()=>setActive(i)} aria-pressed={i===active}>
-      {answers[i]!==undefined && <Check size={14}/>}{label}</button>)}</div>
-    <h3>{question}</h3>
-    <div className="cx-levels">{levels.map((level,i)=><button key={level} aria-pressed={answers[active]===i}
-      onClick={()=>setAnswers({...answers,[active]:i})}>{level}</button>)}</div>
-    {answers[active]!==undefined && <article><small>{pillar} · {answers[active]===2?"Review":"Next step"}</small><p>{step}</p>
-      {!complete && <button className="cx-solid" onClick={()=>setActive(readiness.findIndex((_,i)=>answers[i]===undefined))}>Next question <ArrowUpRight size={16}/></button>}</article>}
-    {complete && <div className="cx-results">
-      <b>{Object.values(answers).filter(v=>v===2).length} of 6 capabilities in operation</b>
-      <p>Self-reported. Start with the least mature capabilities.</p>
-      {readiness.map(([label,,action,service],i)=>({label,action,service,level:answers[i]})).sort((a,b)=>a.level-b.level).map(row=>
-        <details key={row.label}><summary>{row.label} · {levels[row.level]}</summary><b>{row.service}</b><p>{row.action}</p></details>)}
-      <button className="cx-solid" onClick={()=>window.print()}><Printer size={16}/> Print / Save PDF</button>
-    </div>}
-    <p className="cx-local">This session only · No contact details required</p>
-    <div className="cx-print">{readiness.map(([label,,action,service],i)=><article key={label}><b>{label} · {levels[answers[i]]} / {service}</b><p>{action}</p></article>)}</div>
   </section>;
 }
 

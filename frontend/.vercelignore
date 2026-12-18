@@ -1,0 +1,6 @@
+build
+.ces-rehearsal
+.env*
+*.md
+*.test.cjs
+node_modules

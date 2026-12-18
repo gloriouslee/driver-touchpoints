@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import { CarFront, Mail, GitFork, Clock3, BadgeDollarSign, Scale, UserRound, PauseCircle, ClipboardList, Check, ArrowRight } from "lucide-react";
 import { actions, completeDrive, previewEmail } from "../../data/marketing";
@@ -44,6 +45,7 @@ export default function JourneyBuilder({ data, update, start, openLead, openConv
     </div>
     <div className="jb-metrics" aria-live="polite">
       <b>{phase}</b>
+      <Link to="/lab" className="font-bold text-brand underline">What If Simulator →</Link>
       {Object.entries({ Entered: journey, Delivered: journey, Opened: journey?.opened, Replied: reply }).map(([name, value]) =>
         <span key={name}>{name} <b>{value ? 1 : 0}</b></span>)}
     </div>
