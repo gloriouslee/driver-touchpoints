@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Check, Play, QrCode } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import ProductVideo from "../components/showcase/ProductVideo";
 import { Logo } from "../components/Logo";
 import { chapters } from "../data/ces";
 import { media, solutions } from "../data/solutions";
@@ -11,6 +12,12 @@ import { audiences, drivers, durations, tourFrom, tourParams } from "../data/tou
 import "./studio.css";
 
 const modules = ["Events","Content","Media library","Pitch builder","Demo leads","Analytics","Booth control","Roles"];
+const metrics = ["Home","Tour","Solutions","Assessment","Full journey","Simulator","Booth","Pitch complete",
+  "Assessment complete","Share opened","Showroom viewed","Booking confirmed","Case opened",...chapters.map(c=>"Chapter · "+c.label)];
+function reportLink(progress) {
+  const rows=metrics.map(label=>[label,Number(progress[label])||0].join(","));
+  return "data:text/csv;charset=utf-8," + encodeURIComponent(["Metric,Count",...rows].join("\r\n"));
+}
 const statuses = ["New","Reviewed","Qualified","Contacted","Meeting","Closed"];
 const roles = {
   Presenter: "Launch pitches, pair visitors and reset the display.",
@@ -20,17 +27,25 @@ const roles = {
 };
 const platforms = ["Any stack","Salesforce","Adobe","Composable"];
 const challenges = ["Show brand visibility","Improve lead follow-up","Resolve service issues","Personalize the offer"];
-function Pitch() {
+function Pitch({current,update}) {
+  const [custom,setCustom]=useState("");
+  const [title,setTitle]=useState("");
+  const saved=current.pitches || [];
   const [role,setRole] = useState("marketing");
   const [driver,setDriver] = useState("family");
   const [duration,setDuration] = useState(60);
   const [platform,setPlatform] = useState(0);
   const [goal,setGoal] = useState(0);
-  const plan = tourFrom(new URLSearchParams({tour:role, driver, duration, platform, goal}));
+  const plan = tourFrom(new URLSearchParams({tour:role, driver, duration, platform, goal, scenes:custom}));
   const url = "/ces?" + tourParams(plan);
+  const middle = plan.stops.slice(1,-1).map(stop=>stop.index);
+  function toggle(index) {
+    const selection=middle.includes(index) ? middle.filter(n=>n!==index) : [...middle,index].sort();
+    setCustom(selection.join(""));
+  }
   return <>
     <p>Automotive · Set a sales brief and preview the recommended sequence.</p>
-    <div className="es-grid">
+    <div className="es-grid" onChange={()=>setCustom("")}>
       <label>Visitor role<select value={role} onChange={e=>setRole(e.target.value)}>
         {audiences.map(item=><option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label>Driver<select value={driver} onChange={e=>setDriver(e.target.value)}>
@@ -42,6 +57,17 @@ function Pitch() {
       <label>Length<select value={duration} onChange={e=>setDuration(Number(e.target.value))}>
         {durations.map(n=><option key={n} value={n}>{n} seconds</option>)}</select></label>
     </div>
+    <details className="es-editor" open={!!plan.custom || undefined}>
+      <summary>Choose individual scenes</summary>
+      <p>Search opens every pitch and Impact closes it. Pick the stops between them. The demo fills in missing bookings and messages. Changing the brief restores recommendations.</p>
+      {chapters.slice(1,-1).map(({label},i)=>{
+        const on=middle.includes(i+1);
+        return <button key={label} aria-pressed={on}
+          disabled={on?middle.length===1:(middle.length+3)*8>duration} onClick={()=>toggle(i+1)}>
+          {on && <Check size={14}/>}{label}</button>;
+      })}
+      <button disabled={!plan.custom} onClick={()=>setCustom("")}>Use recommendation</button>
+    </details>
     <div className="es-sequence">{plan.stops.map(({index,seconds})=>
       <div key={index}><b>{chapters[index].label}</b><span>{seconds}s</span></div>)}</div>
     <Link className="es-primary" to={url+"&play=1"}><Play size={16}/> Play pitch</Link>
@@ -49,22 +75,60 @@ function Pitch() {
     <label>Shareable pitch<input readOnly value={window.location.origin+url} onFocus={e=>e.target.select()}/></label>
     {!["localhost","127.0.0.1","[::1]"].includes(window.location.hostname) &&
       <QRCodeSVG size={170} marginSize={3} value={window.location.origin+url}/>}
+    <form onSubmit={e=>{
+      e.preventDefault();
+      if(!title.trim() || saved.length>=12)return;
+      update({pitches:[{title:title.trim(),query:tourParams(plan).toString()}, ...saved]});
+      setTitle("");
+    }}>
+      <label>Pitch name<input placeholder="Dealer meeting" maxLength={48} value={title} onChange={e=>setTitle(e.target.value)}/></label>
+      <button disabled={!title.trim()||saved.length>=12}>Save to event ({saved.length}/12)</button>
+    </form>
+    {saved.map(({title:label,query},i)=>{
+      const preset=tourFrom(new URLSearchParams(query));
+      if(!preset.audience)return null;
+      return <div className="es-saved" key={i}>
+        <b>{label}</b>
+        <small>{preset.audience.name} · {preset.duration}s · {preset.stops.map(s=>chapters[s.index].label).join(" → ")}</small>
+        <Link to={"/ces?"+tourParams(preset)+"&play=1"}>Play saved pitch</Link>
+        <button onClick={()=>{
+          setRole(preset.audience.id);setDriver(preset.driver.id);setDuration(preset.duration);
+          setGoal(preset.goal);setPlatform(preset.platform);setCustom(preset.custom);
+        }}>Load settings</button>
+        <button onClick={()=>update({pitches:saved.filter((_,n)=>i!==n)})}>Remove</button>
+      </div>;
+    })}
   </>;
 }
 
+function LocalTrack({name,accept,change}) {
+  const [file,setFile]=useState(null);
+  useEffect(()=>{
+    if(!file)return;
+    const uri=URL.createObjectURL(file);
+    change(uri);
+    return ()=>URL.revokeObjectURL(uri);
+  },[file,change]);
+  return <label>{name}<input type="file" accept={accept} onChange={e=>{
+    setFile(e.target.files[0]||null);
+    change("");
+  }}/></label>;
+}
+
 function Media() {
-  const [file,setFile] = useState(null);
-  const [error,setError] = useState("");
-  useEffect(() => () => { if (file) URL.revokeObjectURL(file); }, [file]);
+  const [src,setSrc]=useState("");
+  const [captions,setCaptions]=useState("");
+  const [chapters,setChapters]=useState("");
+  const [start,setStart]=useState(0);
   return <>
-    <p>Check a local clip on the presentation device. Preview files stay in this tab.</p>
-    <label>Preview video<input type="file" accept="video/*" onChange={e=>{
-      const clip=e.target.files[0];
-      setError("");
-      setFile(clip ? URL.createObjectURL(clip) : null);
-    }}/></label>
-    {file && <video controls playsInline src={file} onError={()=>setError("Choose another video format.")}/>}
-    {error && <p role="alert">{error}</p>}
+    <p>Rehearse a teaser, highlight or full product film. These files stay in this tab and are never uploaded.</p>
+    <div className="es-grid">
+      <LocalTrack name="Preview video" accept="video/*" change={setSrc}/>
+      <label>Excerpt start in seconds<input type="number" min="0" value={start} onChange={e=>setStart(Math.max(0,Number(e.target.value)))}/></label>
+      <LocalTrack name="English captions" accept=".vtt" change={setCaptions}/>
+      <LocalTrack name="Chapters" accept=".vtt" change={setChapters}/>
+    </div>
+    {src && <ProductVideo key={src+captions+chapters} video={{src,captions,chapters,start}}/>}
     <div className="es-grid">{solutions.map(item=>
       <Link key={item.id} to={"/?solutions="+item.id}><img src={img(item.photo)} alt=""/>
         <span>{item.name}<small>{media[item.id]?"Product video":"Simulation"}</small></span>
@@ -112,7 +176,7 @@ export default function Studio() {
           {current.notes.map((note,i)=><button key={i} onClick={()=>setCopy(note)}>{i?"Previous":"Current"} · {note}</button>)}
         </>}
         {tab===2 && <Media/>}
-        {tab===3 && <Pitch/>}
+        {tab===3 && <Pitch current={current} update={update}/>}
         {tab===4 && <>
           <p>Fictional contacts for staff rehearsal. Choose a status to practice a handoff.</p>
           {["Oliver · Sales Cloud","Morgan · Adobe","Taylor · ON.X"].map((lead,i)=>
@@ -121,8 +185,9 @@ export default function Studio() {
             </select></label>)}
         </>}
         {tab===5 && <>
-          <p>Page views for this event on this browser. The counts include repeat visits.</p>
-          {["Home","Tour","Solutions","Assessment","Full journey","Simulator","Booth","Pitch complete"].map(label=>
+          <p>Page views and actions on this device for the selected event. Counts include repeat visits. The export contains totals only.</p>
+          <a download="event-counts.csv" href={reportLink(current.progress)}>Export counts · CSV</a>
+          {metrics.map(label=>
             <div key={label} className="es-count">{label}<b>{current.progress[label]||0}</b></div>)}
           <button onClick={()=>update({progress:{}})}>Reset demo counts</button>
         </>}

@@ -52,13 +52,17 @@ export function tourFrom(query) {
   const goalStops = [[], [4,5], [6], [1,2]][goal];
   const platformStops = [[], [3,4,5], [2], [1,2]][platform];
   const ranked = new Set([...goalStops, ...platformStops, ...audience.priority]);
-  const middle = [...ranked].slice(0, count).sort((a, b) => a - b);
+  const picked = query.get("scenes") || "";
+  // Keep the funnel chronological. Reserve enough time for the final handoff cue.
+  const custom = /^[1-6]{1,6}$/.test(picked) && (picked.length+2)*8 <= duration &&
+    [...picked].every((n,i)=>!i || n>picked[i-1]) ? picked : "";
+  const middle = custom ? [...custom].map(Number) : [...ranked].slice(0, count).sort((a, b) => a - b);
   const indexes = [0, ...middle, chapters.length - 1];
   const seconds = Math.floor(duration / indexes.length);
   const stops = indexes.map((index, position) => ({
     index, seconds: position === indexes.length - 1 ? duration - seconds * position : seconds
   }));
-  return { audience, driver, duration, stops, platform, goal };
+  return { audience, driver, duration, stops, platform, goal, custom };
 }
 
 export function tourData({ driver }) {
@@ -68,10 +72,11 @@ export function tourData({ driver }) {
   return { ...data, profile, budget, minimum, model: bestFit(driver) };
 }
 
-export function tourParams({ audience, driver, duration, platform, goal }) {
+export function tourParams({ audience, driver, duration, platform, goal, custom }) {
   if (!audience) return new URLSearchParams();
   const params = new URLSearchParams({ tour: audience.id, driver: driver.id, duration: String(duration) });
   if (platform) params.set("platform", platform);
   if (goal) params.set("goal", goal);
+  if (custom) params.set("scenes",custom);
   return params;
 }

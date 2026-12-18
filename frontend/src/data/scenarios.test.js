@@ -39,3 +39,12 @@ test("pitch links preserve platform, service priority, and time", () => {
   expect(plan.stops.map(stop=>stop.index)).toEqual([0,3,6,7]);
   expect(tourFrom(tourParams(plan))).toEqual(plan);
 });
+
+test("editor preserves a timed, chronological sequence and rejects broken shared links", () => {
+  const route = scenes => tourFrom(new URLSearchParams({tour:"marketing",duration:60,scenes}));
+  for(const bad of ["7","21","123456","44","1.5","0123","0","9","constructor"])expect(route(bad).custom).toBe("");
+  const plan=route("246");
+  expect(tourFrom(tourParams(plan))).toEqual(plan);
+  expect(plan.stops.map(s=>s.index)).toEqual([0,2,4,6,7]);
+  expect(plan.stops.every(s=>s.seconds===12)).toBe(true);
+});

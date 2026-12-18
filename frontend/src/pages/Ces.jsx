@@ -112,6 +112,25 @@ export default function Ces() {
   const [feedback, setFeedback] = useState("Too expensive");
   const c=chapters[i];
   const scene=c.scene;
+  const counted=useRef({});
+  useEffect(()=>{
+    const last=counted.current;
+    if(last.chapter!==i)countVisit("Chapter · "+chapters[i].label);
+    const flags={
+      "Showroom viewed":i===2 && tab===0 && !agent,
+      "Share opened":tools==="share",
+      "Booking confirmed":!!data.test,
+      "Case opened":!!data.ticket,
+      "Assessment complete":Object.keys(answers).length===12
+    };
+    for(const name of Object.keys(flags)) {
+      if (name==="Booking confirmed" && (i!==3 || last.chapter!==3)) continue;
+      if (name==="Case opened" && (i!==6 || last.chapter!==6)) continue;
+      if (name==="Assessment complete" && last.chapter===undefined) continue;
+      if (flags[name]&&!last[name])countVisit(name);
+    }
+    counted.current={chapter:i,...flags};
+  },[i,tab,agent,tools,answers,data.test,data.ticket]);
   const solution=i===5?"agentforce":sceneSolutions[scene.id]||"optima";
   const viewing=tools==="explore";
   const car=vehicles[data.model];

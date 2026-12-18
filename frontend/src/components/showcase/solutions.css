@@ -133,3 +133,9 @@ body:has(.sx-dialog[open]) #root,.sx-dialog .sx-window{display:none}
 .sx-print section{break-inside:avoid;border-top:2px solid #034ea2;padding:14px 0;margin-top:12px}
 .sx-print h3{font-size:18pt;margin:9px 0}
 }
+.product-player{margin:14px 0}
+.product-player button{border-radius:10px;padding:10px 14px;margin:4px;border:1px solid #c3d4ea;background:#f2f7ff;color:#123365;font-weight:600;text-align:left}
+.product-player button[aria-pressed=true]{background:#034ea2;color:white}
+.product-player details div{max-height:220px;overflow:auto}
+.product-player summary{cursor:pointer;margin-top:14px;font-weight:650}
+.product-player details button{display:block}

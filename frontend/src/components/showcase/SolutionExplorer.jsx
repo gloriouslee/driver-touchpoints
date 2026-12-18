@@ -1,3 +1,4 @@
+import ProductVideo from "./ProductVideo";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -192,11 +193,7 @@ export default function SolutionExplorer({initial,fromLink=false,close,context={
           {tab==="Video"&&video&&<section>
             <small>Real product footage</small>
             <h3>{video.title}</h3>
-            <video className="sx-video" controls playsInline preload="metadata" poster={video.poster}>
-              <source src={video.src} type="video/mp4"/>
-              <track default kind="captions" src={video.captions} srcLang="en" label="English"/>
-              {video.chapters&&<track kind="chapters" src={video.chapters} srcLang="en" label="Chapters"/>}
-            </video>
+            <ProductVideo key={id} video={video}/>
           </section>}
           {tab==="How it works"&&<Flow solution={s}/>}
           {tab==="Business value"&&<>
