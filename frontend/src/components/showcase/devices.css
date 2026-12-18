@@ -226,7 +226,7 @@
 }
 .battery::after { content: ""; position: absolute; right: -4px; top: 2px; width: 2px; height: 4px; background: #83858a; border-radius: 0 2px 2px 0; }
 .showcase:has(.device-area:not([hidden]) .phone-frame) .device-label { display: none; }
-.showcase:has(.device-area:not([hidden]) .phone-frame) .story p:first-of-type::after { content: " · Simulation"; }
+.showcase:has(.device-area:not([hidden]) .phone-frame) .story > div > p:first-of-type::after { content: " · Simulation"; }
 @media (min-width: 941px) {
   .showcase:has(.device-area:not([hidden]) .phone-frame) .drive-grid { padding-block: 14px; }
   .showcase:has(.device-area:not([hidden]) .phone-frame) header,

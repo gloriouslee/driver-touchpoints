@@ -85,6 +85,22 @@ test("realistic queries preserve service and classify invoice",()=>{
  expect(requestFor("What does a battery check cost?")).toEqual({target:"lookup",service:"Battery check"});
  expect(requestFor("Book a battery check")).toEqual({target:"booking",service:"Battery check"});
 });
+test("changing the selected station redraws the sample route and clears the previous stop",()=>{
+ let d={...seed(),station:"Summit",routeSaved:true};
+ const save=p=>{d=merge(d,p);render(screens[27],d,save);};
+ render(screens[27],d,save);
+ const graphic=()=>node.querySelector(".dx-chart svg[role=img]");
+ const path=()=>graphic().querySelector("g path").getAttribute("d");
+ const initial=path();
+ expect(graphic().getAttribute("aria-label")).toContain("Summit");
+ click("Lakeside");
+ expect(path()).not.toBe(initial);
+ expect(d.routeSaved).toBe(false);
+ expect(button("Save charging stop").disabled).toBe(true);
+ click("Summit");
+ expect(button("Save charging stop").disabled).toBe(false);
+ expect(node.textContent).toContain("$0.39/kWh");
+});
 test("range reserve and financing term",()=>{
  expect(tripPlan(350,420,80).stops).toBe(1);expect(tripPlan(350,420,15).stops).toBe(2);
  expect(payment(34900,60)).toBeLessThan(payment(34900,36));

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Maximize, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Expand, Shrink, Maximize, RotateCcw } from "lucide-react";
 import { Logo } from "../components/Logo";
 import { STAGES, pad } from "../data/journey";
 import { img } from "../data/images";
@@ -15,6 +15,7 @@ import SceneGuide from "../components/showcase/SceneGuide";
 import Devices from "../components/showcase/Devices";
 import "../components/showcase/devices.css";
 import "../components/showcase/aurora.css";
+import "../components/showcase/presentation.css";
 
 const key = "dcx.visitor.v1";
 export function resetVisitor() {
@@ -39,6 +40,7 @@ export default function Showcase({ scene, fast }) {
   const focus = focusRecord(scene);
   const record = labels[focus] && data[focus]?.id ? data[focus] : null;
   const [expanded,expand]=useState(false);
+  const [immersive,focusDemo]=useState(false);
   const business = tab === "Business view";
   const car = vehicles[data.model];
   const total = car.price + (data.cost || 0);
@@ -71,7 +73,10 @@ export default function Showcase({ scene, fast }) {
     if(explorer)return;
     const onKey = event => {
       if (event.target.closest("input, textarea, select, [contenteditable], [role=slider], canvas, dialog") || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === "Escape" && !document.fullscreenElement) navigate("/");
+      if (event.key === "Escape" && !document.fullscreenElement) {
+        if(immersive)focusDemo(false);
+        else navigate("/");
+      }
       if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
       const offset = event.key === "ArrowLeft" ? -1 : 1;
       const target = route[position + offset];
@@ -79,15 +84,18 @@ export default function Showcase({ scene, fast }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate, position, route, explorer]);
+  }, [navigate, position, route, explorer, immersive]);
 
   const back = route[position - 1];
   const next = route[position + 1];
-  return <main className={"showcase journey-shell"+(expanded?" explain-open":"")} >
+  return <main className={"showcase journey-shell"+(immersive?" dx-immersive":"")+(expanded?" explain-open":"")} >
     <header>
       <Link to="/"><Logo /></Link>
       <div className="flex items-center gap-4">
         <Link to="/#journey">Journey map</Link>
+        {tab==="Experience"&&<button className="dx-focus" aria-pressed={immersive} aria-label={immersive?"Exit focus mode":"Focus on demo"} title={immersive?"Exit focus mode":"Focus on demo"} onClick={()=>focusDemo(!immersive)}>
+          {immersive?<Shrink size={18}/>:<Expand size={18}/>}<span>{immersive?"Exit focus":"Focus"}</span>
+        </button>}
         <button aria-label="Reset demo" onClick={() => { resetVisitor(); navigate("/"); }}><RotateCcw size={18} /> Reset</button>
         {document.fullscreenEnabled && <button aria-label="Toggle fullscreen" onClick={() => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()}><Maximize size={18} /></button>}
       </div>

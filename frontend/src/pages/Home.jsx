@@ -1,6 +1,7 @@
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import {ArrowUpRight,ChevronLeft,ChevronRight,Pause,Play} from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
 import { STAGE_COVER, img } from "../data/images";
 import { STAGES } from "../data/journey";
 import { parseIds } from "../data/solutions";
@@ -9,7 +10,6 @@ import TourPlanner from "../components/home/TourPlanner";
 import { getStudio } from "../lib/studio";
 import { Nav } from "../components/Nav";
 import { Hero } from "../components/home/Hero";
-import { Marquee } from "../components/home/Marquee";
 import { Persona } from "../components/home/Persona";
 import { JourneyMap } from "../components/home/JourneyMap";
 import { Accelerators } from "../components/home/Accelerators";
@@ -23,30 +23,33 @@ function Attract() {
     return studio.events[studio.active].notes[0] || "FPT DCX · Driver Experience";
   });
   const [slide, setSlide] = useState(0);
-  const navigate = useNavigate();
-  useEffect(() => {
-    const timer = setInterval(() => setSlide(index => (index + 1) % STAGES.length), 5500);
-    return () => clearInterval(timer);
-  }, []);
-  return (
-    <>
-    <nav aria-label="Showcase" className="absolute inset-x-0 top-4 z-10 flex justify-center gap-2 text-sm font-semibold text-white">
-      <Link replace to="/" className="rounded-full bg-black/50 px-5 py-3">Home</Link>
-      <Link replace to="/?solutions=all" className="rounded-full bg-black/50 px-5 py-3">Solutions</Link>
-      <Link replace to="/booth" className="rounded-full bg-black/50 px-5 py-3">Booth</Link>
-    </nav>
-    <button onClick={() => navigate("/ces", { replace: true })} className="relative grid h-[100svh] w-full place-items-center overflow-hidden bg-violet text-white">
-      <img src={img(STAGE_COVER[slide])} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
-      <div className="relative px-6">
-        <p className="text-lg font-semibold">{welcome}</p>
-        <h1 className="display-title my-10 text-[min(11vw,13vh,9rem)]">{["Will AI find you?", "Which EV fits?", "One tap. One lead.", "Ready to order?", "Meet your EV.", "Time to charge?", "Need a hand?", "What comes next?"][slide]}</h1>
-        {!["localhost","127.0.0.1","[::1]"].includes(window.location.hostname) &&
-          <span className="mb-5 flex flex-col items-center gap-2"><QRCodeSVG size={148} marginSize={4} value={window.location.origin+"/ces"}/>Scan to explore independently</span>}
-        <span className="inline-block rounded-full bg-fpt px-8 py-4 text-lg font-bold text-black">Touch to explore</span>
+  const [paused,pause]=useState(()=>window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const next=()=>setSlide(i=>(i+1)%STAGES.length);
+  useEffect(()=>{
+    if(paused)return;
+    const timer=setTimeout(()=>setSlide(i=>(i+1)%STAGES.length),7500);
+    return ()=>clearTimeout(timer);
+  },[slide,paused]);
+  const stage=STAGES[slide];
+  const showQR=!["localhost","127.0.0.1","[::1]"].includes(window.location.hostname);
+  return <main className="dx-hero dx-attract" data-photo={slide===0?0:1}>
+    <img className="dx-photo" key={slide} alt="" src={slide===0?img("HERO_IMG"):img(STAGE_COVER[slide])}/>
+    <div className="dx-layout">
+      <nav aria-label="Showcase"><Link replace to="/"><img src="/fpt.png" alt="FPT"/>Home</Link><Link replace to="/?solutions=all">Solutions</Link><Link replace to="/booth">Booth</Link></nav>
+      <div className="dx-intro">
+        <div className="dx-tag">{welcome}</div>
+        <h1>{["Will AI find you?","Which EV fits?","Take a test drive.","Ready to order?","Meet your EV.","Time to charge?","Need a hand?","What comes next?"][slide]}</h1>
+        <p>{stage.title}</p>
+        <div className="dx-buttons"><Link replace to="/ces">Touch to explore <ArrowUpRight size={19}/></Link><Link replace to={"/experience/"+stage.id+"/1"}>Open {stage.name}</Link></div>
       </div>
-    </button>
-    </>
-  );
+      {showQR&&<div className="dx-qr"><QRCodeSVG size={138} marginSize={4} value={window.location.origin+"/ces"}/>Scan to explore on your phone</div>}
+      <div className="dx-play"><b>0{slide+1} / 08</b><span>{stage.name}</span>
+        <button aria-label="Previous stage" onClick={()=>setSlide(i=>(i+7)%8)}><ChevronLeft/></button>
+        <button aria-label={paused?"Play slideshow":"Pause slideshow"} onClick={()=>pause(!paused)}>{paused?<Play size={18}/>:<Pause size={18}/>}</button>
+        <button aria-label="Next stage" onClick={next}><ChevronRight/></button>
+      </div>
+    </div>
+  </main>;
 }
 
 export default function Home() {
@@ -64,7 +67,6 @@ export default function Home() {
         <TourPlanner query={query} close={() => setQuery({}, { replace: true })}/>}
       <Nav />
       <Hero />
-      <Marquee />
       <Persona />
       <JourneyMap />
       <Accelerators />

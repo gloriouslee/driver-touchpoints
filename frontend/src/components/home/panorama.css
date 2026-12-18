@@ -1,0 +1,102 @@
+/* The driver should recognize the EV and choose where to start.
+   Preserve the side profile under its overhead light. The mobile crop sits above the copy. */
+.dx-hero,.dx-journey,.dx-shortcuts{--orange:#ff8035;--night:#081928;--edge:clamp(22px,5vw,92px);color:white;background:var(--night)}
+.dx-hero{position:relative;overflow:hidden;isolation:isolate;background:#07161c}
+.dx-photo,.dx-hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:center}
+.dx-hero[data-photo="0"] .dx-photo{width:88%;left:auto;object-position:50% 50%}
+.dx-hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#06151efc 0%,#071820fa 13%,#071820cb 31%,#0617200a 64%),linear-gradient(0deg,#04131bf5,transparent 32%)}
+.dx-layout{position:relative;display:flex;flex-direction:column;max-width:1780px;margin:auto;min-height:max(620px,100svh);padding:90px var(--edge) 22px}
+.dx-intro{margin-block:auto;padding:44px 0;max-width:57%}
+.dx-tag,.dx-feature small{display:flex;gap:12px;align-items:center;font-size:12px;font-weight:650;letter-spacing:.14em;text-transform:uppercase}
+.dx-tag:before{content:"";width:28px;height:3px;background:var(--orange)}
+.dx-tag span{width:4px;height:4px;border-radius:50%;background:currentColor}
+.dx-intro h1,.dx-journey h2,.dx-feature h3{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;font-size:clamp(58px,min(6.4vw,11vh),114px);letter-spacing:-.025em;line-height:1.02;font-weight:800;margin:22px 0;text-wrap:balance}
+.dx-intro p{font-size:clamp(16px,1.28vw,21px);line-height:1.56;max-width:25em;text-wrap:pretty;color:#e5eff4}
+.dx-buttons,.dx-buttons a,.dx-switch,.dx-switch button,.dx-shortcuts,.dx-shortcuts a,.dx-stages,.dx-stages button,.dx-list a,.dx-play,.dx-play button,.dx-attract nav,.dx-attract nav a{display:flex;align-items:center}
+.dx-buttons{margin-top:28px;gap:28px;font-size:16px;font-weight:650;flex-wrap:wrap}
+.dx-buttons a,.dx-shortcuts a{gap:10px;min-height:44px}
+.dx-buttons a:first-child{background:var(--orange);color:#15181c;border-radius:30px;padding:15px 24px}
+.dx-buttons a:hover,.dx-shortcuts a:hover,.dx-attract nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.dx-switch{gap:clamp(12px,2.8vw,48px);border-top:1px solid #ffffff45}
+.dx-switch button{gap:12px;position:relative;padding:20px 0 4px;color:#c6d2d9;min-height:50px;font-weight:600}
+.dx-switch button[aria-pressed=true],.dx-switch button:hover{color:#fff}
+.dx-switch button[aria-pressed=true]:before{content:"";position:absolute;inset:-2px 0 auto;background:var(--orange);height:3px}
+.dx-switch img{width:76px;height:46px;border-radius:5px;object-fit:cover}
+.dx-switch span,.dx-play b{color:#ffad75;font-size:12px;font-variant-numeric:tabular-nums}
+.dx-jump,.dx-play button:first-of-type{margin-left:auto}
+.dx-shortcuts{padding:14px var(--edge);gap:6px 20px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
+.dx-shortcuts a{gap:6px}.dx-shortcuts svg{color:var(--orange)}
+.dx-journey{padding:clamp(62px,8vw,122px) var(--edge);background:#0c2134;scroll-margin-top:35px}
+.dx-journey>*{max-width:1500px;margin-inline:auto}
+.dx-journey h2{font-size:clamp(42px,5vw,78px);margin:18px auto 40px}
+.dx-stages{gap:14px;justify-content:space-between;border-bottom:1px solid #ffffff30}
+.dx-stages button{gap:9px;min-height:58px;font-weight:600;border-bottom:3px solid transparent;color:#bdcbd9}
+.dx-stages button span,.dx-list a span{font-size:12px;font-weight:500;color:#a3b4c2}
+.dx-stages button:is(:hover,[aria-pressed=true]){color:white;border-bottom-color:var(--orange)}
+.dx-stages button[aria-pressed=true] span,.dx-list [data-current=true] span{color:var(--orange)}
+.dx-detail{display:grid;grid-template-columns:1.15fr 1fr;margin-top:32px;gap:5%;align-items:stretch}
+.dx-feature{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;display:flex;align-items:end;min-height:360px;padding:clamp(24px,3vw,54px)}
+.dx-feature img,.dx-feature:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.dx-feature:after{content:"";background:linear-gradient(transparent 10%,#04111af7);z-index:-1}
+.dx-feature h3{font-size:clamp(32px,3.7vw,65px);margin-block:10px}
+.dx-feature p{max-width:32em}.dx-feature>svg{position:absolute;top:20px;right:20px}
+.dx-list{align-self:center}.dx-list>p{font-size:clamp(20px,2vw,30px);line-height:1.3;font-weight:550;margin-bottom:20px;text-wrap:balance}
+.dx-list a{padding:17px 0;gap:16px;border-bottom:1px solid #fff3;font-size:clamp(16px,1.32vw,22px)}
+.dx-list svg{margin-left:auto}.dx-list a:hover,.dx-list [data-current=true] svg{color:#ffac70}
+.dx-list>div{margin-top:22px;font-size:14px;color:#bdcbd9}
+.dx-attract .dx-layout{padding-top:25px;min-height:100svh}
+.dx-attract nav{gap:26px;font-weight:600}.dx-attract nav a{min-height:44px;gap:14px}.dx-attract nav a:first-child{margin-right:auto}
+.dx-attract nav img{width:66px}
+.dx-play{border-top:1px solid #fff4;padding-top:16px;gap:10px}
+.dx-play button{justify-content:center;border:1px solid #fff6;border-radius:50%;width:44px;height:44px}
+.dx-play button:hover{background:#ffffff30}
+.dx-qr{position:absolute;bottom:110px;right:var(--edge);width:152px;font-size:12px;text-align:center;text-shadow:0 1px 3px black}
+.dx-qr svg{margin:0 auto 9px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){
+ .dx-photo{animation:dxReveal var(--dur,320ms) var(--ease,ease-out)}
+ @keyframes dxReveal{from{opacity:.4}to{opacity:1}}
+}
+@media(max-width:1050px){
+ .dx-switch img{width:52px;height:36px}.dx-switch button{gap:7px;font-size:14px}
+ .dx-stages{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+ .dx-intro{max-width:68%}
+}
+@media(max-width:760px){
+ .dx-layout{min-height:100svh;padding-top:clamp(285px,42svh,455px);padding-bottom:12px}
+ .dx-hero .dx-photo,.dx-hero[data-photo="0"] .dx-photo{width:100%;height:clamp(300px,46svh,520px);top:55px;object-position:center}
+ .dx-hero:after{background:linear-gradient(to top,#07161c,transparent 45%);height:clamp(300px,46svh,520px);top:56px}
+ .dx-intro{max-width:none;padding:12px 0 22px}
+ .dx-tag{font-size:10px;gap:8px;letter-spacing:.1em}.dx-tag:before{width:18px}
+ .dx-intro h1{font-size:clamp(43px,11vw,65px);margin-block:14px}
+ .dx-intro p{font-size:15px}.dx-buttons{gap:12px;font-size:14px;margin-top:18px}.dx-buttons a:first-child{padding:12px 15px}
+ .dx-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px}
+ .dx-switch button{padding:8px 0;font-size:13px;justify-content:center;gap:6px}
+ .dx-switch img{display:none}.dx-switch .dx-jump{grid-column:1/-1;margin:auto;padding:0;min-height:40px}
+ .dx-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;font-size:13px}.dx-shortcuts a{justify-content:space-between}
+ .dx-detail{grid-template-columns:1fr;gap:24px;margin-top:20px}
+ .dx-feature{min-height:270px}.dx-feature p{font-size:14px}
+ .dx-stages button{align-items:start;flex-direction:column;gap:2px;padding:8px 0;font-size:13px}
+ .dx-journey h2{margin-bottom:20px}
+ .dx-attract .dx-layout{padding-top:12px}
+ .dx-attract nav{gap:16px;font-size:14px}.dx-attract nav img{width:48px}
+ .dx-attract .dx-intro{padding-top:clamp(230px,36svh,375px)}
+ .dx-qr{position:static;display:flex;width:auto;align-items:center;margin-bottom:14px;gap:14px}
+ .dx-qr svg{margin:0;width:100px;height:100px}
+}
+
+[data-testid=home-page]:is(main){--canvas:8 25 40;--panel:14 37 55}
+[data-testid=home-page] :is(#persona,#accelerators,#architecture,#value,[data-testid=final-cta-section]) .display-title{text-transform:none;letter-spacing:-.025em;font-weight:800}
+.dx-hero[data-photo="0"] .dx-photo{max-width:100%}
+@media(max-width:760px){
+ .dx-hero[data-photo="0"] .dx-photo{object-fit:cover;height:min(99vw,clamp(300px,46svh,520px))}
+ .dx-hero[data-photo="0"]:after{height:min(99vw,clamp(300px,46svh,520px))}
+ .dx-hero[data-photo="0"] .dx-layout{padding-top:min(92vw,clamp(285px,42svh,455px))}
+ .dx-hero.dx-attract[data-photo="0"] .dx-layout{padding-top:12px}
+}
+@media(max-width:370px){
+ .dx-switch button,.dx-stages button{font-size:12px}
+ .dx-switch span{display:none}
+ .dx-buttons{font-size:13px;gap:10px}
+ .dx-buttons a{gap:6px}
+ .dx-shortcuts{grid-template-columns:1fr}
+}

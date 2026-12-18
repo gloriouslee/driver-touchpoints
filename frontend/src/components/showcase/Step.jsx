@@ -17,7 +17,7 @@ export default function Step({scene,data:d,car,go,update:u,total,children}){
   const [choice,pick]=useState("");
   const [num,change]=useState(0);
   const [term,months]=useState(48);
-  const [draft,edit]=useState(d.dealer);
+  const [draft,edit]=useState("Lakeside");
   const next=()=>go("/experience/"+scene.stage.id+"/"+(scene.step+1));
   const link=(label,click=next,disabled=false)=><button className="primary" disabled={disabled} onClick={click}>{label}</button>;
   const select=(label,options,value,changeValue)=><Choices {...{label,options,value}} select={changeValue}/>;
@@ -55,7 +55,7 @@ export default function Step({scene,data:d,car,go,update:u,total,children}){
         {link("Approve dealer",()=>{u({dealer:choice,approved:true});go("test");},!choice)}
         <button onClick={()=>{set(false);pick("");}}>Stop search</button></>}</>;
     case 14:return <>{summary}{d.journey?link("Open follow-up email"):!d.checkedIn?link("Go to check-in",()=>go("/experience/test-drive/3")):<>
-      <MapView trip choice={draft} pick={edit}/>{select("After parking, rate the drive",["Comfortable","Need more room","Too expensive"],choice,pick)}
+      <MapView trip choice={draft} guide={false} pick={edit}/>{select("After parking, rate the drive",["Comfortable","Need more room","Too expensive"],choice,pick)}
       {link("Complete test drive",()=>{u({...completeDrive(d),driveFeedback:choice});next();},!choice)}</>}</>;
     case 16:return <><h3>Offer · {car.name}</h3>{invoice}{select("Interested in a trade-in?",["Keep current car","Request appraisal"],choice,pick)}
       {choice==="Request appraisal"&&<label>Current mileage<input type="number" min="0" value={input} onChange={e=>type(e.target.value)}/></label>}
@@ -103,11 +103,11 @@ export default function Step({scene,data:d,car,go,update:u,total,children}){
       {!paired&&<button onClick={()=>go("activate")}>Pair to enable controls</button>}
       {d.climate&&<label>Cabin · {d[d.driver||"Oliver"]||72} °F<input type="range" min={60} max={85} value={d[d.driver||"Oliver"]||72} onChange={e=>u({[d.driver||"Oliver"]:+e.target.value})}/></label>}
       {link("Plan a trip")}</>;
-    case 27:return <>{ownerHeader}<MapView trip choice={station} pick={v=>u({station:v})}/>
+    case 27:return <>{ownerHeader}<MapView trip choice={station} pick={v=>u({station:v,routeSaved:d.routeSaved&&v===station})}/>
       <label>Start charge · {d.soc??80}%<input type="range" min={15} max={100} value={d.soc??80} onChange={e=>u({soc:+e.target.value,routeSaved:false})}/></label>
       <label>Trip · {Math.round(d.distance/1.609344)} mi<input type="range" min={50} max={1200} step={25} value={d.distance} onChange={e=>u({distance:+e.target.value,routeSaved:false})}/></label>
       {line("Charging stops",trip.stops)}{line("Arrival estimate",trip.end+"%")}<small>Sample route · 10% reserve · Charge to 80% per stop</small>{link("Choose a station")}</>;
-    case 28:return <><MapView trip choice={station} pick={v=>u({station:v})}/>
+    case 28:return <><MapView trip choice={station} pick={v=>u({station:v,routeSaved:d.routeSaved&&v===station})}/>
       <h3>{station} Charging</h3>{line("Connector","CCS · 150 kW")}{line("Energy",station==="Lakeside"?"$0.43/kWh":"$0.39/kWh")}
       {line("Availability",station==="Lakeside"?"Full":"3 of 8 open")}
       {link("Save charging stop",()=>{u({routeSaved:true});next();},station==="Lakeside")}

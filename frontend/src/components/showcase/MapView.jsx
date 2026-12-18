@@ -1,30 +1,27 @@
 import {MapPin,Zap} from "lucide-react";
+import "./route.css";
 
+const routes=["M366 346 351 265 247 287 229 202 136 222","M366 346 351 265 445 245 436 225 420 161 472 150"];
 export default function MapView({choice,pick,trip=false}){
   const pins=trip?["Lakeside","Summit"]:["Central","Westside"];
   const Icon=trip?Zap:MapPin;
-  const route=choice===pins[1]?"M154 150L151 114L186 107L179 72L233 60":"M154 150L151 114L109 121L105 104L69 111";
-  return <div className="road-map">
-    <svg viewBox="0 0 320 158" preserveAspectRatio="none" aria-hidden="true">
-      <rect width="320" height="158" fill="#f1eee8"/>
-      <path fill="#cce3c9" d="M0 0h68l8 37-36 7 7 36-47 8ZM222 122l66-14 10 50h-69Z"/>
-      <path fill="#aed7eb" d="M280 0q-42 28 10 75t30 83h20V0Z"/>
-      <g transform="rotate(-11 160 79)" stroke="white">
-        {Array.from({length:12},(_,i)=><path key={i} d={"M"+(i*28-10)+" -40v240"} strokeWidth={i%3===0?4:2}/>)}
-        {Array.from({length:11},(_,i)=><path key={i} d={"M-20 "+(i*18-13)+"h315"} strokeWidth={i%3===0?4:2}/>)}
-        <path d="M-10 79H160L335 105M107 -30V200" stroke="#fce2a1" strokeWidth="6" fill="none"/>
-        <g stroke="none" fill="#67717a" fontSize="9">
-          <text x="13" y="55">{trip?"Lake Rd":"Charleston Blvd"}</text>
-          <text x="136" y="25">{trip?"Summit Rd":"Fremont St"}</text>
-          <text x="200" y="124">{trip?"Scenic Dr":"Main St"}</text>
-          <text x="115" y="48" transform="rotate(90 115 48)">{trip?"US 95":"Las Vegas Blvd"}</text>
+  const index=choice===pins[1]?1:0;
+  return <figure className="dx-route" data-drawn="">
+    <div className="dx-chart">
+      <img src="/routes/streets.svg" alt=""/>
+      <svg viewBox="0 0 640 410" role="img" aria-label={"Sample route from Sunset Road to "+pins[index]}>
+        {routes.map((route,i)=><path key={i} d={route} stroke="#849496" strokeDasharray="5 9" strokeWidth="5" fill="none"/>)}
+        <g fill="none" strokeLinejoin="round" strokeLinecap="round">
+          <path d={routes[index]} stroke="white" strokeWidth="18"/>
+          <path d={routes[index]} stroke="#1252ad" strokeWidth="12"/>
+          <path d={routes[index]} stroke="#3882ff" strokeWidth="7"/>
         </g>
-      </g>
-      <path d={route} stroke="white" strokeWidth="7" fill="none"/>
-      <path d={route} stroke="#3178ed" strokeWidth="4" strokeLinejoin="round" fill="none"/>
-      <circle cx="154" cy="150" r="6" fill="#3178ed" stroke="white" strokeWidth="2"/>
-    </svg>
-    {pins.map((p,i)=><button key={p} style={{left:i?"73%":"22%",top:i?"38%":"70%",transform:"translate(-50%,-100%)"}} aria-pressed={choice===p} onClick={()=>pick(p)}><Icon size={15}/>{p}</button>)}
-    <small>Illustrative route</small>
-  </div>;
+        <circle cx="366" cy="346" r="32" fill="#2779ff" opacity=".19"/>
+        <circle cx="366" cy="346" r="16" fill="#176ff4" stroke="white" strokeWidth="5"/>
+        {pins.map((p,i)=><circle key={p} cx={i?472:136} cy={i?150:222} r="10" fill={i===index?"#112b36":"#788689"} stroke="white" strokeWidth="4"/>)}
+      </svg>
+      {pins.map((p,i)=><button key={p} style={{left:i?"73.75%":"21.25%",top:i?"36.58%":"54.15%"}} aria-pressed={i===index} onClick={()=>pick(p)}><Icon size={14}/>{p}</button>)}
+    </div>
+    <figcaption>Sample map · {pins[index]}{trip&&<a href="/routes/index.html" target="_blank" rel="noreferrer">Station guide ↗</a>}</figcaption>
+  </figure>;
 }

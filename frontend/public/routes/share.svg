@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Sample route to Summit Charging">
+<title>My Aurora · Summit Charging</title>
+<rect width="1200" height="630" fill="#0c202c"/>
+<g font-family="Arial,sans-serif" fill="white">
+<text x="38" y="80" font-size="22" letter-spacing="4">MY AURORA</text>
+<text x="38" y="232" font-weight="bold" font-size="63">Summit</text>
+<text x="38" y="310" font-weight="bold" font-size="63">Charging</text>
+<text x="38" y="394" fill="#b8d4df" font-size="29">CCS · 150 kW</text>
+<text x="38" y="442" fill="#b8d4df" font-size="29">$0.39 per kWh</text>
+<text x="38" y="572" fill="#ffa467" font-size="21">SAMPLE ROUTE</text>
+</g>
+<svg x="382" y="0" width="818" height="630" viewBox="0 0 640 410" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="water" x2=".7" y2="1"><stop stop-color="#bce3f6"/><stop offset="1" stop-color="#80c1de"/></linearGradient>
+<pattern id="block" width="93" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+<rect width="93" height="62" fill="#f1eee6"/><path fill="#e5e1d8" d="M9 8h20v13H9zm29 0h9v17h-9zm17 0h26v9H55zM11 35h14v17H11zm27 2h26v16H38zm34-12h10v22H72z"/>
+<path d="M0 62V0H93" fill="none" stroke="white" stroke-width="10"/>
+</pattern>
+<linearGradient id="green" x2="0" y2="1"><stop stop-color="#cee7bd"/><stop offset="1" stop-color="#acd39c"/></linearGradient>
+<g id="tree"><ellipse cx="2" cy="3" rx="6" ry="5" fill="#294b3c" opacity=".19"/><circle r="6" fill="#71ab80"/><circle cx="-1.5" cy="-2" r="4.3" fill="#93c78d"/></g>
+</defs>
+<rect width="640" height="410" fill="url(#block)"/>
+<path fill="url(#green)" d="M-5 0H199L184 57 90 77 73 153-5 167ZM390 285l74-16q40 64 119 39l-8 111H418Z"/>
+<path d="M-2 114 56 99 96 43 169 28M418 293l14 67 70-15 41 16" fill="none" stroke="#f4ffe8" stroke-width="4"/>
+<use href="#tree" x="14" y="40"/><use href="#tree" x="32" y="29"/><use href="#tree" x="41" y="41"/><use href="#tree" x="71" y="56"/><use href="#tree" x="51" y="60"/><use href="#tree" x="117" y="24"/><use href="#tree" x="153" y="42"/><use href="#tree" x="69" y="118"/><use href="#tree" x="35" y="133"/><use href="#tree" x="7" y="144"/><use href="#tree" x="434" y="309"/><use href="#tree" x="448" y="323"/><use href="#tree" x="463" y="308"/><use href="#tree" x="479" y="326"/><use href="#tree" x="512" y="379"/><use href="#tree" x="456" y="376"/><use href="#tree" x="442" y="396"/><use href="#tree" x="532" y="351"/>
+<path d="M505-15C590 65 483 132 538 211S649 262 589 432H730V-15Z" fill="url(#water)" stroke="#f8f5ed" stroke-width="12"/>
+<path d="M539-12C616 65 510 132 560 201S679 257 610 441" fill="none" stroke="#e6f7ff" opacity=".6" stroke-width="2"/>
+<path d="M-30 257L136 222 229 202 335 179 472 150 695 103M184 -50L213 86 247 245 283 422M365 -10L418 140 436 225 480 265 690 220M-20 367L166 327 260 307 388 280 414 400M277 365L366 346 351 265 247 287M351 265 445 245M335 179L300 0M136 222L94 17" fill="none" stroke="#ddd9d0" stroke-width="15" stroke-linejoin="round"/>
+<path d="M-30 257L136 222 229 202 335 179 472 150 695 103M184 -50L213 86 247 245 283 422M365 -10L418 140 436 225 480 265 690 220M-20 367L166 327 260 307 388 280 414 400M277 365L366 346 351 265 247 287M351 265 445 245M335 179L300 0M136 222L94 17" fill="none" stroke="white" stroke-width="12" stroke-linejoin="round"/>
+<path d="M-20 399C107 385 120 300 231 276S331 223 317 144L285-15" fill="none" stroke="white" stroke-width="24"/>
+<path d="M-20 399C107 385 120 300 231 276S331 223 317 144L285-15" fill="none" stroke="#fbd697" stroke-width="17"/>
+<path d="M-20 399C107 385 120 300 231 276S331 223 317 144L285-15" fill="none" stroke="#fff5cf" stroke-width="3"/>
+<g fill="#576164" stroke="#f4f2ed" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Arial,sans-serif" font-size="19">
+<text transform="translate(140 70) rotate(-12)">Park Ave</text>
+<text transform="translate(67 301) rotate(-12)">Market St</text>
+<text transform="translate(343 238) rotate(-12)">Union St</text>
+<text transform="translate(360 47) rotate(71)">Main St</text>
+<text transform="translate(152 386) rotate(-12)">Sunset Rd</text>
+</g><path d="M366 346 351 265 247 287 229 202 136 222" stroke="#8b9a9e" stroke-dasharray="6 10" fill="none" stroke-width="6"/>
+<path d="M366 346 351 265 445 245 436 225 420 161 472 150" stroke="white" fill="none" stroke-linejoin="round" stroke-width="18"/>
+<path d="M366 346 351 265 445 245 436 225 420 161 472 150" stroke="#246dea" fill="none" stroke-linejoin="round" stroke-width="11"/>
+<circle cx="366" cy="346" r="17" fill="#2673f3" stroke="white" stroke-width="5"/>
+<g font-family="Arial,sans-serif" font-size="23" font-weight="bold" text-anchor="middle"><g transform="translate(136,222)"><circle r="10" stroke="#fff" stroke-width="4" fill="#102633"/><rect x="-76" y="-70" width="152" height="51" rx="24" fill="white"/><text y="-37" fill="#102633">Lakeside</text></g><g transform="translate(472,150)"><circle r="10" stroke="#fff" stroke-width="4" fill="#102633"/><rect x="-76" y="-70" width="152" height="51" rx="24" fill="#102633"/><text y="-37" fill="white">Summit</text></g></g></svg></svg>

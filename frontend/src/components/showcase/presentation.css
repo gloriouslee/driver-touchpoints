@@ -1,0 +1,50 @@
+
+/* Keep the host controls distinct from the embedded application. */
+.journey-shell,.journey-shell>.drive-grid,.journey-shell>footer,.journey-shell>.drive-grid .story{background:#091c2c}
+.journey-shell>.drive-grid .story{background:transparent}
+.journey-shell>.drive-grid:before{background:linear-gradient(90deg,#051723 0%,#061a28ea 26%,#08182462 82%),linear-gradient(0deg,#08182680,transparent)}
+.journey-shell>.drive-grid .story h1{text-transform:none;letter-spacing:-.025em;font-size:clamp(44px,4.4vw,84px);font-weight:800}
+.journey-shell .channel-tabs button{color:#cdd9de}
+.journey-shell .channel-tabs [aria-pressed=true]{color:#fff;border-color:#ff8035}
+.journey-shell>footer{border-top:1px solid #ffffff2b}
+.journey-shell .advance{background:#ff8035}
+.journey-shell>header .dx-focus{color:#112e43;font-weight:600}
+.journey-shell .rail a{transition:border-color 180ms ease-out}
+.journey-shell .rail a:hover{border-color:white}
+.journey-shell .rail a[aria-current]{border-color:#ff8035}
+@media(min-width:941px){
+ .journey-shell .notebook{width:100%;filter:none}
+ .journey-shell .display-bezel{padding:0;box-shadow:0 25px 72px #04142180,0 0 0 1px #fff4;border-radius:16px}
+ .journey-shell .desktop-window{border-radius:16px}
+ .journey-shell .display-bezel:before,.journey-shell .laptop-base{display:none}
+ .journey-shell .window-top{background:#dae0e5}
+ .journey-shell>.drive-grid:not(.crm-mode) .desktop-scroll{height:clamp(402px,100svh - 245px,815px)}
+ .journey-shell .story .scene-guide{border-top:1px solid #ffffff35;padding-top:14px;margin-top:24px}
+ .journey-shell .story .scene-guide p{color:#e4edf2;line-height:1.55}
+ .journey-shell .story .channel-tabs{gap:14px}
+ .journey-shell .story .channel-tabs button{font-size:13px}
+}
+.journey-shell.dx-immersive>.drive-grid{grid-template-columns:minmax(0,1fr);padding:0;place-items:center;gap:0;background:#081927}
+.journey-shell.dx-immersive .story,.journey-shell.dx-immersive .stage-photo,.journey-shell.dx-immersive>.drive-grid:before,.journey-shell.dx-immersive .window-top,.journey-shell.dx-immersive .location,.journey-shell.dx-immersive .laptop-base,.journey-shell.dx-immersive .statusbar,.journey-shell.dx-immersive .gesture,.journey-shell.dx-immersive .phone-frame:before,.journey-shell.dx-immersive .phone-frame:after{display:none}
+.journey-shell.dx-immersive .device-area{width:100%;margin:auto;max-width:1560px}
+.journey-shell.dx-immersive .phone-frame{width:min(100%,500px);box-shadow:none;padding:0;border-radius:0}
+.journey-shell.dx-immersive .desktop-window,.journey-shell.dx-immersive .display-bezel,.journey-shell.dx-immersive .handset{border-radius:0}
+.journey-shell.dx-immersive>.drive-grid:not(.crm-mode) :is(.desktop-scroll,.handset){height:max(375px,100dvh - 130px);max-height:none;aspect-ratio:auto}
+@media(max-width:940px){
+ .journey-shell>.drive-grid .story{background:#0c2134}
+ .journey-shell>header>div{gap:12px}
+ .journey-shell>header .dx-focus span{display:none}
+ .journey-shell.dx-immersive>.drive-grid:not(.crm-mode) :is(.desktop-scroll,.handset){height:max(350px,100dvh - 96px)}
+ .journey-shell.dx-immersive .device-area{background:white}
+}
+@media(max-width:400px){.journey-shell>header>div{gap:9px}.journey-shell>header{font-size:12px}}
+
+.showcase.journey-shell.dx-immersive>.drive-grid:has(.device-area .phone-frame){padding-block:0}
+.showcase.journey-shell:has(.device-area .phone-frame) .story .scene-guide p:first-of-type:after{content:none}
+.journey-shell .dx-route .dx-chart button[aria-pressed=true]{background:#122b36;color:white}
+.journey-shell .dx-route .dx-chart{container-type:inline-size}
+@media(min-width:941px){
+ .journey-shell.dx-immersive .au-stage{height:clamp(350px,min(38vw,100svh - 350px),625px)}
+ .journey-shell.dx-immersive .au-stage img{object-position:center 54%}
+ .journey-shell .story .scene-guide{border:0;margin-top:12px}
+}
