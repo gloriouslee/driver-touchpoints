@@ -35,7 +35,7 @@ function Attract() {
   return <main className="dx-hero dx-attract" data-photo={slide===0?0:1}>
     <img className="dx-photo" key={slide} alt="" src={slide===0?img("HERO_IMG"):img(STAGE_COVER[slide])}/>
     <div className="dx-layout">
-      <nav aria-label="Showcase"><Link replace to="/"><img src="/fpt.png" alt="FPT"/>Home</Link><Link replace to="/?solutions=all">Solutions</Link><Link replace to="/booth">Booth</Link></nav>
+      <nav aria-label="Showcase"><Link replace to="/"><img src="/fpt-2023.png" alt="FPT"/>Home</Link><Link replace to="/?solutions=all">Solutions</Link><Link replace to="/booth">Booth</Link></nav>
       <div className="dx-intro">
         <div className="dx-tag">{welcome}</div>
         <h1>{["Will AI find you?","Which EV fits?","Take a test drive.","Ready to order?","Meet your EV.","Time to charge?","Need a hand?","What comes next?"][slide]}</h1>

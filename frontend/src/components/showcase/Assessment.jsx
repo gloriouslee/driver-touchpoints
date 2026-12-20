@@ -53,7 +53,7 @@ function Report({ rows }) {
     </div>
     <div className="cx-print">
       {rows.map((row, index) => <section className="report-page" key={row.name}>
-        <div className="report-logo"><img src="/fpt.png" alt="FPT"/>Digital Commerce & Experiences · AI readiness</div>
+        <div className="report-logo"><img src="/fpt-2023.png" alt="FPT"/>Digital Commerce & Experiences · AI readiness</div>
         <h2>{row.name}</h2><b>{row.score}/4 · {row.service} · Overall {score}/24</b>
         <p>Self-reported · Not yet = 0, In pilot = 1, In operation = 2. Pages are ordered by ascending score.</p>
         <p>{row.question} <strong>{levels[row.first]}</strong></p>
